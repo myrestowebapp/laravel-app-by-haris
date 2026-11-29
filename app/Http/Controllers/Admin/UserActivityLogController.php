@@ -41,6 +41,39 @@ class UserActivityLogController extends Controller
 
         $isSqlite  = DB::getDriverName() === 'sqlite';
 
+        // ─── 0. Auto-sync Real-time Live Visitors from Cache into portal_visitor_logs ───
+        try {
+            $rawGuests = \Illuminate\Support\Facades\Cache::get('live_guests_pool', []);
+            if (is_array($rawGuests) && !empty($rawGuests)) {
+                $cutoff = time() - 300;
+                foreach ($rawGuests as $gKey => $g) {
+                    if (isset($g['timestamp']) && $g['timestamp'] >= $cutoff) {
+                        $hash = $g['ip_hash'] ?? substr($gKey, 0, 8);
+                        $page = $g['page'] ?? '/';
+                        $syncKey = 'live_synced_' . $hash . '_' . md5($page);
+                        if (!\Illuminate\Support\Facades\Cache::has($syncKey)) {
+                            \Illuminate\Support\Facades\Cache::put($syncKey, true, now()->addMinutes(5));
+                            DB::table('portal_visitor_logs')->insert([
+                                'ip_address'       => $g['ip'] ?? '127.0.0.1',
+                                'user_id'          => null,
+                                'page'             => $page,
+                                'user_agent'       => substr((string)($g['browser'] ?? 'Browser'), 0, 500),
+                                'device_type'      => $g['device'] ?? 'Desktop',
+                                'operating_system' => 'Desktop',
+                                'browser'          => $g['browser'] ?? 'Browser',
+                                'country'          => $g['country'] ?? 'Global Visitor',
+                                'country_code'     => $g['country_code'] ?? null,
+                                'region'           => null,
+                                'city'             => null,
+                                'created_at'       => Carbon::createFromTimestamp($g['timestamp']),
+                                'updated_at'       => Carbon::createFromTimestamp($g['timestamp']),
+                            ]);
+                        }
+                    }
+                }
+            }
+        } catch (\Throwable $e) {}
+
         // ─── 1. Base date boundary ─────────────────────────────────────────────
         $dateFrom = match ($dateRange) {
             'today' => Carbon::today(),
@@ -106,7 +139,7 @@ class UserActivityLogController extends Controller
         // === SOURCE 3: portal_visitor_logs ====================================
         $visitorNameExpr = $isSqlite
             ? DB::raw("COALESCE(users.name, 'Visitor #' || SUBSTR(REPLACE(portal_visitor_logs.ip_address,'.',''),1,8)) AS user_name")
-            : DB::raw("COALESCE(users.name, CONCAT('Visitor #', SUBSTR(REPLACE(portal_visitor_logs.ip_address,'.',''),1,8))) AS user_name");
+            : DB::raw("COALESCE(users.name, CONCAT('Visitor #', SUBSTR(MD5(CONCAT(portal_visitor_logs.ip_address, '_', COALESCE(portal_visitor_logs.user_agent, 'guest'))),1,8))) AS user_name");
         $descVisitorExpr = $isSqlite
             ? DB::raw("'Visited: ' || COALESCE(portal_visitor_logs.page, '/') AS description")
             : DB::raw("CONCAT('Visited: ', COALESCE(portal_visitor_logs.page, '/')) AS description");

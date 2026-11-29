@@ -27,6 +27,7 @@ Route::get('/team', [HomeController::class, 'team'])->name('team');
 
 // Fatwa Archive & Short URL
 Route::get('/f/{code}', [FatwaController::class, 'shortUrlRedirect'])->name('fatwa.short');
+Route::get('/qr/workflow/{code}', [\App\Http\Controllers\FatwaWorkflowQrController::class, 'route'])->name('fatwa.workflow.qr');
 Route::get('/fatwa-archive', [FatwaController::class, 'index'])->name('fatwa.archive');
 Route::get('/fatwa-archive/{fatwa}', [FatwaController::class, 'show'])->name('fatwa.show');
 Route::get('/fatwa/madhab', [FatwaController::class, 'madhabArchive'])->name('fatwa.madhab');
@@ -147,6 +148,7 @@ Route::match(['get', 'post'], '/user-heartbeat', function (\Illuminate\Http\Requ
         elseif (str_contains($ua, 'edg')) $browser = 'Edge';
 
         $guestsPool[$guestKey] = [
+            'ip'           => $ip,
             'ip_hash'      => substr($guestKey, 0, 8),
             'country'      => $country,
             'country_code' => $countryCode,
@@ -156,6 +158,34 @@ Route::match(['get', 'post'], '/user-heartbeat', function (\Illuminate\Http\Requ
             'timestamp'    => $now,
         ];
         \Illuminate\Support\Facades\Cache::put('live_guests_pool', $guestsPool, now()->addMinutes(10));
+
+        // Auto-record live visitor telemetry into portal_visitor_logs for permanent activity auditing
+        try {
+            $visitorThrottleKey = 'pv_heartbeat_log_' . md5($ip . '_' . ($page ?: '/'));
+            if (!\Illuminate\Support\Facades\Cache::has($visitorThrottleKey)) {
+                \Illuminate\Support\Facades\Cache::put($visitorThrottleKey, true, now()->addMinutes(5));
+                $os = 'Other';
+                if (str_contains($ua, 'windows')) $os = 'Windows';
+                elseif (str_contains($ua, 'android')) $os = 'Android';
+                elseif (str_contains($ua, 'iphone') || str_contains($ua, 'ipad') || str_contains($ua, 'ios')) $os = 'iOS';
+                elseif (str_contains($ua, 'mac')) $os = 'macOS';
+                elseif (str_contains($ua, 'linux')) $os = 'Linux';
+
+                \App\Models\PortalVisitorLog::create([
+                    'ip_address'       => $ip,
+                    'user_id'          => null,
+                    'page'             => $page ?: '/',
+                    'user_agent'       => substr((string)($request->userAgent() ?? 'Guest Browser'), 0, 500),
+                    'device_type'      => $device,
+                    'operating_system' => $os,
+                    'browser'          => $browser,
+                    'country'          => $country !== 'Global Visitor' ? $country : ($cachedGeo['country'] ?? 'Global Visitor'),
+                    'country_code'     => $countryCode,
+                    'region'           => $cachedGeo['region'] ?? null,
+                    'city'             => $cachedGeo['city'] ?? null,
+                ]);
+            }
+        } catch (\Throwable $e) {}
     } catch (\Throwable $e) {}
 
     return response()->json([
@@ -227,6 +257,11 @@ Route::middleware(['auth'])->group(function () {
     // Global File Downloads (Access restricted to authenticated users)
     Route::get('/files/{file}/download', [\App\Http\Controllers\Admin\QuestionAdminController::class, 'downloadFile'])->name('files.download');
     Route::get('/files/{file}/view', [\App\Http\Controllers\Admin\QuestionAdminController::class, 'viewFile'])->name('files.view');
+
+    // Persistent Fatwa Answer Sheet (Role-governed: Admin, Assigned Mufti, Verifier)
+    Route::get('/admin/questions/{question}/answer-sheet-pdf', [\App\Http\Controllers\Admin\QuestionAdminController::class, 'downloadAnswerSheetPdf'])
+        ->name('admin.questions.answer-sheet.pdf')
+        ->middleware('auth');
 });
 
 /*

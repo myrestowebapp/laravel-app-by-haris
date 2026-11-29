@@ -279,9 +279,9 @@
                             </a>
                         </div>
                         <div class="col-6">
-                            <button type="submit" class="btn btn-primary rounded-pill py-2.5 fw-bold d-inline-flex align-items-center justify-content-center gap-1.5 w-100" style="background: #2563EB;">
-                                <i class="bi bi-check2-circle fs-5"></i>
-                                <span>Accept &amp; Save</span>
+                            <button type="submit" id="btnAcceptSubmit" class="btn btn-primary rounded-pill py-2.5 fw-bold d-inline-flex align-items-center justify-content-center gap-1.5 w-100" style="background: #2563EB;">
+                                <i class="bi bi-check2-circle fs-5" id="btnAcceptIcon"></i>
+                                <span id="btnAcceptText">Accept &amp; Save</span>
                             </button>
                         </div>
                     </div>
@@ -464,6 +464,68 @@
         
         subSelect.value = '';
     });
+
+    // Handle AJAX Accept & Save with automatic PDF answer sheet download
+    const acceptForm = document.getElementById('acceptQuestionForm');
+    const btnSubmit = document.getElementById('btnAcceptSubmit');
+    const btnIcon = document.getElementById('btnAcceptIcon');
+    const btnText = document.getElementById('btnAcceptText');
+
+    if (acceptForm) {
+        acceptForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            if (!this.checkValidity()) {
+                this.reportValidity();
+                return;
+            }
+
+            if (btnSubmit) {
+                btnSubmit.disabled = true;
+                if (btnIcon) btnIcon.className = 'spinner-border spinner-border-sm me-1';
+                if (btnText) btnText.textContent = 'Accepting & Generating PDF...';
+            }
+
+            const formData = new FormData(this);
+
+            fetch(this.action, {
+                method: 'POST',
+                body: formData,
+                headers: {
+                    'X-Requested-With': 'XMLHttpRequest',
+                    'Accept': 'application/json'
+                }
+            })
+            .then(res => {
+                if (!res.ok) throw new Error('Submission error');
+                return res.json();
+            })
+            .then(data => {
+                if (data.success && data.pdf_url) {
+                    // Open print-ready PDF Answer Sheet in new window/tab
+                    const win = window.open(data.pdf_url, '_blank');
+                    if (!win || win.closed || typeof win.closed === 'undefined') {
+                        // In case of popup blocker, trigger invisible anchor click
+                        const a = document.createElement('a');
+                        a.href = data.pdf_url;
+                        a.target = '_blank';
+                        document.body.appendChild(a);
+                        a.click();
+                        document.body.removeChild(a);
+                    }
+                    setTimeout(() => {
+                        window.location.href = data.redirect_url;
+                    }, 500);
+                } else {
+                    window.location.href = data.redirect_url || '{{ route('admin.questions.show', $question) }}';
+                }
+            })
+            .catch(err => {
+                console.warn('Falling back to standard form POST:', err);
+                acceptForm.submit();
+            });
+        });
+    }
 </script>
 @endpush
 

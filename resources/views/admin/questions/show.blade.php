@@ -294,6 +294,12 @@
                                 <span>History</span>
                             </a>
 
+                            {{-- Answer Sheet PDF --}}
+                            <a href="{{ route('admin.questions.answer-sheet.pdf', $question) }}" target="_blank" class="btn btn-sm btn-outline-success rounded-pill px-3 py-1.5 fw-semibold d-inline-flex align-items-center gap-1.5" title="Print/Download Official Fatwa Answer Sheet PDF">
+                                <i class="bi bi-file-earmark-pdf-fill"></i>
+                                <span>Answer Sheet PDF</span>
+                            </a>
+
                             {{-- Print --}}
                             <button type="button" onclick="window.print()" class="btn btn-sm btn-outline-secondary rounded-pill px-3 py-1.5 fw-semibold d-inline-flex align-items-center gap-1.5">
                                 <i class="bi bi-printer"></i>
@@ -1197,5 +1203,17 @@
 
         return confirm('Are you sure you want to REJECT Question {{ $question->question_id }}?\n\nSelected Reason: ' + selectedReasonValue);
     }
+
+    // Auto-download PDF Answer Sheet if redirected from Accept & Save
+    @if(session('auto_download_pdf_url'))
+        window.addEventListener('DOMContentLoaded', function() {
+            const pdfUrl = @json(session('auto_download_pdf_url'));
+            if (pdfUrl) {
+                setTimeout(function() {
+                    window.open(pdfUrl, '_blank');
+                }, 300);
+            }
+        });
+    @endif
 </script>
 @endpush

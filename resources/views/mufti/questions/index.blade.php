@@ -106,18 +106,21 @@
                 @endif
             </div>
 
-            <div class="pt-1">
+            <div class="pt-1 flex items-center gap-2">
                 @if($tab == 'assigned')
-                    <a href="{{ route('mufti.questions.show', $q) }}" class="w-full py-2 rounded bg-primary text-on-primary text-[13px] font-medium hover:bg-primary/90 transition-all shadow-sm flex items-center justify-center gap-1.5">
+                    <a href="{{ route('mufti.questions.show', $q) }}" class="flex-1 py-2 rounded bg-primary text-on-primary text-[13px] font-medium hover:bg-primary/90 transition-all shadow-sm flex items-center justify-center gap-1.5">
                         <span>{{ ($q->answer || $q->draft_answer) ? 'Continue Draft' : 'Write Fatwa' }}</span>
                         <span class="material-symbols-outlined text-[15px]">edit_note</span>
                     </a>
                 @else
-                    <a href="{{ route('mufti.questions.history', $q) }}" class="w-full py-2 rounded bg-surface-container border border-outline-variant text-on-surface text-[13px] font-medium hover:bg-surface-container-high transition-all flex items-center justify-center gap-1.5">
+                    <a href="{{ route('mufti.questions.history', $q) }}" class="flex-1 py-2 rounded bg-surface-container border border-outline-variant text-on-surface text-[13px] font-medium hover:bg-surface-container-high transition-all flex items-center justify-center gap-1.5">
                         <span>View History</span>
                         <span class="material-symbols-outlined text-[15px]">history</span>
                     </a>
                 @endif
+                <a href="{{ route('admin.questions.answer-sheet.pdf', $q) }}?download=1" target="_blank" class="px-2.5 py-2 rounded bg-surface-container border border-outline-variant text-primary hover:bg-surface-container-high transition-all flex items-center justify-center" title="Download Answer Sheet PDF">
+                    <span class="material-symbols-outlined text-[18px]">description</span>
+                </a>
             </div>
         </div>
         @empty
@@ -190,17 +193,26 @@
                         @endif
                     </td>
                     <td class="py-3 px-6 text-right whitespace-nowrap">
-                        @if($tab == 'assigned')
-                            <a href="{{ route('mufti.questions.show', $q) }}" class="inline-flex items-center gap-1 px-3.5 py-1.5 rounded bg-primary text-on-primary text-[12px] font-medium hover:bg-primary/90 transition-all shadow-sm">
-                                <span>{{ ($q->answer || $q->draft_answer) ? 'Continue Draft' : 'Write Fatwa' }}</span>
-                                <span class="material-symbols-outlined text-[14px]">edit_note</span>
+                        <div class="inline-flex items-center gap-1.5 justify-end">
+                            <a href="{{ route('admin.questions.answer-sheet.pdf', $q) }}?download=1" 
+                               target="_blank" 
+                               class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded bg-surface-container border border-outline-variant/80 text-primary hover:bg-surface-container-high text-[12px] font-medium transition-all shadow-sm"
+                               title="Download Answer Sheet PDF (#{{ $q->question_id }})">
+                                <span class="material-symbols-outlined text-[15px]">description</span>
+                                <span class="hidden sm:inline">Answer Sheet</span>
                             </a>
-                        @else
-                            <a href="{{ route('mufti.questions.history', $q) }}" class="inline-flex items-center gap-1 px-3 py-1.5 rounded bg-surface-container border border-outline-variant text-on-surface text-[12px] font-medium hover:bg-surface-container-high transition-all">
-                                <span>History</span>
-                                <span class="material-symbols-outlined text-[14px]">history</span>
-                            </a>
-                        @endif
+                            @if($tab == 'assigned')
+                                <a href="{{ route('mufti.questions.show', $q) }}" class="inline-flex items-center gap-1 px-3.5 py-1.5 rounded bg-primary text-on-primary text-[12px] font-medium hover:bg-primary/90 transition-all shadow-sm">
+                                    <span>{{ ($q->answer || $q->draft_answer) ? 'Continue Draft' : 'Write Fatwa' }}</span>
+                                    <span class="material-symbols-outlined text-[14px]">edit_note</span>
+                                </a>
+                            @else
+                                <a href="{{ route('mufti.questions.history', $q) }}" class="inline-flex items-center gap-1 px-3 py-1.5 rounded bg-surface-container border border-outline-variant text-on-surface text-[12px] font-medium hover:bg-surface-container-high transition-all">
+                                    <span>History</span>
+                                    <span class="material-symbols-outlined text-[14px]">history</span>
+                                </a>
+                            @endif
+                        </div>
                     </td>
                 </tr>
                 @empty

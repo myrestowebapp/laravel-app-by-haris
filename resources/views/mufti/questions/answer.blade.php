@@ -50,6 +50,10 @@
         <h1 class="font-headline-lg text-[24px] text-primary tracking-tight font-medium">Scholarly Workspace & Fatwa Drafting</h1>
     </div>
     <div class="flex items-center gap-2">
+        <a href="{{ route('admin.questions.answer-sheet.pdf', $question) }}" target="_blank" class="px-3 py-1.5 rounded bg-emerald-700 hover:bg-emerald-800 text-white text-[13px] font-medium inline-flex items-center gap-1.5 shadow-sm">
+            <span class="material-symbols-outlined text-[16px]">description</span>
+            <span>Answer Sheet PDF</span>
+        </a>
         <a href="{{ route('mufti.questions') }}" class="px-3 py-1.5 rounded border border-outline-variant text-on-surface-variant hover:text-primary text-[13px] font-medium inline-flex items-center gap-1">
             <span class="material-symbols-outlined text-[16px]">arrow_back</span>
             <span>Back to Inquiries</span>

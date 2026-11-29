@@ -23,6 +23,7 @@ class QuestionAndAnswer extends Model
         'language_id',
         'status',
         'status_id',
+        'answer_sheet_path',
         'is_public',
         'answer',
         'draft_answer',

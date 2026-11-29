@@ -28,3 +28,7 @@ error_log.*
 Homestead.json
 Homestead.yaml
 Thumbs.db
+/key/
+/deploy/backups/
+/deploy/logs/
+/scratch/

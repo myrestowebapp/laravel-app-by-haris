@@ -205,7 +205,32 @@ class QuestionAdminController extends Controller
             'remarks'                => 'Question accepted and categorized under: ' . optional($question->fresh()->category)->name,
         ]);
 
-        return redirect()->route('admin.questions.show', $question)->with('success', 'Question accepted and categorized successfully.');
+        // Generate and persist Answer Sheet immediately upon acceptance
+        \App\Services\FatwaAnswerSheetService::generateAndPersist($question->fresh());
+
+        $pdfDownloadUrl = route('admin.questions.answer-sheet.pdf', $question);
+
+        if ($request->wantsJson() || $request->ajax()) {
+            return response()->json([
+                'success'      => true,
+                'message'      => 'Question accepted and categorized successfully.',
+                'redirect_url' => route('admin.questions.show', $question),
+                'pdf_url'      => $pdfDownloadUrl,
+            ]);
+        }
+
+        return redirect()->route('admin.questions.show', $question)
+            ->with('success', 'Question accepted and categorized successfully.')
+            ->with('auto_download_pdf_url', $pdfDownloadUrl);
+    }
+
+    /**
+     * Serve Persisted Official Fatwa Answer Sheet (Anonymous / Printable / Persistent)
+     */
+    public function downloadAnswerSheetPdf(Request $request, QuestionAndAnswer $question)
+    {
+        $asDownload = $request->boolean('download', false);
+        return \App\Services\FatwaAnswerSheetService::serve($question, $asDownload);
     }
 
     /** Assign question to a Mufti */
