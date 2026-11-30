@@ -427,5 +427,29 @@
       "routes/web.php"
     ],
     "failed_files": []
+  },
+  {
+    "deployment_id": "DEP-20261130-071654",
+    "timestamp": "2026-11-30 01:46:54",
+    "completed_at": "2026-11-30 01:47:33",
+    "duration_seconds": 39,
+    "type": "INCREMENTAL",
+    "status": "SUCCESS",
+    "server": "darulifta-live@2026",
+    "files_scanned": 393,
+    "files_changed": 7,
+    "files_uploaded": 7,
+    "files_failed": 0,
+    "backup": "E:\\code-from-haris\\darulifta-kauzariyya-NEW-2026\\laravel-app-by-haris\\deploy\\backups\\deployment-backup-2026-11-30-071656.zip",
+    "uploaded_files": [
+      "app/Models/QuestionAndAnswer.php",
+      "app/Services/FatwaAnswerSheetService.php",
+      "resources/views/admin/questions/answer-sheet-pdf.blade.php",
+      "resources/views/admin/questions/index.blade.php",
+      "resources/views/mufti/questions/pending.blade.php",
+      "resources/views/mufti/questions/published.blade.php",
+      "resources/views/mufti/questions/read.blade.php"
+    ],
+    "failed_files": []
   }
 ]

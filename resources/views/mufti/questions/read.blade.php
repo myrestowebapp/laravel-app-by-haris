@@ -82,6 +82,11 @@
             <span>Workspace</span>
         </a>
 
+        <a href="{{ route('admin.questions.answer-sheet.pdf', $question) }}" target="_blank" class="px-3 py-1.5 rounded bg-surface-container border border-outline-variant text-primary hover:bg-primary/10 text-[13px] font-medium inline-flex items-center gap-1.5 transition-all shadow-xs" title="Download Official Fatwa Answer Sheet PDF">
+            <span class="material-symbols-outlined text-[16px]">description</span>
+            <span>Answer Sheet PDF</span>
+        </a>
+
         @if($question->status === 'published')
         <a href="{{ route('fatwa.show', $question) }}" target="_blank" class="px-3 py-1.5 rounded bg-primary text-on-primary hover:bg-primary/90 text-[13px] font-medium inline-flex items-center gap-1.5 transition-all shadow-xs" title="Open Public Website View">
             <span>Public View</span>
@@ -157,7 +162,12 @@
                 </div>
 
                 <div class="flex items-center gap-2">
-                    @if($question->status === 'published')
+                    <a href="{{ route('admin.questions.answer-sheet.pdf', $question) }}" target="_blank" class="px-3 py-1.5 rounded bg-surface-container border border-outline-variant text-primary hover:bg-primary/10 text-[13px] font-medium inline-flex items-center gap-1.5 transition-all shadow-xs" title="Download Official Fatwa Answer Sheet PDF">
+            <span class="material-symbols-outlined text-[16px]">description</span>
+            <span>Answer Sheet PDF</span>
+        </a>
+
+        @if($question->status === 'published')
                         <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-[12px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-200">
                             <span class="w-2 h-2 rounded-full bg-emerald-600 animate-pulse"></span>
                             Published

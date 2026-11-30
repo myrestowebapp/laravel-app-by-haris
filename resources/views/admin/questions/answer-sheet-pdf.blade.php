@@ -23,8 +23,8 @@
             font-family: 'Plus Jakarta Sans', 'Noto Sans', sans-serif;
             background-color: #f1f5f9;
             color: #0f172a;
-            line-height: 1.6;
-            font-size: 13.5px;
+            line-height: 1.5;
+            font-size: 13px;
             -webkit-print-color-adjust: exact !important;
             print-color-adjust: exact !important;
         }
@@ -32,24 +32,21 @@
         /* ── Typography & Language Classes ── */
         .lang-malayalam {
             font-family: 'Noto Serif Malayalam', 'Noto Sans', serif !important;
-            line-height: 1.95 !important;
-            font-size: 1.05em;
+            line-height: 1.85 !important;
         }
 
         .lang-arabic {
             font-family: 'Noto Naskh Arabic', 'Amiri', serif !important;
             direction: rtl;
             text-align: right;
-            line-height: 2.1 !important;
-            font-size: 1.15em;
+            line-height: 2.0 !important;
         }
 
         .lang-urdu {
             font-family: 'Noto Nastaliq Urdu', 'Noto Naskh Arabic', serif !important;
             direction: rtl;
             text-align: right;
-            line-height: 2.3 !important;
-            font-size: 1.12em;
+            line-height: 2.2 !important;
         }
 
         /* ── Floating Toolbar (Hidden when printing) ── */
@@ -60,11 +57,11 @@
             transform: translateX(-50%);
             background: rgba(15, 23, 42, 0.94);
             backdrop-filter: blur(10px);
-            padding: 10px 24px;
+            padding: 8px 20px;
             border-radius: 50px;
             display: flex;
             align-items: center;
-            gap: 14px;
+            gap: 12px;
             color: #fff;
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
             z-index: 9999;
@@ -75,7 +72,7 @@
             background: rgba(255, 255, 255, 0.15);
             color: #fff;
             border: 1px solid rgba(255, 255, 255, 0.25);
-            padding: 6px 16px;
+            padding: 5px 14px;
             border-radius: 20px;
             cursor: pointer;
             text-decoration: none;
@@ -83,7 +80,7 @@
             align-items: center;
             gap: 6px;
             font-weight: 600;
-            font-size: 12.5px;
+            font-size: 12px;
             transition: all 0.2s;
         }
 
@@ -101,79 +98,82 @@
             background: #059669 !important;
         }
 
-        /* ── Paper Simulation & Print Layout ── */
+        /* ── Paper Simulation & Single A4 Page Print Layout ── */
         .sheet-container {
             width: 210mm;
             min-height: 297mm;
-            margin: 75px auto 40px auto;
+            margin: 70px auto 30px auto;
             background: #ffffff;
             box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
             border-radius: 4px;
-            padding: 14mm 16mm;
+            padding: 10mm 14mm 10mm 14mm;
             display: flex;
             flex-direction: column;
             position: relative;
+            box-sizing: border-box;
         }
 
         /* ── Institutional Header ── */
         .inst-header {
-            border-bottom: 2.5px solid #1e4d2b;
-            padding-bottom: 12px;
-            margin-bottom: 16px;
+            border-bottom: 2px solid #1e4d2b;
+            padding-bottom: 8px;
+            margin-bottom: 10px;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            gap: 15px;
+            gap: 12px;
         }
 
         .inst-brand {
             display: flex;
             align-items: center;
-            gap: 14px;
+            gap: 12px;
         }
 
         .inst-logo {
-            width: 58px;
-            height: 58px;
+            width: 52px;
+            height: 52px;
             object-fit: contain;
         }
 
         .inst-title h1 {
-            font-size: 19px;
+            font-size: 18px;
             font-weight: 800;
             color: #1e4d2b;
             letter-spacing: -0.2px;
             text-transform: uppercase;
-            margin-bottom: 2px;
+            margin-bottom: 1px;
+            line-height: 1.2;
         }
 
         .inst-title .arabic-sub {
             font-family: 'Amiri', 'Noto Naskh Arabic', serif;
-            font-size: 15px;
+            font-size: 14px;
             color: #15803d;
             font-weight: 700;
             direction: rtl;
+            line-height: 1.2;
         }
 
         .inst-title .sheet-badge {
             display: inline-block;
-            font-size: 10px;
+            font-size: 9.5px;
             font-weight: 700;
             text-transform: uppercase;
-            letter-spacing: 0.8px;
+            letter-spacing: 0.6px;
             background: #f0fdf4;
             color: #166534;
             border: 1px solid #bbf7d0;
-            padding: 2px 8px;
+            padding: 1px 7px;
             border-radius: 4px;
-            margin-top: 3px;
+            margin-top: 2px;
         }
 
         /* ── Prominent QR Code in Header ── */
         .header-qr-box {
             text-align: center;
             background: #ffffff;
-            padding: 6px;
+            padding: 5px 6px;
             border: 1.5px solid #e2e8f0;
             border-radius: 8px;
             box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
@@ -181,23 +181,23 @@
         }
 
         .header-qr-box img {
-            width: 82px;
-            height: 82px;
+            width: 76px;
+            height: 76px;
             display: block;
             margin: 0 auto;
         }
 
         .header-qr-box .qr-label {
-            font-size: 8.5px;
+            font-size: 8px;
             font-weight: 700;
             color: #475569;
             text-transform: uppercase;
             letter-spacing: 0.5px;
-            margin-top: 3px;
+            margin-top: 2px;
         }
 
         .header-qr-box .qr-sub {
-            font-size: 7.5px;
+            font-size: 7px;
             color: #94a3b8;
         }
 
@@ -205,12 +205,12 @@
         .meta-strip {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
-            gap: 10px;
+            gap: 8px;
             background: #f8fafc;
             border: 1px solid #e2e8f0;
-            border-radius: 8px;
-            padding: 10px 14px;
-            margin-bottom: 16px;
+            border-radius: 6px;
+            padding: 7px 12px;
+            margin-bottom: 10px;
         }
 
         .meta-item {
@@ -219,36 +219,28 @@
         }
 
         .meta-label {
-            font-size: 9.5px;
+            font-size: 9px;
             font-weight: 700;
             text-transform: uppercase;
             color: #64748b;
             letter-spacing: 0.4px;
-            margin-bottom: 2px;
+            margin-bottom: 1px;
         }
 
         .meta-value {
-            font-size: 12.5px;
+            font-size: 11.5px;
             font-weight: 700;
             color: #0f172a;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
 
-        .meta-badge {
-            display: inline-block;
-            font-size: 11px;
-            font-weight: 700;
-            color: #047857;
-            background: #d1fae5;
-            padding: 2px 8px;
-            border-radius: 12px;
-            width: fit-content;
-        }
-
-        /* ── Section Cards ── */
+        /* ── Question Details Card (Short Q, Full Q & Questioner Location) ── */
         .section-card {
             border: 1.5px solid #e2e8f0;
-            border-radius: 8px;
-            margin-bottom: 16px;
+            border-radius: 6px;
+            margin-bottom: 10px;
             background: #fff;
             overflow: hidden;
             page-break-inside: avoid;
@@ -257,56 +249,121 @@
         .section-title-bar {
             background: #f1f5f9;
             border-bottom: 1.5px solid #e2e8f0;
-            padding: 7px 14px;
+            padding: 5px 12px;
             font-weight: 700;
-            font-size: 12px;
+            font-size: 11.5px;
             color: #1e293b;
             text-transform: uppercase;
-            letter-spacing: 0.5px;
+            letter-spacing: 0.4px;
             display: flex;
             align-items: center;
             justify-content: space-between;
         }
 
         .section-content {
-            padding: 12px 14px;
+            padding: 8px 12px;
         }
 
-        .question-title-text {
+        /* Question Sub-blocks */
+        .q-sub-block {
+            margin-bottom: 6px;
+        }
+
+        .q-sub-block:last-child {
+            margin-bottom: 0;
+        }
+
+        .q-label {
+            font-size: 10px;
             font-weight: 700;
-            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            color: #166534;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            margin-bottom: 2px;
+        }
+
+        .short-q-box {
+            background: #f8fafc;
+            border-left: 3px solid #10b981;
+            padding: 4px 8px;
+            font-weight: 700;
+            font-size: 12.5px;
             color: #0f172a;
-            margin-bottom: 8px;
-            padding-bottom: 6px;
-            border-bottom: 1px dashed #cbd5e1;
+            line-height: 1.6;
+            border-radius: 0 4px 4px 0;
         }
 
-        .question-body-text {
+        .full-q-box {
             color: #1e293b;
-            font-size: 13px;
-            white-space: pre-wrap;
+            font-size: 12px;
+            line-height: 1.7;
             word-break: break-word;
+            padding: 4px 0 2px 0;
         }
 
-        /* ── Answer Writing Space ── */
+        .full-q-box p {
+            margin-bottom: 4px;
+        }
+
+        .full-q-box p:last-child {
+            margin-bottom: 0;
+        }
+
+        .location-strip {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: #fdf2f8;
+            border: 1px solid #fbcfe8;
+            border-radius: 4px;
+            padding: 3px 8px;
+            font-size: 11px;
+            color: #831843;
+            margin-top: 4px;
+        }
+
+        .location-strip .loc-badge {
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 3px;
+        }
+
+        .location-strip .loc-val {
+            font-weight: 600;
+            color: #9d174d;
+        }
+
+        .location-strip .anon-note {
+            margin-left: auto;
+            font-size: 9.5px;
+            color: #be185d;
+            font-style: italic;
+        }
+
+        /* ── Answer Writing Space (Flexibly Expands on A4 Sheet) ── */
         .answer-space-card {
             border: 1.5px solid #1e4d2b;
-            border-radius: 8px;
-            margin-bottom: 16px;
-            flex-grow: 1;
+            border-radius: 6px;
+            margin-bottom: 8px;
+            flex: 1 1 auto;
             display: flex;
             flex-direction: column;
             background: #ffffff;
+            page-break-inside: avoid;
         }
 
         .answer-space-header {
             background: #1e4d2b;
             color: #ffffff;
-            padding: 8px 14px;
+            padding: 6px 12px;
             font-weight: 700;
-            font-size: 12px;
+            font-size: 11px;
             text-transform: uppercase;
-            letter-spacing: 0.5px;
+            letter-spacing: 0.4px;
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -314,26 +371,27 @@
 
         .bismillah-row {
             font-family: 'Amiri', 'Noto Naskh Arabic', serif;
-            font-size: 15px;
+            font-size: 13.5px;
             font-weight: 700;
             text-align: center;
-            padding: 8px 0;
+            padding: 5px 0;
             color: #1e4d2b;
             border-bottom: 1px dashed #cbd5e1;
             direction: rtl;
         }
 
-        /* Ruled lines for clean handwriting */
+        /* Ruled lines for clean handwriting (Dynamically fills remaining A4 space) */
         .ruled-writing-lines {
-            min-height: 380px;
+            flex: 1 1 auto;
+            min-height: 140px;
             background-image: repeating-linear-gradient(
                 transparent,
-                transparent 31px,
-                #e2e8f0 31px,
-                #e2e8f0 32px
+                transparent 25px,
+                #e2e8f0 25px,
+                #e2e8f0 26px
             );
-            background-position: 0 10px;
-            padding: 10px 14px;
+            background-position: 0 6px;
+            padding: 6px 12px;
             position: relative;
         }
 
@@ -343,7 +401,7 @@
             left: 50%;
             transform: translate(-50%, -50%);
             font-family: 'Amiri', serif;
-            font-size: 55px;
+            font-size: 48px;
             color: rgba(30, 77, 43, 0.04);
             pointer-events: none;
             direction: rtl;
@@ -354,8 +412,8 @@
         .signatures-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 20px;
-            padding: 14px 16px;
+            gap: 14px;
+            padding: 8px 12px;
             border-top: 1.5px solid #cbd5e1;
             margin-top: auto;
             background: #f8fafc;
@@ -364,39 +422,39 @@
 
         .sig-box {
             border: 1px dashed #cbd5e1;
-            border-radius: 6px;
-            padding: 10px 12px;
+            border-radius: 4px;
+            padding: 6px 10px;
             background: #ffffff;
         }
 
         .sig-role-title {
-            font-size: 10.5px;
+            font-size: 9.5px;
             font-weight: 700;
             text-transform: uppercase;
             color: #64748b;
             letter-spacing: 0.4px;
-            margin-bottom: 24px;
+            margin-bottom: 18px;
         }
 
         .sig-line {
             border-top: 1px solid #0f172a;
-            padding-top: 4px;
+            padding-top: 3px;
             display: flex;
             justify-content: space-between;
-            font-size: 11px;
+            font-size: 10px;
             font-weight: 600;
             color: #1e293b;
         }
 
         /* ── Footer ── */
         .sheet-footer {
-            margin-top: 12px;
-            padding-top: 8px;
+            margin-top: auto;
+            padding-top: 6px;
             border-top: 1px solid #e2e8f0;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            font-size: 9.5px;
+            font-size: 9px;
             color: #64748b;
         }
 
@@ -404,14 +462,24 @@
             color: #b91c1c;
             font-weight: 700;
             text-transform: uppercase;
-            letter-spacing: 0.5px;
+            letter-spacing: 0.4px;
         }
 
-        /* ── Strict Print Rules ── */
+        /* ── Strict A4 Single-Page Print Rules ── */
+        @page {
+            size: A4 portrait;
+            margin: 8mm 10mm 8mm 10mm;
+        }
+
         @media print {
-            body {
+            html, body {
+                width: 100% !important;
+                height: 100% !important;
+                margin: 0 !important;
+                padding: 0 !important;
                 background: #ffffff !important;
                 color: #000000 !important;
+                font-size: 12px !important;
             }
 
             .pdf-toolbar {
@@ -420,27 +488,36 @@
 
             .sheet-container {
                 width: 100% !important;
-                min-height: auto !important;
+                height: 100% !important;
+                max-height: 280mm !important;
                 margin: 0 !important;
                 padding: 0 !important;
                 box-shadow: none !important;
                 border-radius: 0 !important;
+                page-break-after: avoid !important;
+                page-break-inside: avoid !important;
+                overflow: hidden !important;
             }
 
-            @page {
-                size: A4 portrait;
-                margin: 12mm 14mm 12mm 14mm;
+            .answer-space-card {
+                flex: 1 1 auto !important;
+                margin-bottom: 6px !important;
             }
 
-            .page-break {
-                page-break-before: always;
+            .ruled-writing-lines {
+                flex: 1 1 auto !important;
+                min-height: 120px !important;
+            }
+
+            .signatures-grid {
+                page-break-inside: avoid !important;
             }
         }
     </style>
 </head>
 <body>
 
-    {{-- Floating Action Toolbar --}}
+    {{-- Floating Action Toolbar (Hidden during printing) --}}
     <div class="pdf-toolbar">
         <span><i class="bi bi-file-earmark-pdf-fill text-warning me-1"></i> Fatwa Answer Sheet <strong>#{{ $question->question_id }}</strong></span>
         <button type="button" class="btn-print-main" onclick="window.print()">
@@ -452,12 +529,12 @@
         <button type="button" onclick="adjustFontSize(-1)">
             <i class="bi bi-zoom-out"></i> Zoom Out
         </button>
-        <a href="{{ route('admin.questions.show', $question) }}" title="Return to Question Dossier">
+        <a href="{{ url()->previous() ?: route('admin.questions.index') }}" title="Return to Question Portal">
             <i class="bi bi-arrow-left"></i> Return
         </a>
     </div>
 
-    {{-- Main Printable Sheet --}}
+    {{-- Main Printable Sheet Container --}}
     <div class="sheet-container" id="printableSheet">
 
         {{-- Institutional Header --}}
@@ -471,7 +548,7 @@
                 @if($logoPath)
                     <img src="{{ $logoPath }}" alt="Darul Ifta Kauzariyya Logo" class="inst-logo">
                 @else
-                    <div style="width: 48px; height: 48px; background: #1e4d2b; color: #fff; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: bold;">
+                    <div style="width: 44px; height: 44px; background: #1e4d2b; color: #fff; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: bold;">
                         ك
                     </div>
                 @endif
@@ -482,11 +559,11 @@
                 </div>
             </div>
 
-            {{-- Prominent Dynamic QR Code with Role Routing --}}
+            {{-- Dynamic QR Code with Secure Role Routing --}}
             <div class="header-qr-box">
                 @php
-                    $qrTargetUrl = route('fatwa.workflow.qr', $question->question_id);
-                    $qrDataUri = \App\Services\QrCodeService::generateSvgDataUri($qrTargetUrl, 120);
+                    $qrTargetUrl = route('fatwa.workflow.qr', $question->question_id ?: $question->id);
+                    $qrDataUri = \App\Services\QrCodeService::generateSvgDataUri($qrTargetUrl, 90);
                 @endphp
                 <img src="{{ $qrDataUri }}" alt="QR Code for Fatwa Workflow">
                 <div class="qr-label">Scan Workflow</div>
@@ -494,57 +571,115 @@
             </div>
         </header>
 
-        {{-- Inquiry Metadata Bar (Strictly Anonymous / No Questioner Personal Data) --}}
+        {{-- Inquiry Metadata Bar (Strictly Anonymous / No Personal Information) --}}
         <div class="meta-strip">
             <div class="meta-item">
                 <span class="meta-label">Reference Number</span>
                 <span class="meta-value">#{{ $question->question_id }}</span>
             </div>
             <div class="meta-item">
-                <span class="meta-label">Acceptance Date</span>
-                <span class="meta-value">{{ $question->updated_at ? $question->updated_at->format('d M Y') : now()->format('d M Y') }}</span>
+                <span class="meta-label">Date Submitted</span>
+                <span class="meta-value">{{ $question->created_at ? $question->created_at->format('d M Y') : now()->format('d M Y') }}</span>
             </div>
             <div class="meta-item">
                 <span class="meta-label">Madhab / Category</span>
                 <span class="meta-value">{{ $question->madhab?->name ?? 'Common' }} · {{ $question->category?->name ?? 'General' }}</span>
             </div>
             <div class="meta-item">
-                <span class="meta-label">Assigned Mufti</span>
+                <span class="meta-label">Status &amp; Mufti</span>
                 <span class="meta-value text-success">
-                    {{ $question->assignedMufti?->name ?? 'Pending Assignment' }}
+                    {{ ucfirst($question->status) }} · {{ $question->assignedMufti?->name ?? 'Unassigned' }}
                 </span>
             </div>
         </div>
 
-        {{-- Question Section --}}
+        {{-- Question Details Section: Short Question, Full Question & Questioner Location --}}
         @php
-            $isMalayalam = preg_match('/[\x{0D00}-\x{0D7F}]/u', ($question->title . ' ' . $question->question));
-            $isArabic = preg_match('/[\x{0600}-\x{06FF}]/u', ($question->title . ' ' . $question->question));
+            // 1. Language and script detection
+            $fullQuestionText = (string)($question->body ?: $question->title);
+            $combinedText = $question->title . ' ' . $fullQuestionText;
+            $isMalayalam = preg_match('/[\x{0D00}-\x{0D7F}]/u', $combinedText);
+            $isArabic = preg_match('/[\x{0600}-\x{06FF}]/u', $combinedText);
             $langClass = $isMalayalam ? 'lang-malayalam' : ($isArabic ? 'lang-arabic' : '');
+
+            // 2. Safe sanitization of full question while preserving Malayalam/Arabic typography
+            $hasHtml = strip_tags($fullQuestionText) !== $fullQuestionText;
+            $cleanFullQuestion = $hasHtml 
+                ? strip_tags($fullQuestionText, '<p><br><b><strong><i><em><u><ul><ol><li><blockquote>')
+                : nl2br(e($fullQuestionText));
+
+            // 3. Questioner Country & General Location extraction (Strictly NO PII)
+            $user = $question->user;
+            $country = $user?->country ? trim((string)$user->country) : null;
+            $place = null;
+            if ($user) {
+                $district = trim((string)$user->district);
+                $state = trim((string)$user->state);
+                if ($district && $state && strtolower($district) !== strtolower($state)) {
+                    $place = "{$district}, {$state}";
+                } elseif ($district) {
+                    $place = $district;
+                } elseif ($state) {
+                    $place = $state;
+                }
+            }
+            $locationParts = array_filter([$country, $place]);
+            $locationText = !empty($locationParts) ? implode(' — ', $locationParts) : null;
         @endphp
 
         <div class="section-card">
             <div class="section-title-bar">
-                <span><i class="bi bi-chat-square-quote-fill me-1"></i> Question Details (ചോദ്യ വിവരണം)</span>
-                <span style="font-size: 10px; font-weight: normal; color: #64748b;">Confidential Scholar Document</span>
+                <span><i class="bi bi-chat-square-quote-fill me-1 text-success"></i> Question Details (ചോദ്യ വിവരണം)</span>
+                @if($locationText)
+                    <span style="font-size: 10px; font-weight: 700; color: #166534; background: #dcfce7; padding: 1px 7px; border-radius: 4px;">
+                        <i class="bi bi-geo-alt-fill text-danger me-0.5"></i> {{ $locationText }}
+                    </span>
+                @else
+                    <span style="font-size: 9.5px; font-weight: normal; color: #64748b;">Confidential Scholar Document</span>
+                @endif
             </div>
+
             <div class="section-content">
-                @if($question->title)
-                    <div class="question-title-text {{ $langClass }}">
-                        {{ $question->title }}
+                {{-- 1. Short Question (വിഷയം / ചുരുക്ക രൂപം) --}}
+                <div class="q-sub-block">
+                    <div class="q-label">
+                        <i class="bi bi-tag-fill text-success" style="font-size: 9px;"></i>
+                        <span>Short Question / വിഷയം:</span>
+                    </div>
+                    <div class="short-q-box {{ $langClass }}">
+                        {{ $question->title ?: '—' }}
+                    </div>
+                </div>
+
+                {{-- 2. Full Question (പൂർണ്ണമായ ചോദ്യം) --}}
+                <div class="q-sub-block">
+                    <div class="q-label">
+                        <i class="bi bi-text-paragraph text-success" style="font-size: 9px;"></i>
+                        <span>Full Question (പൂർണ്ണമായ ചോദ്യം):</span>
+                    </div>
+                    <div class="full-q-box {{ $langClass }}">
+                        {!! $cleanFullQuestion !!}
+                    </div>
+                </div>
+
+                {{-- 3. Questioner Location Details (if present) --}}
+                @if($locationText)
+                    <div class="location-strip">
+                        <span class="loc-badge">
+                            <i class="bi bi-geo-alt-fill text-danger"></i> Questioner Location:
+                        </span>
+                        <span class="loc-val">{{ $locationText }}</span>
+                        <span class="anon-note">Anonymous · Confidential</span>
                     </div>
                 @endif
-                <div class="question-body-text {{ $langClass }}">
-                    {!! nl2br(e($question->question)) !!}
-                </div>
             </div>
         </div>
 
-        {{-- Fatwa Answer Writing Space --}}
+        {{-- Fatwa Answer Writing Space (Ruled Paper with Watermark) --}}
         <div class="answer-space-card">
             <div class="answer-space-header">
-                <span><i class="bi bi-pencil-square me-1"></i> Scholarly Ruling & Fatwa Answer Writing Space</span>
-                <span style="font-size: 10px; color: #bbf7d0;">For Mufti Official Use Only</span>
+                <span><i class="bi bi-pencil-square me-1"></i> Scholarly Ruling &amp; Fatwa Answer Writing Space</span>
+                <span style="font-size: 9.5px; color: #bbf7d0;">For Mufti Official Use Only</span>
             </div>
 
             <div class="bismillah-row">
@@ -563,17 +698,17 @@
                     </div>
                     <div class="sig-line">
                         <span>Name: {{ $question->assignedMufti?->name ?? '....................................' }}</span>
-                        <span>Sign & Date: ........................</span>
+                        <span>Sign &amp; Date: ........................</span>
                     </div>
                 </div>
 
                 <div class="sig-box">
                     <div class="sig-role-title">
-                        <i class="bi bi-patch-check-fill me-1"></i> Verified & Approved By (Ifta Board)
+                        <i class="bi bi-patch-check-fill me-1"></i> Verified &amp; Approved By (Ifta Board)
                     </div>
                     <div class="sig-line">
                         <span>Name: {{ $question->approver?->name ?? 'Authorized Scholar' }}</span>
-                        <span>Sign & Seal: ........................</span>
+                        <span>Sign &amp; Seal: ........................</span>
                     </div>
                 </div>
             </div>
@@ -598,8 +733,8 @@
             currentZoom += delta * 0.08;
             if (currentZoom < 0.75) currentZoom = 0.75;
             if (currentZoom > 1.35) currentZoom = 1.35;
-            document.querySelectorAll('.question-body-text, .question-title-text').forEach(el => {
-                el.style.fontSize = (13.5 * currentZoom) + 'px';
+            document.querySelectorAll('.full-q-box, .short-q-box').forEach(el => {
+                el.style.fontSize = (12.5 * currentZoom) + 'px';
             });
         }
 

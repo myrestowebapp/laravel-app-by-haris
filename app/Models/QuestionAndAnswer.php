@@ -254,6 +254,12 @@ class QuestionAndAnswer extends Model
         return self::parseFatwaReferences($this->body);
     }
 
+    /** Accessor for question content / body backwards compatibility */
+    public function getQuestionAttribute(): ?string
+    {
+        return $this->body ?: $this->title;
+    }
+
     /**
      * Accessor for assigned timestamp.
      * Looks up QuestionStatusHistory where question was assigned to this mufti,

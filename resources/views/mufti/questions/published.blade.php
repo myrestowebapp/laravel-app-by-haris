@@ -150,14 +150,18 @@
                 </div>
             </div>
 
-            <div class="pt-1 grid grid-cols-2 gap-2">
+            <div class="pt-1 grid grid-cols-3 gap-2">
                 <a href="{{ route('mufti.fatwa.read', $q) }}" class="py-1.5 px-2 rounded bg-primary text-on-primary text-[12px] font-semibold hover:bg-primary/90 transition-all flex items-center justify-center gap-1 text-center">
                     <span class="material-symbols-outlined text-[14px]">auto_stories</span>
-                    <span>Read Fatwa</span>
+                    <span>Read</span>
                 </a>
                 <a href="{{ route('mufti.questions.show', $q) }}" class="py-1.5 px-2 rounded bg-surface-container border border-outline-variant text-on-surface text-[12px] font-semibold hover:bg-surface-container-high transition-all flex items-center justify-center gap-1 text-center">
                     <span class="material-symbols-outlined text-[14px]">edit_note</span>
                     <span>Workspace</span>
+                </a>
+                <a href="{{ route('admin.questions.answer-sheet.pdf', $q) }}?download=1" target="_blank" class="py-1.5 px-2 rounded bg-surface-container border border-outline-variant text-primary hover:bg-surface-container-high transition-all flex items-center justify-center gap-1 text-center" title="Download Answer Sheet PDF">
+                    <span class="material-symbols-outlined text-[14px]">description</span>
+                    <span>Sheet</span>
                 </a>
             </div>
         </div>
@@ -233,6 +237,9 @@
                             </a>
                             <a href="{{ route('mufti.questions.show', $q) }}" class="px-2.5 py-1.5 rounded bg-surface-container border border-outline-variant text-on-surface text-[12px] font-medium hover:bg-surface-container-high transition-all shadow-xs inline-flex items-center gap-1" title="Open Workspace">
                                 <span class="material-symbols-outlined text-[13px]">edit_note</span>
+                            </a>
+                            <a href="{{ route('admin.questions.answer-sheet.pdf', $q) }}?download=1" target="_blank" class="px-2 py-1.5 rounded bg-surface-container border border-outline-variant text-primary hover:bg-surface-container-high transition-all shadow-xs inline-flex items-center gap-1" title="Download Answer Sheet PDF">
+                                <span class="material-symbols-outlined text-[13px]">description</span>
                             </a>
                             <a href="{{ route('fatwa.show', $q) }}" target="_blank" class="px-2 py-1.5 rounded bg-surface-container border border-outline-variant text-secondary text-[12px] font-medium hover:bg-surface-container-high transition-all shadow-xs inline-flex items-center gap-1" title="Public Website View">
                                 <span class="material-symbols-outlined text-[13px]">open_in_new</span>

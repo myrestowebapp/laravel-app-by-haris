@@ -448,24 +448,14 @@
                                 <i class="bi bi-eye"></i> View
                             </a>
 
-                            {{-- Dedicated Answer Sheet PDF Download Button --}}
-                            @if($q->status !== 'pending' && $q->status !== 'rejected')
-                                <a href="{{ route('admin.questions.answer-sheet.pdf', $q) }}?download=1" 
-                                   target="_blank" 
-                                   class="btn btn-sm btn-outline-success p-1 d-inline-flex align-items-center justify-content-center" 
-                                   style="width: 30px; height: 30px; border-radius: 8px; border-color: #A7F3D0; background: #ECFDF5; color: #059669;"
-                                   title="Download Answer Sheet PDF (#{{ $q->question_id }})">
-                                    <i class="bi bi-file-earmark-pdf-fill" style="font-size: 0.85rem;"></i>
-                                </a>
-                            @else
-                                <button type="button" 
-                                        class="btn btn-sm btn-light border p-1 d-inline-flex align-items-center justify-content-center text-muted opacity-50" 
-                                        style="width: 30px; height: 30px; border-radius: 8px; cursor: not-allowed;" 
-                                        title="Answer Sheet PDF available once inquiry is accepted" 
-                                        disabled>
-                                    <i class="bi bi-file-earmark-pdf" style="font-size: 0.85rem;"></i>
-                                </button>
-                            @endif
+                            {{-- Dedicated Answer Sheet PDF Download Button across All Statuses --}}
+                            <a href="{{ route('admin.questions.answer-sheet.pdf', $q) }}?download=1" 
+                               target="_blank" 
+                               class="btn btn-sm btn-outline-success p-1 d-inline-flex align-items-center justify-content-center" 
+                               style="width: 30px; height: 30px; border-radius: 8px; border-color: #A7F3D0; background: #ECFDF5; color: #059669;" 
+                               title="Download Answer Sheet PDF (#{{ $q->question_id }})">
+                                <i class="bi bi-file-earmark-pdf-fill" style="font-size: 0.85rem;"></i>
+                            </a>
 
                             {{-- Direct Public/Archive Link --}}
                             @if($q->status === 'published')

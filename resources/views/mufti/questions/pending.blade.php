@@ -88,10 +88,13 @@
                 </div>
             </div>
 
-            <div class="pt-1">
-                <a href="{{ route('mufti.questions.show', $q) }}" class="w-full inline-flex items-center justify-center gap-1.5 py-2 rounded bg-primary text-on-primary text-[12px] font-semibold hover:bg-primary/90 transition-all shadow-sm">
+            <div class="pt-1 flex items-center gap-2">
+                <a href="{{ route('mufti.questions.show', $q) }}" class="flex-1 inline-flex items-center justify-center gap-1.5 py-2 rounded bg-primary text-on-primary text-[12px] font-semibold hover:bg-primary/90 transition-all shadow-sm">
                     <span>Answer Now</span>
                     <span class="material-symbols-outlined text-[15px]">arrow_forward</span>
+                </a>
+                <a href="{{ route('admin.questions.answer-sheet.pdf', $q) }}?download=1" target="_blank" class="px-2.5 py-2 rounded bg-surface-container border border-outline-variant text-primary hover:bg-surface-container-high transition-all inline-flex items-center justify-center shadow-xs" title="Download Answer Sheet PDF">
+                    <span class="material-symbols-outlined text-[18px]">description</span>
                 </a>
             </div>
         </div>
@@ -170,10 +173,15 @@
                         @endif
                     </td>
                     <td class="py-3.5 px-6 text-right whitespace-nowrap">
-                        <a href="{{ route('mufti.questions.show', $q) }}" class="inline-flex items-center gap-1 px-3.5 py-1.5 rounded bg-primary text-on-primary text-[12px] font-medium hover:bg-primary/90 transition-all shadow-sm">
-                            <span>Answer Now</span>
-                            <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
-                        </a>
+                        <div class="inline-flex items-center gap-1.5">
+                            <a href="{{ route('mufti.questions.show', $q) }}" class="inline-flex items-center gap-1 px-3 py-1.5 rounded bg-primary text-on-primary text-[12px] font-medium hover:bg-primary/90 transition-all shadow-sm">
+                                <span>Answer Now</span>
+                                <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+                            </a>
+                            <a href="{{ route('admin.questions.answer-sheet.pdf', $q) }}?download=1" target="_blank" class="p-1.5 rounded bg-surface-container border border-outline-variant text-primary hover:bg-surface-container-high transition-all inline-flex items-center justify-center shadow-xs" title="Download Answer Sheet PDF">
+                                <span class="material-symbols-outlined text-[16px]">description</span>
+                            </a>
+                        </div>
                     </td>
                 </tr>
                 @empty

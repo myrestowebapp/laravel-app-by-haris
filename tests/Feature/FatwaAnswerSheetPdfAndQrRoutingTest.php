@@ -80,6 +80,9 @@ class FatwaAnswerSheetPdfAndQrRoutingTest extends TestCase
             'email'             => 'strictly.private.inquirer@example.com',
             'mobile'            => '+919876543210',
             'country'           => 'India',
+            'state'             => 'Kerala',
+            'district'          => 'Aluva',
+            'address_line_1'    => 'Strictly Confidential Residential Street 4B',
             'password'          => bcrypt('password123'),
             'is_active'         => true,
             'profile_completed' => true,
@@ -89,53 +92,13 @@ class FatwaAnswerSheetPdfAndQrRoutingTest extends TestCase
         $this->category = Category::firstOrCreate(['id' => 1], ['name' => 'Financial Transactions', 'sort_order' => 1]);
     }
 
-    public function test_accept_and_save_action_via_ajax_generates_pdf_url_and_persists_status(): void
-    {
-        $question = QuestionAndAnswer::create([
-            'user_id'     => $this->questionerUser->id,
-            'question_id' => 'Q0715',
-            'title'       => 'കടം നൽകിയതിന്റെ പേരിൽ ലഭിക്കുന്ന വിലക്കുറവ് റിബായായി പരിഗണിക്കുമോ?',
-            'body'        => 'കടം കൊടുത്ത കടയിൽ നിന്ന് സാധനങ്ങൾ വാങ്ങുമ്പോൾ പ്രത്യേക ഇളവ് നൽകുന്നു. ഇത് റിബ ആകുമോ?',
-            'question'    => 'കടം കൊടുത്ത കടയിൽ നിന്ന് സാധനങ്ങൾ വാങ്ങുമ്പോൾ പ്രത്യേക ഇളവ് നൽകുന്നു. ഇത് റിബ ആകുമോ?',
-            'status'      => 'pending',
-            'madhab_id'   => $this->madhab->id,
-            'language'    => 'Malayalam',
-        ]);
-
-        $response = $this->actingAs($this->adminUser)
-            ->withHeaders(['X-Requested-With' => 'XMLHttpRequest', 'Accept' => 'application/json'])
-            ->post(route('admin.questions.accept', $question), [
-                'title'       => 'കടം നൽകിയതിന്റെ പേരിൽ ലഭിക്കുന്ന വിലക്കുറവ് റിബായായി പരിഗണിക്കുമോ?',
-                'language'    => 'Malayalam',
-                'category_id' => $this->category->id,
-            ]);
-
-        $response->assertStatus(200)
-            ->assertJson([
-                'success' => true,
-            ])
-            ->assertJsonStructure([
-                'success',
-                'message',
-                'redirect_url',
-                'pdf_url',
-            ]);
-
-        $this->assertDatabaseHas('question_and_answer', [
-            'id'          => $question->id,
-            'status'      => 'accepted',
-            'category_id' => $this->category->id,
-        ]);
-    }
-
-    public function test_answer_sheet_pdf_renders_and_strictly_omits_all_questioner_personal_details(): void
+    public function test_answer_sheet_pdf_renders_both_short_question_and_full_question_with_location(): void
     {
         $question = QuestionAndAnswer::create([
             'user_id'            => $this->questionerUser->id,
             'question_id'        => 'Q0715',
             'title'              => 'കടം നൽകിയതിന്റെ പേരിൽ ലഭിക്കുന്ന വിലക്കുറവ് റിബായായി പരിഗണിക്കുമോ?',
-            'body'               => 'കടം കൊടുത്ത കടയിൽ നിന്ന് സാധനങ്ങൾ വാങ്ങുമ്പോൾ പ്രത്യേക ഇളവ് നൽകുന്നു.',
-            'question'           => 'കടം കൊടുത്ത കടയിൽ നിന്ന് സാധനങ്ങൾ വാങ്ങുമ്പോൾ പ്രത്യേക ഇളവ് നൽകുന്നു.',
+            'body'               => '<p>ഞാൻ ഒരു വ്യക്തിക്ക് കുറച്ച് പണം കടമായി നൽകിയിരുന്നു. കടം കൊടുത്ത കടയിൽ നിന്ന് സാധനങ്ങൾ വാങ്ങുമ്പോൾ പ്രത്യേക ഇളവ് നൽകുന്നു. ഇത് റിബ ആകുമോ?</p>',
             'status'             => 'accepted',
             'madhab_id'          => $this->madhab->id,
             'category_id'        => $this->category->id,
@@ -148,18 +111,136 @@ class FatwaAnswerSheetPdfAndQrRoutingTest extends TestCase
 
         $response->assertStatus(200);
 
-        // Assert essential institutional & fatwa details exist
+        // 1. Institutional branding & metadata
         $response->assertSee('Darul Ifta Kauzariyya');
         $response->assertSee('Q0715');
-        $response->assertSee('കടം നൽകിയതിന്റെ പേരിൽ ലഭിക്കുന്ന വിലക്കുറവ്');
         $response->assertSee('Mufti Ahmad Kauzari');
-        $response->assertSee('data:image/svg+xml;utf8');
+        $response->assertSee('data:image/svg+xml');
 
-        // STRICT PRIVACY ASSERTIONS: Zero questioner details should appear
+        // 2. Short Question displayed
+        $response->assertSee('Short Question / വിഷയം');
+        $response->assertSee('കടം നൽകിയതിന്റെ പേരിൽ ലഭിക്കുന്ന വിലക്കുറവ് റിബായായി പരിഗണിക്കുമോ?');
+
+        // 3. Full Question displayed
+        $response->assertSee('Full Question (പൂർണ്ണമായ ചോദ്യം)');
+        $response->assertSee('കടം കൊടുത്ത കടയിൽ നിന്ന് സാധനങ്ങൾ വാങ്ങുമ്പോൾ പ്രത്യേക ഇളവ് നൽകുന്നു');
+
+        // 4. Questioner Location displayed (Country and District/State)
+        $response->assertSee('Questioner Location:');
+        $response->assertSee('India — Aluva, Kerala');
+
+        // 5. STRICT ANONYMITY: Questioner personal identifying data strictly omitted
         $response->assertDontSee('Private Questioner John Doe');
         $response->assertDontSee('strictly.private.inquirer@example.com');
         $response->assertDontSee('+919876543210');
         $response->assertDontSee('9876543210');
+        $response->assertDontSee('Strictly Confidential Residential Street 4B');
+    }
+
+    public function test_answer_sheet_pdf_generated_dynamically_without_server_disk_storage(): void
+    {
+        \Illuminate\Support\Facades\Storage::fake('local');
+
+        $question = QuestionAndAnswer::create([
+            'user_id'     => $this->questionerUser->id,
+            'question_id' => 'Q0888',
+            'title'       => 'Dynamic PDF Generation Test',
+            'body'        => 'Ensuring no file is permanently persisted on the server disk.',
+            'status'      => 'pending',
+            'madhab_id'   => $this->madhab->id,
+            'language'    => 'English',
+        ]);
+
+        $response = $this->actingAs($this->adminUser)
+            ->get(route('admin.questions.answer-sheet.pdf', $question) . '?download=1');
+
+        $response->assertStatus(200);
+        $response->assertHeader('Content-Disposition', 'attachment; filename="Fatwa_Answer_Sheet_Q0888.html"');
+
+        // Assert NO file was permanently written to local storage disk
+        $filesInStorage = \Illuminate\Support\Facades\Storage::disk('local')->allFiles();
+        $this->assertEmpty($filesInStorage, 'Server storage must remain clean without permanent PDF/HTML files.');
+    }
+
+    public function test_pdf_download_button_available_across_all_statuses_including_pending_and_published(): void
+    {
+        $pendingQ = QuestionAndAnswer::create([
+            'user_id'     => $this->questionerUser->id,
+            'question_id' => 'Q1001',
+            'title'       => 'Pending Question for PDF Test',
+            'body'        => 'Pending inquiry body',
+            'status'      => 'pending',
+            'madhab_id'   => $this->madhab->id,
+        ]);
+
+        $acceptedQ = QuestionAndAnswer::create([
+            'user_id'     => $this->questionerUser->id,
+            'question_id' => 'Q1002',
+            'title'       => 'Accepted Question for PDF Test',
+            'body'        => 'Accepted inquiry body',
+            'status'      => 'accepted',
+            'madhab_id'   => $this->madhab->id,
+        ]);
+
+        $publishedQ = QuestionAndAnswer::create([
+            'user_id'     => $this->questionerUser->id,
+            'question_id' => 'Q1003',
+            'title'       => 'Published Question for PDF Test',
+            'body'        => 'Published inquiry body',
+            'status'      => 'published',
+            'madhab_id'   => $this->madhab->id,
+        ]);
+
+        $response = $this->actingAs($this->adminUser)
+            ->get(route('admin.questions.index'));
+
+        $response->assertStatus(200);
+
+        // Download link must be present for Pending, Accepted and Published questions
+        $response->assertSee(route('admin.questions.answer-sheet.pdf', $pendingQ) . '?download=1');
+        $response->assertSee(route('admin.questions.answer-sheet.pdf', $acceptedQ) . '?download=1');
+        $response->assertSee(route('admin.questions.answer-sheet.pdf', $publishedQ) . '?download=1');
+    }
+
+    public function test_authorized_mufti_can_download_answer_sheet(): void
+    {
+        $question = QuestionAndAnswer::create([
+            'user_id'           => $this->questionerUser->id,
+            'question_id'       => 'Q0999',
+            'title'             => 'Mufti Download Authorization Test',
+            'body'              => 'Question accessible to authorized scholar',
+            'status'            => 'assigned',
+            'madhab_id'         => $this->madhab->id,
+            'assigned_mufti_id' => $this->muftiUser->id,
+        ]);
+
+        $response = $this->actingAs($this->muftiUser)
+            ->get(route('admin.questions.answer-sheet.pdf', $question) . '?download=1');
+
+        $response->assertStatus(200);
+        $response->assertHeader('Content-Disposition', 'attachment; filename="Fatwa_Answer_Sheet_Q0999.html"');
+    }
+
+    public function test_unauthorized_questioner_or_guest_denied_pdf_access(): void
+    {
+        $question = QuestionAndAnswer::create([
+            'user_id'           => $this->questionerUser->id,
+            'question_id'       => 'Q1000',
+            'title'             => 'Confidential Inquiry',
+            'body'              => 'Confidential inquiry body',
+            'status'            => 'accepted',
+            'madhab_id'         => $this->madhab->id,
+            'assigned_mufti_id' => $this->muftiUser->id,
+        ]);
+
+        // 1. Unauthenticated guest is redirected to login
+        $guestResponse = $this->get(route('admin.questions.answer-sheet.pdf', $question));
+        $guestResponse->assertRedirect(route('login'));
+
+        // 2. Regular questioner is denied with 403 Forbidden
+        $questionerResponse = $this->actingAs($this->questionerUser)
+            ->get(route('admin.questions.answer-sheet.pdf', $question));
+        $questionerResponse->assertStatus(403);
     }
 
     public function test_qr_routing_redirects_unauthenticated_guest_to_login_with_intended_url(): void
@@ -169,7 +250,6 @@ class FatwaAnswerSheetPdfAndQrRoutingTest extends TestCase
             'question_id' => 'Q0715',
             'title'       => 'Test Inquiry Title',
             'body'        => 'Test question body',
-            'question'    => 'Test question body',
             'status'      => 'accepted',
             'madhab_id'   => $this->madhab->id,
         ]);
@@ -187,7 +267,6 @@ class FatwaAnswerSheetPdfAndQrRoutingTest extends TestCase
             'question_id'       => 'Q0715',
             'title'             => 'Test Inquiry Title',
             'body'              => 'Test question body',
-            'question'          => 'Test question body',
             'status'            => 'accepted',
             'madhab_id'         => $this->madhab->id,
             'assigned_mufti_id' => $this->muftiUser->id,
@@ -206,7 +285,6 @@ class FatwaAnswerSheetPdfAndQrRoutingTest extends TestCase
             'question_id' => 'Q0715',
             'title'       => 'Test Inquiry Title',
             'body'        => 'Test question body',
-            'question'    => 'Test question body',
             'status'      => 'accepted',
             'madhab_id'   => $this->madhab->id,
         ]);
@@ -224,7 +302,6 @@ class FatwaAnswerSheetPdfAndQrRoutingTest extends TestCase
             'question_id'         => 'Q0715',
             'title'               => 'Test Inquiry Title',
             'body'                => 'Test question body',
-            'question'            => 'Test question body',
             'status'              => 'accepted',
             'madhab_id'           => $this->madhab->id,
             'checked_approved_by' => $this->verifierMuftiUser->id,
@@ -243,13 +320,11 @@ class FatwaAnswerSheetPdfAndQrRoutingTest extends TestCase
             'question_id'        => 'Q0715',
             'title'              => 'Top Secret Fatwa Ruling Involving Royal Inheritance',
             'body'               => 'Detailed private sensitive inquiry body text that must never be leaked to public.',
-            'question'           => 'Detailed private sensitive inquiry body text that must never be leaked to public.',
             'status'             => 'accepted',
             'madhab_id'          => $this->madhab->id,
             'assigned_mufti_id'  => $this->muftiUser->id,
         ]);
 
-        // Regular questioner user tries to access QR
         $response = $this->actingAs($this->questionerUser)
             ->get(route('fatwa.workflow.qr', $question->question_id));
 
@@ -257,113 +332,7 @@ class FatwaAnswerSheetPdfAndQrRoutingTest extends TestCase
         $response->assertViewIs('errors.qr-unauthorized');
         $response->assertSee('403 · Authorization Required');
 
-        // Verify zero leakage of question title and body
         $response->assertDontSee('Top Secret Fatwa Ruling Involving Royal Inheritance');
         $response->assertDontSee('Detailed private sensitive inquiry body text');
-    }
-
-    public function test_accept_action_persists_pdf_document_in_storage_disk(): void
-    {
-        \Illuminate\Support\Facades\Storage::fake('local');
-
-        $question = QuestionAndAnswer::create([
-            'user_id'     => $this->questionerUser->id,
-            'question_id' => 'Q0888',
-            'title'       => 'Persistent Answer Sheet Storage Test',
-            'body'        => 'Verifying whether the answer sheet HTML/PDF is persisted into storage.',
-            'question'    => 'Verifying whether the answer sheet HTML/PDF is persisted into storage.',
-            'status'      => 'pending',
-            'madhab_id'   => $this->madhab->id,
-            'language'    => 'English',
-        ]);
-
-        $this->actingAs($this->adminUser)
-            ->post(route('admin.questions.accept', $question), [
-                'title'       => 'Persistent Answer Sheet Storage Test',
-                'language'    => 'English',
-                'category_id' => $this->category->id,
-            ]);
-
-        $expectedPath = 'fatwa_answer_sheets/answer_sheet_Q0888.html';
-        \Illuminate\Support\Facades\Storage::disk('local')->assertExists($expectedPath);
-
-        $question->refresh();
-        $this->assertEquals($expectedPath, $question->answer_sheet_path);
-    }
-
-    public function test_assigned_mufti_is_authorized_to_download_persisted_answer_sheet(): void
-    {
-        \Illuminate\Support\Facades\Storage::fake('local');
-
-        $question = QuestionAndAnswer::create([
-            'user_id'           => $this->questionerUser->id,
-            'question_id'       => 'Q0999',
-            'title'             => 'Assigned Mufti Download Authorization Test',
-            'body'              => 'Question assigned to Mufti Ahmad Kauzari',
-            'question'          => 'Question assigned to Mufti Ahmad Kauzari',
-            'status'            => 'accepted',
-            'madhab_id'         => $this->madhab->id,
-            'assigned_mufti_id' => $this->muftiUser->id,
-        ]);
-
-        // Pre-generate and persist
-        \App\Services\FatwaAnswerSheetService::generateAndPersist($question);
-
-        $response = $this->actingAs($this->muftiUser)
-            ->get(route('admin.questions.answer-sheet.pdf', $question) . '?download=1');
-
-        $response->assertStatus(200);
-        $response->assertHeader('Content-Disposition', 'attachment; filename="Fatwa_Answer_Sheet_Q0999.html"');
-    }
-
-    public function test_unassigned_mufti_is_denied_access_to_confidential_answer_sheet(): void
-    {
-        $question = QuestionAndAnswer::create([
-            'user_id'           => $this->questionerUser->id,
-            'question_id'       => 'Q1000',
-            'title'             => 'Confidential Inquiry Assigned to Another Mufti',
-            'body'              => 'Confidential inquiry body',
-            'question'          => 'Confidential inquiry body',
-            'status'            => 'accepted',
-            'madhab_id'         => $this->madhab->id,
-            'assigned_mufti_id' => $this->muftiUser->id, // Assigned to Ahmad, not Khalid
-        ]);
-
-        $response = $this->actingAs($this->otherMuftiUser)
-            ->get(route('admin.questions.answer-sheet.pdf', $question));
-
-        $response->assertStatus(403);
-    }
-
-    public function test_admin_questions_index_renders_download_button_for_accepted_questions(): void
-    {
-        $acceptedQ = QuestionAndAnswer::create([
-            'user_id'     => $this->questionerUser->id,
-            'question_id' => 'Q1001',
-            'title'       => 'Accepted Question for Index Test',
-            'body'        => 'Inquiry body',
-            'question'    => 'Inquiry body',
-            'status'      => 'accepted',
-            'madhab_id'   => $this->madhab->id,
-        ]);
-
-        $pendingQ = QuestionAndAnswer::create([
-            'user_id'     => $this->questionerUser->id,
-            'question_id' => 'Q1002',
-            'title'       => 'Pending Question for Index Test',
-            'body'        => 'Inquiry body',
-            'question'    => 'Inquiry body',
-            'status'      => 'pending',
-            'madhab_id'   => $this->madhab->id,
-        ]);
-
-        $response = $this->actingAs($this->adminUser)
-            ->get(route('admin.questions.index'));
-
-        $response->assertStatus(200);
-        // Assert download button for accepted question
-        $response->assertSee(route('admin.questions.answer-sheet.pdf', $acceptedQ) . '?download=1');
-        // Assert disabled indicator for pending question
-        $response->assertSee('Answer Sheet PDF available once inquiry is accepted');
     }
 }
