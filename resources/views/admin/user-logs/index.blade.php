@@ -110,6 +110,202 @@
         </div>
     </div>
 
+    {{-- ═══════════════════════════════════════════════════════════════════════
+         Role-Based Login Activity Analytics (non-Admin users, server-side)
+         ═══════════════════════════════════════════════════════════════════════ --}}
+    <div class="modern-card rounded-4 border bg-white shadow-2xs mb-4 overflow-hidden">
+        {{-- Analytics Header (collapsible, auto-opens when source=login) --}}
+        <div class="p-3 px-md-4 d-flex align-items-center justify-content-between border-bottom bg-light bg-opacity-50"
+             style="cursor:pointer;" data-bs-toggle="collapse" data-bs-target="#loginAnalyticsPanel" 
+             aria-expanded="{{ ($sourceFilter ?? '') === 'login' ? 'true' : 'false' }}">
+            <div class="d-flex align-items-center gap-2">
+                <div class="p-2 rounded-3 bg-primary bg-opacity-10 text-primary">
+                    <i class="bi bi-bar-chart-line-fill fs-5"></i>
+                </div>
+                <div>
+                    <h6 class="fw-bold mb-0 text-dark">Login Activity Analytics</h6>
+                    <span class="text-muted" style="font-size:0.76rem;">
+                        Non-admin users · role-based breakdown · filtered by date &amp; role selection
+                    </span>
+                </div>
+            </div>
+            <div class="d-flex align-items-center gap-2">
+                {{-- Role Filter Dropdown --}}
+                <select id="analytics-role-filter" class="form-select form-select-sm rounded-pill text-xs"
+                        style="min-width:140px;" onclick="event.stopPropagation()" onchange="syncAndApplyRole(this.value)">
+                    <option value="all" {{ ($role ?? 'all') === 'all' ? 'selected' : '' }}>All Roles</option>
+                    @foreach ($allRoles as $r)
+                        @if (strtolower($r->name) !== 'admin')
+                            <option value="{{ strtolower($r->name) }}"
+                                {{ strtolower($role ?? '') === strtolower($r->name) ? 'selected' : '' }}>
+                                {{ ucfirst($r->name) }}
+                            </option>
+                        @endif
+                    @endforeach
+                </select>
+                <i class="bi bi-chevron-down text-muted" id="analytics-chevron" 
+                   style="transition:transform 0.2s; {{ ($sourceFilter ?? '') === 'login' ? 'transform:rotate(180deg);' : '' }}"></i>
+            </div>
+        </div>
+
+        {{-- Collapsible Body --}}
+        <div class="collapse {{ ($sourceFilter ?? '') === 'login' ? 'show' : '' }}" id="loginAnalyticsPanel">
+            <div class="p-3 px-md-4">
+
+                {{-- Summary Cards Row: Clean, high-contrast modern card design --}}
+                <div class="row g-3 mb-4">
+                    {{-- Card 1: Non-Admin Login Events --}}
+                    <div class="col-12 col-md-4">
+                        <div class="p-3.5 rounded-3 bg-white border shadow-2xs h-100">
+                            <div class="d-flex justify-content-between align-items-start mb-2">
+                                <span class="text-muted text-uppercase fw-bold" style="font-size: 0.72rem; letter-spacing: 0.5px;">Login Events</span>
+                                <div class="p-2 rounded-3 text-success" style="background-color: rgba(25, 135, 84, 0.1);">
+                                    <i class="bi bi-shield-check fs-5"></i>
+                                </div>
+                            </div>
+                            <h3 class="fw-bold text-dark mb-1" id="analytics-login-total">{{ number_format($analyticsLoginTotal) }}</h3>
+                            <div class="d-flex align-items-center text-muted" style="font-size: 0.74rem;">
+                                <span class="badge bg-success bg-opacity-10 text-success rounded-pill px-2 py-0.5 fw-semibold me-1">Non-Admin</span>
+                                <span>Total login sessions</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    {{-- Card 2: Distinct Non-Admin Users --}}
+                    <div class="col-12 col-md-4">
+                        <div class="p-3.5 rounded-3 bg-white border shadow-2xs h-100">
+                            <div class="d-flex justify-content-between align-items-start mb-2">
+                                <span class="text-muted text-uppercase fw-bold" style="font-size: 0.72rem; letter-spacing: 0.5px;">Unique Users</span>
+                                <div class="p-2 rounded-3 text-primary" style="background-color: rgba(13, 110, 253, 0.1);">
+                                    <i class="bi bi-people-fill fs-5"></i>
+                                </div>
+                            </div>
+                            <h3 class="fw-bold text-dark mb-1" id="analytics-unique-users">{{ number_format($analyticsUniqueUsers) }}</h3>
+                            <div class="d-flex align-items-center text-muted" style="font-size: 0.74rem;">
+                                <span class="badge bg-primary bg-opacity-10 text-primary rounded-pill px-2 py-0.5 fw-semibold me-1">Accounts</span>
+                                <span>Distinct users logged in</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    {{-- Card 3: Actions Recorded After Login --}}
+                    <div class="col-12 col-md-4">
+                        <div class="p-3.5 rounded-3 bg-white border shadow-2xs h-100">
+                            <div class="d-flex justify-content-between align-items-start mb-2">
+                                <span class="text-muted text-uppercase fw-bold" style="font-size: 0.72rem; letter-spacing: 0.5px;">Actions Recorded</span>
+                                <div class="p-2 rounded-3 text-info" style="background-color: rgba(13, 202, 240, 0.15);">
+                                    <i class="bi bi-activity fs-5"></i>
+                                </div>
+                            </div>
+                            <h3 class="fw-bold text-dark mb-1" id="analytics-action-total">{{ number_format($analyticsActionTotal) }}</h3>
+                            <div class="d-flex align-items-center text-muted" style="font-size: 0.74rem;">
+                                <span class="badge bg-info bg-opacity-10 text-dark rounded-pill px-2 py-0.5 fw-semibold me-1">Activity</span>
+                                <span>User-level actions in period</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                {{-- Role-Level Summary Table --}}
+                @if ($roleSummary->isNotEmpty())
+                <div class="mb-4 bg-white rounded-3 border p-3 shadow-2xs">
+                    <h6 class="fw-bold text-dark mb-2.5 d-flex align-items-center gap-1.5" style="font-size:0.82rem;">
+                        <i class="bi bi-people-fill text-primary"></i> 
+                        <span>Login Breakdown by Role</span>
+                    </h6>
+                    <div class="table-responsive">
+                        <table class="table table-sm table-hover align-middle mb-0" style="font-size:0.80rem;">
+                            <thead class="table-light">
+                                <tr>
+                                    <th class="fw-semibold text-muted text-uppercase" style="font-size:0.70rem;">Role</th>
+                                    <th class="fw-semibold text-muted text-uppercase text-end" style="font-size:0.70rem;">Login Events</th>
+                                    <th class="fw-semibold text-muted text-uppercase text-end" style="font-size:0.70rem;">Unique Users</th>
+                                    <th class="fw-semibold text-muted text-uppercase text-end" style="font-size:0.70rem;">User Actions</th>
+                                    <th class="fw-semibold text-muted text-uppercase text-end" style="font-size:0.70rem;">Last Login</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach ($roleSummary as $rs)
+                                <tr>
+                                    <td>
+                                        <span class="badge rounded-pill
+                                            @if(strtolower($rs->role_name)==='mufti') bg-warning text-dark
+                                            @elseif(strtolower($rs->role_name)==='questioner') bg-primary text-white
+                                            @else bg-secondary text-white @endif
+                                            px-2.5 py-1 fw-semibold" style="font-size:0.75rem;">
+                                            {{ ucfirst($rs->role_name) }}
+                                        </span>
+                                    </td>
+                                    <td class="text-end fw-bold text-dark">{{ number_format($rs->login_count) }}</td>
+                                    <td class="text-end text-muted">{{ number_format($rs->unique_users) }}</td>
+                                    <td class="text-end text-muted">{{ number_format($rs->action_count) }}</td>
+                                    <td class="text-end text-muted">
+                                        {{ $rs->last_login ? \Carbon\Carbon::parse($rs->last_login)->diffForHumans() : '—' }}
+                                    </td>
+                                </tr>
+                                @endforeach
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                @endif
+
+                {{-- User-Level Summary Table --}}
+                @if ($userSummary->isNotEmpty())
+                <div class="bg-white rounded-3 border p-3 shadow-2xs">
+                    <h6 class="fw-bold text-dark mb-2.5 d-flex align-items-center justify-content-between" style="font-size:0.82rem;">
+                        <span class="d-flex align-items-center gap-1.5">
+                            <i class="bi bi-person-check-fill text-success"></i>
+                            <span>Top Active Accounts by Login Frequency</span>
+                        </span>
+                        <span class="badge bg-light text-muted border fw-normal" style="font-size:0.70rem;">Excludes Admin accounts</span>
+                    </h6>
+                    <div class="table-responsive">
+                        <table class="table table-sm table-hover align-middle mb-0" style="font-size:0.80rem;">
+                            <thead class="table-light">
+                                <tr>
+                                    <th class="fw-semibold text-muted text-uppercase" style="width:30px; font-size:0.70rem;">#</th>
+                                    <th class="fw-semibold text-muted text-uppercase" style="font-size:0.70rem;">User Details</th>
+                                    <th class="fw-semibold text-muted text-uppercase" style="font-size:0.70rem;">Role</th>
+                                    <th class="fw-semibold text-muted text-uppercase text-end" style="font-size:0.70rem;">Logins</th>
+                                    <th class="fw-semibold text-muted text-uppercase text-end" style="font-size:0.70rem;">User Actions</th>
+                                    <th class="fw-semibold text-muted text-uppercase text-end" style="font-size:0.70rem;">Last Login</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach ($userSummary as $i => $us)
+                                <tr>
+                                    <td class="text-muted fw-semibold">{{ $i + 1 }}</td>
+                                    <td>
+                                        <div class="fw-semibold text-dark">{{ $us->user_name }}</div>
+                                        <div class="text-muted" style="font-size:0.72rem;">{{ $us->user_email }}</div>
+                                    </td>
+                                    <td>
+                                        <span class="badge rounded-pill
+                                            @if(strtolower($us->role_name)==='mufti') bg-warning text-dark
+                                            @elseif(strtolower($us->role_name)==='questioner') bg-primary text-white
+                                            @else bg-secondary text-white @endif
+                                            px-2 py-0.5 fw-semibold" style="font-size:0.72rem;">
+                                            {{ ucfirst($us->role_name) }}
+                                        </span>
+                                    </td>
+                                    <td class="text-end fw-bold text-success">{{ number_format($us->login_count) }}</td>
+                                    <td class="text-end text-muted">{{ number_format($us->action_count) }}</td>
+                                    <td class="text-end text-muted" style="font-size:0.76rem;">
+                                        {{ $us->last_login ? \Carbon\Carbon::parse($us->last_login)->diffForHumans() : '—' }}
+                                    </td>
+                                </tr>
+                                @endforeach
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                @endif
+
+            </div>{{-- /collapse body --}}
+        </div>
+    </div>
+
     {{-- Main Container Card --}}
     <div class="modern-card rounded-4 border bg-white overflow-hidden shadow-2xs mb-4">
 
@@ -118,7 +314,7 @@
             <div class="row g-3 align-items-center">
                 
                 {{-- Universal Live Search Input --}}
-                <div class="col-12 col-md-5 col-xl-4">
+                <div class="col-12 col-md-4 col-xl-3">
                     <div class="position-relative">
                         <i class="bi bi-search position-absolute top-50 start-0 translate-middle-y ms-3 text-muted"></i>
                         <input type="text" id="user-logs-search" class="form-control rounded-pill ps-5 pe-5 py-2" 
@@ -131,8 +327,22 @@
                     </div>
                 </div>
 
+                {{-- Role Filter --}}
+                <div class="col-6 col-md-4 col-xl-2">
+                    <select id="role-filter" class="form-select rounded-pill py-2 text-xs" onchange="syncAndApplyRole(this.value)">
+                        <option value="all" {{ ($role ?? 'all') === 'all' ? 'selected' : '' }}>All Roles</option>
+                        @foreach ($allRoles ?? [] as $r)
+                            @if (strtolower($r->name) !== 'admin')
+                                <option value="{{ strtolower($r->name) }}" {{ strtolower($role ?? '') === strtolower($r->name) ? 'selected' : '' }}>
+                                    👤 {{ ucfirst($r->name) }}
+                                </option>
+                            @endif
+                        @endforeach
+                    </select>
+                </div>
+
                 {{-- Status Filter --}}
-                <div class="col-6 col-md-3 col-xl-2">
+                <div class="col-6 col-md-4 col-xl-2">
                     <select id="status-filter" class="form-select rounded-pill py-2 text-xs" onchange="applyFilters()">
                         <option value="all" {{ ($status ?? 'all') === 'all' ? 'selected' : '' }}>All Statuses</option>
                         <option value="failed" {{ ($status ?? '') === 'failed' ? 'selected' : '' }}>❌ Failed (Issues)</option>
@@ -158,7 +368,7 @@
                 </div>
 
                 {{-- Date Range Filter --}}
-                <div class="col-6 col-md-3 col-xl-2">
+                <div class="col-6 col-md-4 col-xl-2">
                     <select id="date-range-filter" class="form-select rounded-pill py-2 text-xs" onchange="applyFilters()">
                         <option value="all" {{ ($dateRange ?? 'all') === 'all' ? 'selected' : '' }}>All Time</option>
                         <option value="today" {{ ($dateRange ?? '') === 'today' ? 'selected' : '' }}>📅 Today</option>
@@ -167,10 +377,10 @@
                     </select>
                 </div>
 
-                {{-- Rows Per Page: replaced selector with info badge (8 fixed) --}}
-                <div class="col-6 col-md-3 col-xl-2 d-flex align-items-center">
-                    <span class="badge bg-light text-muted border rounded-pill px-3 py-2 text-xs">
-                        <i class="bi bi-layout-text-window-reverse me-1"></i>8 rows / page
+                {{-- Rows Per Page: badge (8 fixed) --}}
+                <div class="col-12 col-md-4 col-xl-1 d-flex align-items-center justify-content-xl-end">
+                    <span class="badge bg-light text-muted border rounded-pill px-2.5 py-2 text-xs text-nowrap">
+                        8 rows/p
                     </span>
                 </div>
             </div>
@@ -318,6 +528,14 @@ let currentLogSource = '{{ $sourceFilter ?? 'all' }}';
 
 function quickFilterSource(src) {
     currentLogSource = src;
+    if (src === 'login') {
+        const panel = document.getElementById('loginAnalyticsPanel');
+        if (panel && !panel.classList.contains('show')) {
+            try {
+                const collapseInstance = new bootstrap.Collapse(panel, { toggle: true });
+            } catch (err) {}
+        }
+    }
     fetchLogsAjax();
 }
 
@@ -340,6 +558,14 @@ function quickFilterToday() {
     fetchLogsAjax();
 }
 
+function syncAndApplyRole(val) {
+    const mainRole = document.getElementById('role-filter');
+    const analyticsRole = document.getElementById('analytics-role-filter');
+    if (mainRole && mainRole.value !== val) mainRole.value = val;
+    if (analyticsRole && analyticsRole.value !== val) analyticsRole.value = val;
+    fetchLogsAjax();
+}
+
 function resetAllFilters() {
     currentLogSource = 'all';
     document.getElementById('user-logs-search').value = '';
@@ -347,6 +573,10 @@ function resetAllFilters() {
     document.getElementById('status-filter').value = 'all';
     document.getElementById('action-filter').value = 'all';
     document.getElementById('date-range-filter').value = 'all';
+    const mainRole = document.getElementById('role-filter');
+    if (mainRole) mainRole.value = 'all';
+    const roleEl = document.getElementById('analytics-role-filter');
+    if (roleEl) roleEl.value = 'all';
     fetchLogsAjax();
 }
 
@@ -368,6 +598,7 @@ async function fetchLogsAjax(callback) {
     const status = document.getElementById('status-filter')?.value || 'all';
     const action = document.getElementById('action-filter')?.value || 'all';
     const dateRange = document.getElementById('date-range-filter')?.value || 'all';
+    const role = document.getElementById('role-filter')?.value || document.getElementById('analytics-role-filter')?.value || 'all';
 
     const params = new URLSearchParams({
         search: search,
@@ -375,6 +606,7 @@ async function fetchLogsAjax(callback) {
         action: action,
         source: currentLogSource,
         date_range: dateRange,
+        role: role,
         per_page: '8'
     });
 
@@ -419,6 +651,13 @@ async function fetchLogsAjax(callback) {
                 if (document.getElementById('stat-success-logins')) document.getElementById('stat-success-logins').innerText = data.stats.successLogins;
                 if (document.getElementById('stat-failed-logins')) document.getElementById('stat-failed-logins').innerText = data.stats.failedLogins;
                 if (document.getElementById('stat-active-users')) document.getElementById('stat-active-users').innerText = data.stats.activeToday;
+            }
+
+            // Update role analytics numbers if returned
+            if (data.analytics) {
+                if (document.getElementById('analytics-login-total')) document.getElementById('analytics-login-total').innerText = data.analytics.loginTotal;
+                if (document.getElementById('analytics-unique-users')) document.getElementById('analytics-unique-users').innerText = data.analytics.uniqueUsers;
+                if (document.getElementById('analytics-action-total')) document.getElementById('analytics-action-total').innerText = data.analytics.actionTotal;
             }
         }
     } catch (e) {
@@ -532,5 +771,19 @@ async function openLogInspectModal(logId, source = 'activity') {
         modalBody.innerHTML = `<div class="alert alert-danger">Error retrieving diagnostic details: ${e.message}</div>`;
     }
 }
+
+// Analytics panel chevron toggle
+document.addEventListener('DOMContentLoaded', () => {
+    const panel = document.getElementById('loginAnalyticsPanel');
+    const chevron = document.getElementById('analytics-chevron');
+    if (panel && chevron) {
+        panel.addEventListener('show.bs.collapse', () => {
+            chevron.style.transform = 'rotate(180deg)';
+        });
+        panel.addEventListener('hide.bs.collapse', () => {
+            chevron.style.transform = 'rotate(0deg)';
+        });
+    }
+});
 </script>
 @endpush

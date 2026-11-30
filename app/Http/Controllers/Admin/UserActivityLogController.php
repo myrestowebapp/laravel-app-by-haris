@@ -437,6 +437,42 @@ class UserActivityLogController extends Controller
             });
         }
 
+        // ─── 7b. Apply Role Filter ────────────────────────────────────────────
+        if ($role !== 'all') {
+            $rLower = strtolower($role);
+            $sActivity->whereRaw('LOWER(COALESCE(user_role, "questioner")) = ?', [$rLower]);
+            $sLogin->whereRaw('LOWER(COALESCE(roles.name, "questioner")) = ?', [$rLower]);
+
+            if ($rLower === 'mufti') {
+                $sVisitor->whereRaw('LOWER(roles.name) = "mufti"');
+                $sFatwa->where(function ($q) {
+                    $q->whereRaw('LOWER(roles.name) = "mufti"')
+                      ->orWhere('fatwa_activity_logs.event', 'like', 'scholar_%');
+                });
+                $sHealth->whereRaw('1=0');
+                $sApi->whereRaw('1=0');
+                $sIntegrity->whereRaw('1=0');
+            } elseif ($rLower === 'questioner') {
+                $sVisitor->whereRaw('LOWER(roles.name) = "questioner"');
+                $sFatwa->whereRaw('LOWER(roles.name) = "questioner"');
+                $sHealth->whereRaw('1=0');
+                $sApi->whereRaw('1=0');
+                $sIntegrity->whereRaw('1=0');
+            } elseif ($rLower === 'admin') {
+                $sVisitor->whereRaw('LOWER(roles.name) = "admin"');
+                $sFatwa->whereRaw('LOWER(roles.name) = "admin"');
+                $sHealth->whereRaw('1=0');
+                $sApi->whereRaw('1=0');
+                $sIntegrity->whereRaw('1=1');
+            } else {
+                $sVisitor->whereRaw('LOWER(roles.name) = ?', [$rLower]);
+                $sFatwa->whereRaw('LOWER(roles.name) = ?', [$rLower]);
+                $sHealth->whereRaw('1=0');
+                $sApi->whereRaw('1=0');
+                $sIntegrity->whereRaw('1=0');
+            }
+        }
+
         // ─── 8. Construct Dynamic UNION ───────────────────────────────────────
         $firstQuery = array_shift($sources);
         $unionSql = $firstQuery;
@@ -526,6 +562,128 @@ class UserActivityLogController extends Controller
             ->distinct('ip_address')
             ->count('ip_address');
 
+        // ─── 12. Role-Based Login Activity Analytics (non-admin, server-side) ──
+        // Build base date filter closure for analytics queries
+        $analyticsDateFilter = function ($q) use ($dateFrom) {
+            if ($dateFrom) {
+                $q->where('user_login_logs.login_at', '>=', $dateFrom)
+                  ->orWhere('user_login_logs.created_at', '>=', $dateFrom);
+            }
+        };
+
+        // 12a. Summary stats — login events, unique users, action events (excludes admin role)
+        $loginAnalyticsQuery = DB::table('user_login_logs')
+            ->join('users', 'user_login_logs.user_id', '=', 'users.id')
+            ->join('roles', 'users.role_id', '=', 'roles.id')
+            ->whereRaw('LOWER(roles.name) != ?', ['admin']);
+        if ($dateFrom) {
+            $loginAnalyticsQuery->where(function ($q) use ($dateFrom) {
+                $q->where('user_login_logs.login_at', '>=', $dateFrom)
+                  ->orWhere('user_login_logs.created_at', '>=', $dateFrom);
+            });
+        }
+        // Apply role filter for analytics too
+        if ($role !== 'all') {
+            $loginAnalyticsQuery->whereRaw('LOWER(roles.name) = ?', [strtolower($role)]);
+        }
+
+        $analyticsLoginTotal   = (clone $loginAnalyticsQuery)->count();
+        $analyticsUniqueUsers  = (clone $loginAnalyticsQuery)->distinct('user_login_logs.user_id')->count('user_login_logs.user_id');
+
+        $activityAnalyticsQuery = DB::table('user_activity_logs')
+            ->join('users', 'user_activity_logs.user_id', '=', 'users.id')
+            ->join('roles', 'users.role_id', '=', 'roles.id')
+            ->whereRaw('LOWER(roles.name) != ?', ['admin']);
+        if ($dateFrom) {
+            $activityAnalyticsQuery->where('user_activity_logs.created_at', '>=', $dateFrom);
+        }
+        if ($role !== 'all') {
+            $activityAnalyticsQuery->whereRaw('LOWER(roles.name) = ?', [strtolower($role)]);
+        }
+        $analyticsActionTotal = (clone $activityAnalyticsQuery)->count();
+
+        // 12b. Role-Level Summary — per role: login count, unique users, total actions, last login
+        $roleSummaryBase = DB::table('user_login_logs')
+            ->join('users', 'user_login_logs.user_id', '=', 'users.id')
+            ->join('roles', 'users.role_id', '=', 'roles.id')
+            ->whereRaw('LOWER(roles.name) != ?', ['admin'])
+            ->select([
+                'roles.name as role_name',
+                DB::raw('COUNT(user_login_logs.id) as login_count'),
+                DB::raw('COUNT(DISTINCT user_login_logs.user_id) as unique_users'),
+                DB::raw('MAX(COALESCE(user_login_logs.login_at, user_login_logs.created_at)) as last_login'),
+            ])
+            ->groupBy('roles.id', 'roles.name');
+        if ($dateFrom) {
+            $roleSummaryBase->where(function ($q) use ($dateFrom) {
+                $q->where('user_login_logs.login_at', '>=', $dateFrom)
+                  ->orWhere('user_login_logs.created_at', '>=', $dateFrom);
+            });
+        }
+        if ($role !== 'all') {
+            $roleSummaryBase->whereRaw('LOWER(roles.name) = ?', [strtolower($role)]);
+        }
+        $roleSummary = $roleSummaryBase->get();
+
+        // Add action count per role
+        $roleActionCounts = DB::table('user_activity_logs')
+            ->join('users', 'user_activity_logs.user_id', '=', 'users.id')
+            ->join('roles', 'users.role_id', '=', 'roles.id')
+            ->whereRaw('LOWER(roles.name) != ?', ['admin'])
+            ->select(['roles.name as role_name', DB::raw('COUNT(*) as action_count')])
+            ->groupBy('roles.id', 'roles.name');
+        if ($dateFrom) {
+            $roleActionCounts->where('user_activity_logs.created_at', '>=', $dateFrom);
+        }
+        $roleActionMap = $roleActionCounts->get()->keyBy('role_name');
+        $roleSummary = $roleSummary->map(function ($row) use ($roleActionMap) {
+            $row->action_count = $roleActionMap[$row->role_name]->action_count ?? 0;
+            return $row;
+        });
+
+        // 12c. User-Level Summary — top users by login count (excludes admin)
+        $userSummaryQuery = DB::table('user_login_logs')
+            ->join('users', 'user_login_logs.user_id', '=', 'users.id')
+            ->join('roles', 'users.role_id', '=', 'roles.id')
+            ->whereRaw('LOWER(roles.name) != ?', ['admin'])
+            ->select([
+                'users.id as user_id',
+                'users.name as user_name',
+                'users.email as user_email',
+                'roles.name as role_name',
+                DB::raw('COUNT(user_login_logs.id) as login_count'),
+                DB::raw('MAX(COALESCE(user_login_logs.login_at, user_login_logs.created_at)) as last_login'),
+            ])
+            ->groupBy('users.id', 'users.name', 'users.email', 'roles.id', 'roles.name')
+            ->orderByDesc(DB::raw('COUNT(user_login_logs.id)'))
+            ->limit(10);
+        if ($dateFrom) {
+            $userSummaryQuery->where(function ($q) use ($dateFrom) {
+                $q->where('user_login_logs.login_at', '>=', $dateFrom)
+                  ->orWhere('user_login_logs.created_at', '>=', $dateFrom);
+            });
+        }
+        if ($role !== 'all') {
+            $userSummaryQuery->whereRaw('LOWER(roles.name) = ?', [strtolower($role)]);
+        }
+        $userSummary = $userSummaryQuery->get();
+
+        // Add per-user action counts
+        $userIds4Analytics = $userSummary->pluck('user_id')->filter()->unique();
+        $userActionCountMap = DB::table('user_activity_logs')
+            ->whereIn('user_id', $userIds4Analytics)
+            ->select(['user_id', DB::raw('COUNT(*) as action_count')])
+            ->groupBy('user_id')
+            ->get()
+            ->keyBy('user_id');
+        $userSummary = $userSummary->map(function ($row) use ($userActionCountMap) {
+            $row->action_count = $userActionCountMap[$row->user_id]->action_count ?? 0;
+            return $row;
+        });
+
+        // Fetch all roles for the role filter dropdown
+        $allRoles = DB::table('roles')->orderBy('name')->get();
+
         // AJAX response (Server-side dynamic reload)
         if ($request->ajax() || $request->header('X-Live-Search')) {
             return response()->json([
@@ -549,6 +707,11 @@ class UserActivityLogController extends Controller
                     'activeToday'    => number_format($activeUsersToday),
                     'uniqueVisitors' => number_format($uniqueVisitorsToday),
                 ],
+                'analytics' => [
+                    'loginTotal'  => number_format($analyticsLoginTotal),
+                    'uniqueUsers' => number_format($analyticsUniqueUsers),
+                    'actionTotal' => number_format($analyticsActionTotal),
+                ],
             ]);
         }
 
@@ -568,7 +731,13 @@ class UserActivityLogController extends Controller
             'dateRange',
             'sort',
             'direction',
-            'perPage'
+            'perPage',
+            'analyticsLoginTotal',
+            'analyticsUniqueUsers',
+            'analyticsActionTotal',
+            'roleSummary',
+            'userSummary',
+            'allRoles'
         ));
     }
 

@@ -5,6 +5,7 @@ namespace App\Services\SystemHealth;
 use App\Mail\SystemHealthOtpMail;
 use App\Models\SystemHealthAuditLog;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Log;
@@ -284,10 +285,22 @@ class DiagnosticAuthService
     }
 
     /**
-     * Check if current session possesses valid, unexpired diagnostic access.
+     * Check if current session possesses valid, unexpired diagnostic access
+     * or if user is an authenticated platform Administrator.
      */
     public function isAuthenticated(Request $request): bool
     {
+        // 1. Direct pass for authenticated Administrator
+        if (Auth::check()) {
+            $user = Auth::user();
+            $isAdmin = method_exists($user, 'hasRole')
+                ? $user->hasRole('admin')
+                : (strtolower(trim($user->role?->name ?? '')) === 'admin');
+            if ($isAdmin) {
+                return true;
+            }
+        }
+
         if (!$request->hasSession()) {
             return false;
         }

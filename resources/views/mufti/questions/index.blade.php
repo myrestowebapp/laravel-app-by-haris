@@ -118,7 +118,7 @@
                         <span class="material-symbols-outlined text-[15px]">history</span>
                     </a>
                 @endif
-                <a href="{{ route('admin.questions.answer-sheet.pdf', $q) }}?download=1" target="_blank" class="px-2.5 py-2 rounded bg-surface-container border border-outline-variant text-primary hover:bg-surface-container-high transition-all flex items-center justify-center" title="Download Answer Sheet PDF">
+                <a href="{{ route('admin.questions.answer-sheet.pdf', $q) }}?download=1" class="px-2.5 py-2 rounded bg-surface-container border border-outline-variant text-primary hover:bg-surface-container-high transition-all flex items-center justify-center" title="Download Answer Sheet PDF">
                     <span class="material-symbols-outlined text-[18px]">description</span>
                 </a>
             </div>
@@ -195,7 +195,6 @@
                     <td class="py-3 px-6 text-right whitespace-nowrap">
                         <div class="inline-flex items-center gap-1.5 justify-end">
                             <a href="{{ route('admin.questions.answer-sheet.pdf', $q) }}?download=1" 
-                               target="_blank" 
                                class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded bg-surface-container border border-outline-variant/80 text-primary hover:bg-surface-container-high text-[12px] font-medium transition-all shadow-sm"
                                title="Download Answer Sheet PDF (#{{ $q->question_id }})">
                                 <span class="material-symbols-outlined text-[15px]">description</span>

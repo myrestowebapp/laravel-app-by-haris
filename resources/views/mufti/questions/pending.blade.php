@@ -93,7 +93,7 @@
                     <span>Answer Now</span>
                     <span class="material-symbols-outlined text-[15px]">arrow_forward</span>
                 </a>
-                <a href="{{ route('admin.questions.answer-sheet.pdf', $q) }}?download=1" target="_blank" class="px-2.5 py-2 rounded bg-surface-container border border-outline-variant text-primary hover:bg-surface-container-high transition-all inline-flex items-center justify-center shadow-xs" title="Download Answer Sheet PDF">
+                <a href="{{ route('admin.questions.answer-sheet.pdf', $q) }}?download=1" class="px-2.5 py-2 rounded bg-surface-container border border-outline-variant text-primary hover:bg-surface-container-high transition-all inline-flex items-center justify-center shadow-xs" title="Download Answer Sheet PDF">
                     <span class="material-symbols-outlined text-[18px]">description</span>
                 </a>
             </div>
@@ -178,7 +178,7 @@
                                 <span>Answer Now</span>
                                 <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
                             </a>
-                            <a href="{{ route('admin.questions.answer-sheet.pdf', $q) }}?download=1" target="_blank" class="p-1.5 rounded bg-surface-container border border-outline-variant text-primary hover:bg-surface-container-high transition-all inline-flex items-center justify-center shadow-xs" title="Download Answer Sheet PDF">
+                            <a href="{{ route('admin.questions.answer-sheet.pdf', $q) }}?download=1" class="p-1.5 rounded bg-surface-container border border-outline-variant text-primary hover:bg-surface-container-high transition-all inline-flex items-center justify-center shadow-xs" title="Download Answer Sheet PDF">
                                 <span class="material-symbols-outlined text-[16px]">description</span>
                             </a>
                         </div>

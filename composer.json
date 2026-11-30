@@ -11,6 +11,7 @@
         "laravel/sanctum": "^4.3",
         "laravel/socialite": "^5.24",
         "laravel/tinker": "^2.10.1",
+        "mpdf/mpdf": "^8.3",
         "predis/predis": "*",
         "spatie/laravel-permission": "^7.2"
     },

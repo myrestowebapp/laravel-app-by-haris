@@ -82,7 +82,7 @@
             <span>Workspace</span>
         </a>
 
-        <a href="{{ route('admin.questions.answer-sheet.pdf', $question) }}" target="_blank" class="px-3 py-1.5 rounded bg-surface-container border border-outline-variant text-primary hover:bg-primary/10 text-[13px] font-medium inline-flex items-center gap-1.5 transition-all shadow-xs" title="Download Official Fatwa Answer Sheet PDF">
+        <a href="{{ route('admin.questions.answer-sheet.pdf', $question) }}?download=1" class="px-3 py-1.5 rounded bg-surface-container border border-outline-variant text-primary hover:bg-primary/10 text-[13px] font-medium inline-flex items-center gap-1.5 transition-all shadow-xs" title="Download Official Fatwa Answer Sheet PDF">
             <span class="material-symbols-outlined text-[16px]">description</span>
             <span>Answer Sheet PDF</span>
         </a>
@@ -162,7 +162,7 @@
                 </div>
 
                 <div class="flex items-center gap-2">
-                    <a href="{{ route('admin.questions.answer-sheet.pdf', $question) }}" target="_blank" class="px-3 py-1.5 rounded bg-surface-container border border-outline-variant text-primary hover:bg-primary/10 text-[13px] font-medium inline-flex items-center gap-1.5 transition-all shadow-xs" title="Download Official Fatwa Answer Sheet PDF">
+                    <a href="{{ route('admin.questions.answer-sheet.pdf', $question) }}?download=1" class="px-3 py-1.5 rounded bg-surface-container border border-outline-variant text-primary hover:bg-primary/10 text-[13px] font-medium inline-flex items-center gap-1.5 transition-all shadow-xs" title="Download Official Fatwa Answer Sheet PDF">
             <span class="material-symbols-outlined text-[16px]">description</span>
             <span>Answer Sheet PDF</span>
         </a>

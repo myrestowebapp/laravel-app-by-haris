@@ -295,7 +295,7 @@
                             </a>
 
                             {{-- Answer Sheet PDF --}}
-                            <a href="{{ route('admin.questions.answer-sheet.pdf', $question) }}" target="_blank" class="btn btn-sm btn-outline-success rounded-pill px-3 py-1.5 fw-semibold d-inline-flex align-items-center gap-1.5" title="Print/Download Official Fatwa Answer Sheet PDF">
+                            <a href="{{ route('admin.questions.answer-sheet.pdf', $question) }}?download=1" class="btn btn-sm btn-outline-success rounded-pill px-3 py-1.5 fw-semibold d-inline-flex align-items-center gap-1.5" title="Download Official Fatwa Answer Sheet PDF">
                                 <i class="bi bi-file-earmark-pdf-fill"></i>
                                 <span>Answer Sheet PDF</span>
                             </a>
@@ -1210,7 +1210,13 @@
             const pdfUrl = @json(session('auto_download_pdf_url'));
             if (pdfUrl) {
                 setTimeout(function() {
-                    window.open(pdfUrl, '_blank');
+                    const a = document.createElement('a');
+                    a.href = pdfUrl;
+                    a.setAttribute('download', '');
+                    a.style.display = 'none';
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
                 }, 300);
             }
         });

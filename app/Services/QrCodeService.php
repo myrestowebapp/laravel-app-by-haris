@@ -652,4 +652,41 @@ class QrCodeService
         $svg = self::generateSvg($text, $size, $margin, $ecc);
         return 'data:image/svg+xml;utf8,' . rawurlencode($svg);
     }
+
+    /**
+     * Render QR code as PNG Base64 Data URI via GD for maximum PDF engine compatibility.
+     * Falls back to Base64 SVG Data URI if GD is unavailable.
+     */
+    public static function generatePngDataUri(string $text, int $scale = 5, int $margin = 2, int $ecc = self::ECC_M): string
+    {
+        if (!function_exists('imagecreatetruecolor')) {
+            return 'data:image/svg+xml;base64,' . base64_encode(self::generateSvg($text, 140, $margin, $ecc));
+        }
+
+        $matrix = self::generateMatrix($text, $ecc);
+        $moduleCount = count($matrix);
+        $imgSize = ($moduleCount + ($margin * 2)) * $scale;
+
+        $im = imagecreatetruecolor($imgSize, $imgSize);
+        $white = imagecolorallocate($im, 255, 255, 255);
+        $black = imagecolorallocate($im, 0, 0, 0);
+        imagefill($im, 0, 0, $white);
+
+        for ($r = 0; $r < $moduleCount; $r++) {
+            for ($c = 0; $c < $moduleCount; $c++) {
+                if ($matrix[$r][$c] === 1) {
+                    $x1 = ($c + $margin) * $scale;
+                    $y1 = ($r + $margin) * $scale;
+                    imagefilledrectangle($im, $x1, $y1, $x1 + $scale - 1, $y1 + $scale - 1, $black);
+                }
+            }
+        }
+
+        ob_start();
+        imagepng($im);
+        $pngBytes = ob_get_clean();
+        imagedestroy($im);
+
+        return 'data:image/png;base64,' . base64_encode((string) $pngBytes);
+    }
 }

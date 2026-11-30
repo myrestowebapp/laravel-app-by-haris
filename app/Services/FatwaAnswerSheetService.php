@@ -6,6 +6,12 @@ use App\Models\FatwaActivityLog;
 use App\Models\QuestionAndAnswer;
 use App\Models\User;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Storage;
+use Mpdf\Config\ConfigVariables;
+use Mpdf\Config\FontVariables;
+use Mpdf\Mpdf;
+use Mpdf\Output\Destination;
 use Symfony\Component\HttpFoundation\Response;
 
 class FatwaAnswerSheetService
@@ -33,9 +39,9 @@ class FatwaAnswerSheetService
     }
 
     /**
-     * Dynamically render the Answer Sheet in-memory (No permanent server storage).
+     * Render the Answer Sheet Blade template into HTML for PDF generation.
      */
-    public static function render(QuestionAndAnswer $question): string
+    public static function renderHtml(QuestionAndAnswer $question): string
     {
         $question->loadMissing(['category', 'madhab', 'assignedMufti', 'approver', 'user']);
 
@@ -45,13 +51,170 @@ class FatwaAnswerSheetService
     }
 
     /**
-     * Dynamically generate and serve the on-demand Answer Sheet PDF/HTML without server persistence.
-     *
-     * @param QuestionAndAnswer $question
-     * @param bool $asDownload Whether to force download as an attachment
-     * @return Response
+     * Backward-compatible alias for renderHtml().
      */
-    public static function serve(QuestionAndAnswer $question, bool $asDownload = false): Response
+    public static function render(QuestionAndAnswer $question): string
+    {
+        return self::renderHtml($question);
+    }
+
+    /**
+     * Canonical relative storage path on the 'local' disk for a question's PDF.
+     */
+    public static function getStoragePath(QuestionAndAnswer $question): string
+    {
+        return 'fatwa-answer-sheets/fatwa-answer-sheet-' . $question->id . '.pdf';
+    }
+
+    /**
+     * Canonical download filename matching fatwa-answer-sheet-{id}.pdf.
+     */
+    public static function getDownloadFilename(QuestionAndAnswer $question): string
+    {
+        return 'fatwa-answer-sheet-' . $question->id . '.pdf';
+    }
+
+    /**
+     * Check whether a stored file exists and contains valid PDF binary data (%PDF-).
+     */
+    public static function isValidStoredPdf(?string $diskPath): bool
+    {
+        if (!$diskPath || !Storage::disk('local')->exists($diskPath)) {
+            return false;
+        }
+
+        $content = Storage::disk('local')->get($diskPath);
+        return is_string($content) && strlen($content) > 100 && str_starts_with($content, '%PDF-');
+    }
+
+    /**
+     * Check whether a valid stored PDF already exists for the given question.
+     */
+    public static function exists(QuestionAndAnswer $question): bool
+    {
+        $path = $question->answer_sheet_path ?: self::getStoragePath($question);
+        return self::isValidStoredPdf($path);
+    }
+
+    /**
+     * Generate a genuine A4 PDF binary string on the server via mPDF.
+     *
+     * @throws \RuntimeException if PDF generation fails or produces invalid output
+     */
+    public static function generatePdfBinary(QuestionAndAnswer $question): string
+    {
+        $html = self::renderHtml($question);
+
+        $tempDir = storage_path('app/mpdf_tmp');
+        if (!is_dir($tempDir)) {
+            @mkdir($tempDir, 0775, true);
+        }
+        if (!is_dir($tempDir) || !is_writable($tempDir)) {
+            $tempDir = sys_get_temp_dir() . DIRECTORY_SEPARATOR . 'darulifta_mpdf_tmp';
+            if (!is_dir($tempDir)) {
+                @mkdir($tempDir, 0775, true);
+            }
+        }
+
+        $defaultConfig = (new ConfigVariables())->getDefaults();
+        $fontDirs = $defaultConfig['fontDir'];
+
+        $defaultFontConfig = (new FontVariables())->getDefaults();
+        $fontData = $defaultFontConfig['fontdata'];
+
+        // FreeSerifBold.ttf lacks Malayalam Unicode glyphs (U+0D00–U+0D7F).
+        // Map 'B' and 'BI' to FreeSerif.ttf so bold Malayalam & Tamil/Indic text renders without tofu boxes.
+        $fontData['freeserif'] = [
+            'R'          => 'FreeSerif.ttf',
+            'B'          => 'FreeSerif.ttf',
+            'I'          => 'FreeSerifItalic.ttf',
+            'BI'         => 'FreeSerif.ttf',
+            'useOTL'     => 0xFF,
+            'useKashida' => 75,
+        ];
+
+        $googleSansDir = resource_path('font/Google_Sans_eng/static');
+        $hasGoogleSans = is_file($googleSansDir . DIRECTORY_SEPARATOR . 'GoogleSansFlex_24pt-Regular.ttf')
+            && is_file($googleSansDir . DIRECTORY_SEPARATOR . 'GoogleSansFlex_24pt-Bold.ttf');
+
+        if ($hasGoogleSans) {
+            $fontDirs[] = $googleSansDir;
+            $fontData['googlesans'] = [
+                'R' => 'GoogleSansFlex_24pt-Regular.ttf',
+                'B' => 'GoogleSansFlex_24pt-Bold.ttf',
+            ];
+        }
+
+        $mpdf = new Mpdf([
+            'mode'             => 'utf-8',
+            'format'           => 'A4',
+            'orientation'      => 'P',
+            'margin_left'      => 10,
+            'margin_right'     => 10,
+            'margin_top'       => 8,
+            'margin_bottom'    => 8,
+            'tempDir'          => $tempDir,
+            'autoScriptToLang' => true,
+            'autoLangToFont'   => true,
+            'default_font'     => $hasGoogleSans ? 'googlesans' : 'dejavusans',
+            'fontDir'          => $fontDirs,
+            'fontdata'         => $fontData,
+        ]);
+
+        $mpdf->SetTitle('Fatwa Answer Sheet #' . ($question->question_id ?: $question->id));
+        $mpdf->SetAuthor('Darul Ifta Kauzariyya');
+        $mpdf->SetCreator('Darul Ifta Kauzariyya Portal');
+
+        $mpdf->WriteHTML($html);
+        $pdfBinary = $mpdf->Output('', Destination::STRING_RETURN);
+
+        if (!is_string($pdfBinary) || strlen($pdfBinary) < 100 || !str_starts_with($pdfBinary, '%PDF-')) {
+            throw new \RuntimeException('Server PDF renderer did not produce valid PDF binary output.');
+        }
+
+        return $pdfBinary;
+    }
+
+    /**
+     * Generate (or reuse if up-to-date) and persist the Fatwa Answer Sheet PDF on disk.
+     * Ensures stored files are genuine PDFs and updates answer_sheet_path cleanly.
+     */
+    public static function generateAndPersist(QuestionAndAnswer $question, bool $force = false): string
+    {
+        $targetPath = self::getStoragePath($question);
+        $currentPath = $question->answer_sheet_path;
+
+        // Reuse existing valid PDF if not forced and not stale relative to question updates
+        if (!$force && $currentPath === $targetPath && self::isValidStoredPdf($targetPath)) {
+            $storedMtime = Storage::disk('local')->lastModified($targetPath);
+            $questionUpdated = $question->updated_at ? $question->updated_at->timestamp : 0;
+
+            if ($questionUpdated <= $storedMtime) {
+                return $targetPath;
+            }
+        }
+
+        $pdfBinary = self::generatePdfBinary($question);
+
+        // Clean up any outdated path if it differs from canonical path
+        if ($currentPath && $currentPath !== $targetPath && Storage::disk('local')->exists($currentPath)) {
+            Storage::disk('local')->delete($currentPath);
+        }
+
+        Storage::disk('local')->put($targetPath, $pdfBinary);
+
+        if ($question->answer_sheet_path !== $targetPath) {
+            $question->answer_sheet_path = $targetPath;
+            $question->saveQuietly();
+        }
+
+        return $targetPath;
+    }
+
+    /**
+     * Serve the server-rendered A4 PDF document as a genuine application/pdf download (or inline view).
+     */
+    public static function serve(QuestionAndAnswer $question, bool $asDownload = true, bool $forceRegenerate = false): Response
     {
         $user = Auth::user();
 
@@ -59,24 +222,27 @@ class FatwaAnswerSheetService
             abort(403, 'Unauthorized access to confidential Fatwa Answer Sheet.');
         }
 
-        // Generate dynamically in-memory (Zero server disk persistence)
-        $renderedHtml = self::render($question);
+        try {
+            $storedPath = self::generateAndPersist($question, $forceRegenerate);
+            $pdfBinary = Storage::disk('local')->get($storedPath);
 
-        $safeCode = preg_replace('/[^A-Za-z0-9_-]/', '_', $question->question_id ?: ('q_' . $question->id));
-        $filename = "Fatwa_Answer_Sheet_{$safeCode}.html";
+            if (!is_string($pdfBinary) || !str_starts_with($pdfBinary, '%PDF-')) {
+                // Safeguard: never serve corrupt or non-PDF content
+                Storage::disk('local')->delete($storedPath);
+                throw new \RuntimeException('Stored Answer Sheet is not a valid PDF document.');
+            }
+        } catch (\Throwable $e) {
+            Log::error('Fatwa Answer Sheet PDF generation failed', [
+                'question_id' => $question->id,
+                'reference'   => $question->question_id,
+                'error'       => $e->getMessage(),
+            ]);
 
-        $headers = [
-            'Content-Type'           => 'text/html; charset=UTF-8',
-            'Cache-Control'          => 'private, no-cache, no-store, must-revalidate',
-            'Pragma'                 => 'no-cache',
-            'X-Content-Type-Options' => 'nosniff',
-        ];
-
-        if ($asDownload) {
-            $headers['Content-Disposition'] = 'attachment; filename="' . $filename . '"';
-        } else {
-            $headers['Content-Disposition'] = 'inline; filename="' . $filename . '"';
+            abort(500, 'Unable to generate the Fatwa Answer Sheet PDF right now. Please try again.');
         }
+
+        $filename = self::getDownloadFilename($question);
+        $disposition = $asDownload ? 'attachment' : 'inline';
 
         // Log access audit trail
         FatwaActivityLog::log(
@@ -85,26 +251,17 @@ class FatwaAnswerSheetService
             'Answer Sheet PDF Accessed (' . ($asDownload ? 'Download' : 'View') . ')',
             'bi-file-earmark-pdf-fill',
             'info',
-            'Confidential Answer Sheet for #' . $question->question_id . ' accessed by ' . ($user->name ?? 'User') . ' (Role: ' . ($user->role?->name ?? 'N/A') . ')',
+            'Confidential Answer Sheet PDF for #' . ($question->question_id ?: $question->id) . ' accessed by ' . ($user->name ?? 'User') . ' (Role: ' . ($user->role?->name ?? 'N/A') . ')',
             $user?->id
         );
 
-        return response($renderedHtml, 200, $headers);
-    }
-
-    /**
-     * Backward-compatible alias for existing controllers (no disk persistence)
-     */
-    public static function generateAndPersist(QuestionAndAnswer $question, bool $force = false): string
-    {
-        return '';
-    }
-
-    /**
-     * Backward-compatible alias
-     */
-    public static function exists(QuestionAndAnswer $question): bool
-    {
-        return true;
+        return response($pdfBinary, 200, [
+            'Content-Type'           => 'application/pdf',
+            'Content-Disposition'    => $disposition . '; filename="' . $filename . '"',
+            'Content-Length'         => (string) strlen($pdfBinary),
+            'Cache-Control'          => 'private, no-cache, no-store, must-revalidate',
+            'Pragma'                 => 'no-cache',
+            'X-Content-Type-Options' => 'nosniff',
+        ]);
     }
 }

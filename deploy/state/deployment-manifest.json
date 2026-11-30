@@ -112,10 +112,10 @@
     "status": "DEPLOYED"
   },
   "app/Http/Controllers/Admin/UserActivityLogController.php": {
-    "hash": "86246d5c2180d1c6ac5a733c71eabb5997b6366b6e79ff4cd4f9c5aed8083550",
-    "size": 46416,
-    "deployment_id": "DEP-20261130-062725",
-    "deployed_at": "2026-11-30T00:57:37.285Z",
+    "hash": "a636089700fc6c448b310a8e2ff9241692d886d39f11ccafb797a8ae1902ced8",
+    "size": 54821,
+    "deployment_id": "DEP-20261130-081400",
+    "deployed_at": "2026-11-30T02:44:29.780Z",
     "status": "DEPLOYED"
   },
   "app/Http/Controllers/Api/AdminApiController.php": {
@@ -273,10 +273,10 @@
     "status": "DEPLOYED"
   },
   "app/Http/Controllers/SystemHealth/SystemHealthPortalController.php": {
-    "hash": "fbb65b1f10610781dfb98337b33feb0da3ecd60e3108b7afc432a2dfca61c4d3",
-    "size": 7165,
-    "deployment_id": "DEP-20261129-222038",
-    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "hash": "9dd73dc2b5e60730d219d4fcf7832055281de38684820b158cc9bfecbe47c084",
+    "size": 8186,
+    "deployment_id": "DEP-20261130-081400",
+    "deployed_at": "2026-11-30T02:44:29.780Z",
     "status": "DEPLOYED"
   },
   "app/Http/Controllers/User/UserDashboardController.php": {
@@ -287,10 +287,10 @@
     "status": "DEPLOYED"
   },
   "app/Http/Middleware/EnsureDiagnosticAuthenticated.php": {
-    "hash": "c9c249db0c546991ea492cb2bbfe5f0c6e0fd866696003c052edabfd6af12784",
-    "size": 1906,
-    "deployment_id": "DEP-20261129-222038",
-    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "hash": "e4822c4651cac8bb437d3026293aee7f0ff64824f015259dcd02eb9ef9b76004",
+    "size": 3955,
+    "deployment_id": "DEP-20261130-081400",
+    "deployed_at": "2026-11-30T02:44:29.780Z",
     "status": "DEPLOYED"
   },
   "app/Http/Middleware/JsonLdMiddleware.php": {
@@ -623,10 +623,10 @@
     "status": "DEPLOYED"
   },
   "app/Services/SystemHealth/DiagnosticAuthService.php": {
-    "hash": "dec60e282db5073dfb7ecf939d52b02339748bf9d8985e0607c237783270b8bc",
-    "size": 13372,
-    "deployment_id": "DEP-20261129-222038",
-    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "hash": "b446f957068cda7535189bc16b39b1888d81ad7e52ed9221852c9bdae8dbfa6d",
+    "size": 13846,
+    "deployment_id": "DEP-20261130-081400",
+    "deployed_at": "2026-11-30T02:44:29.780Z",
     "status": "DEPLOYED"
   },
   "app/Services/SystemHealth/SystemHealthService.php": {
@@ -2254,10 +2254,10 @@
     "status": "DEPLOYED"
   },
   "resources/views/admin/user-logs/index.blade.php": {
-    "hash": "8fa0710896a32657f887312515d6153e15f951ca5f92e9e970882b4b4d99e015",
-    "size": 29067,
-    "deployment_id": "DEP-20261129-222038",
-    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "hash": "ec5d11fdb6133a5b02d3a8f685f65450c00fe76065f07c0ec5823c75ffd022b3",
+    "size": 45852,
+    "deployment_id": "DEP-20261130-081821",
+    "deployed_at": "2026-11-30T02:48:30.500Z",
     "status": "DEPLOYED"
   },
   "resources/views/admin/user-logs/partials/table-unified.blade.php": {

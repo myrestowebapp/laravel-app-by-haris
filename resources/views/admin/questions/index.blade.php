@@ -450,7 +450,6 @@
 
                             {{-- Dedicated Answer Sheet PDF Download Button across All Statuses --}}
                             <a href="{{ route('admin.questions.answer-sheet.pdf', $q) }}?download=1" 
-                               target="_blank" 
                                class="btn btn-sm btn-outline-success p-1 d-inline-flex align-items-center justify-content-center" 
                                style="width: 30px; height: 30px; border-radius: 8px; border-color: #A7F3D0; background: #ECFDF5; color: #059669;" 
                                title="Download Answer Sheet PDF (#{{ $q->question_id }})">

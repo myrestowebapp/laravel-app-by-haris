@@ -205,10 +205,16 @@ class QuestionAdminController extends Controller
             'remarks'                => 'Question accepted and categorized under: ' . optional($question->fresh()->category)->name,
         ]);
 
-        // Generate and persist Answer Sheet immediately upon acceptance
-        \App\Services\FatwaAnswerSheetService::generateAndPersist($question->fresh());
+        // Generate and persist server-rendered A4 PDF immediately upon acceptance
+        try {
+            \App\Services\FatwaAnswerSheetService::generateAndPersist($question->fresh(), true);
+        } catch (\Throwable $e) {
+            \Illuminate\Support\Facades\Log::warning('Answer Sheet PDF pre-generation on accept failed: ' . $e->getMessage(), [
+                'question_id' => $question->id,
+            ]);
+        }
 
-        $pdfDownloadUrl = route('admin.questions.answer-sheet.pdf', $question);
+        $pdfDownloadUrl = route('admin.questions.answer-sheet.pdf', $question) . '?download=1';
 
         if ($request->wantsJson() || $request->ajax()) {
             return response()->json([
@@ -225,12 +231,13 @@ class QuestionAdminController extends Controller
     }
 
     /**
-     * Serve Persisted Official Fatwa Answer Sheet (Anonymous / Printable / Persistent)
+     * Serve Persisted Official Fatwa Answer Sheet PDF (Server-Rendered A4 PDF)
      */
     public function downloadAnswerSheetPdf(Request $request, QuestionAndAnswer $question)
     {
-        $asDownload = $request->boolean('download', false);
-        return \App\Services\FatwaAnswerSheetService::serve($question, $asDownload);
+        $asDownload = !$request->boolean('inline', false);
+        $regenerate = $request->boolean('regenerate', false);
+        return \App\Services\FatwaAnswerSheetService::serve($question, $asDownload, $regenerate);
     }
 
     /** Assign question to a Mufti */
@@ -262,6 +269,14 @@ class QuestionAdminController extends Controller
             'user_id'                => Auth::id(),
             'remarks'                => 'Assigned ' . $question->question_id . ' to Mufti ' . $mufti->name,
         ]);
+
+        try {
+            \App\Services\FatwaAnswerSheetService::generateAndPersist($question->fresh(), true);
+        } catch (\Throwable $e) {
+            \Illuminate\Support\Facades\Log::warning('Answer Sheet PDF regeneration on assign failed: ' . $e->getMessage(), [
+                'question_id' => $question->id,
+            ]);
+        }
 
         try {
             Mail::to($mufti->email)->send(new QuestionAssignedMail($question));

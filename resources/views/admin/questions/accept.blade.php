@@ -502,20 +502,18 @@
             })
             .then(data => {
                 if (data.success && data.pdf_url) {
-                    // Open print-ready PDF Answer Sheet in new window/tab
-                    const win = window.open(data.pdf_url, '_blank');
-                    if (!win || win.closed || typeof win.closed === 'undefined') {
-                        // In case of popup blocker, trigger invisible anchor click
-                        const a = document.createElement('a');
-                        a.href = data.pdf_url;
-                        a.target = '_blank';
-                        document.body.appendChild(a);
-                        a.click();
-                        document.body.removeChild(a);
-                    }
+                    // Trigger direct server-rendered PDF file download without opening print popup
+                    const a = document.createElement('a');
+                    a.href = data.pdf_url;
+                    a.setAttribute('download', '');
+                    a.style.display = 'none';
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
+
                     setTimeout(() => {
                         window.location.href = data.redirect_url;
-                    }, 500);
+                    }, 800);
                 } else {
                     window.location.href = data.redirect_url || '{{ route('admin.questions.show', $question) }}';
                 }

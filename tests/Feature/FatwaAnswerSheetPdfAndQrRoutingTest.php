@@ -92,7 +92,7 @@ class FatwaAnswerSheetPdfAndQrRoutingTest extends TestCase
         $this->category = Category::firstOrCreate(['id' => 1], ['name' => 'Financial Transactions', 'sort_order' => 1]);
     }
 
-    public function test_answer_sheet_pdf_renders_both_short_question_and_full_question_with_location(): void
+    public function test_answer_sheet_template_renders_short_and_full_question_with_location_and_zero_pii(): void
     {
         $question = QuestionAndAnswer::create([
             'user_id'            => $this->questionerUser->id,
@@ -106,60 +106,83 @@ class FatwaAnswerSheetPdfAndQrRoutingTest extends TestCase
             'language'           => 'Malayalam',
         ]);
 
-        $response = $this->actingAs($this->adminUser)
-            ->get(route('admin.questions.answer-sheet.pdf', $question));
+        $html = \App\Services\FatwaAnswerSheetService::renderHtml($question);
 
-        $response->assertStatus(200);
-
-        // 1. Institutional branding & metadata
-        $response->assertSee('Darul Ifta Kauzariyya');
-        $response->assertSee('Q0715');
-        $response->assertSee('Mufti Ahmad Kauzari');
-        $response->assertSee('data:image/svg+xml');
+        // 1. Institutional branding, Arabic header, & metadata
+        $this->assertStringContainsString('Darul Ifta Kauzariyya', $html);
+        $this->assertStringContainsString('دار الإفتاء الكوثرية', $html);
+        $this->assertStringContainsString('Q0715', $html);
+        $this->assertStringContainsString('Mufti Ahmad Kauzari', $html);
+        $this->assertStringContainsString('data:image/png;base64,', $html);
 
         // 2. Short Question displayed
-        $response->assertSee('Short Question / വിഷയം');
-        $response->assertSee('കടം നൽകിയതിന്റെ പേരിൽ ലഭിക്കുന്ന വിലക്കുറവ് റിബായായി പരിഗണിക്കുമോ?');
+        $this->assertStringContainsString('Short Question / വിഷയം', $html);
+        $this->assertStringContainsString('കടം നൽകിയതിന്റെ പേരിൽ ലഭിക്കുന്ന വിലക്കുറവ് റിബായായി പരിഗണിക്കുമോ?', $html);
 
         // 3. Full Question displayed
-        $response->assertSee('Full Question (പൂർണ്ണമായ ചോദ്യം)');
-        $response->assertSee('കടം കൊടുത്ത കടയിൽ നിന്ന് സാധനങ്ങൾ വാങ്ങുമ്പോൾ പ്രത്യേക ഇളവ് നൽകുന്നു');
+        $this->assertStringContainsString('Full Question (പൂർണ്ണമായ ചോദ്യം)', $html);
+        $this->assertStringContainsString('കടം കൊടുത്ത കടയിൽ നിന്ന് സാധനങ്ങൾ വാങ്ങുമ്പോൾ പ്രത്യേക ഇളവ് നൽകുന്നു', $html);
 
         // 4. Questioner Location displayed (Country and District/State)
-        $response->assertSee('Questioner Location:');
-        $response->assertSee('India — Aluva, Kerala');
+        $this->assertStringContainsString('Questioner Location:', $html);
+        $this->assertStringContainsString('India — Aluva, Kerala', $html);
 
-        // 5. STRICT ANONYMITY: Questioner personal identifying data strictly omitted
-        $response->assertDontSee('Private Questioner John Doe');
-        $response->assertDontSee('strictly.private.inquirer@example.com');
-        $response->assertDontSee('+919876543210');
-        $response->assertDontSee('9876543210');
-        $response->assertDontSee('Strictly Confidential Residential Street 4B');
+        // 5. No browser print script or floating HTML toolbar
+        $this->assertStringNotContainsString('window.print()', $html);
+        $this->assertStringNotContainsString('pdf-toolbar', $html);
+
+        // 6. STRICT ANONYMITY: Questioner personal identifying data strictly omitted
+        $this->assertStringNotContainsString('Private Questioner John Doe', $html);
+        $this->assertStringNotContainsString('strictly.private.inquirer@example.com', $html);
+        $this->assertStringNotContainsString('+919876543210', $html);
+        $this->assertStringNotContainsString('9876543210', $html);
+        $this->assertStringNotContainsString('Strictly Confidential Residential Street 4B', $html);
     }
 
-    public function test_answer_sheet_pdf_generated_dynamically_without_server_disk_storage(): void
+    public function test_answer_sheet_endpoint_returns_valid_server_rendered_a4_pdf_and_persists_once(): void
     {
         \Illuminate\Support\Facades\Storage::fake('local');
 
         $question = QuestionAndAnswer::create([
             'user_id'     => $this->questionerUser->id,
             'question_id' => 'Q0888',
-            'title'       => 'Dynamic PDF Generation Test',
-            'body'        => 'Ensuring no file is permanently persisted on the server disk.',
-            'status'      => 'pending',
+            'title'       => 'കടം നൽകിയതിന്റെ പേരിൽ ലഭിക്കുന്ന വിലക്കുറവ് റിബായായി പരിഗണിക്കുമോ?',
+            'body'        => 'ഞാൻ ഒരു വ്യക്തിക്ക് കുറച്ച് പണം കടമായി നൽകിയിരുന്നു.',
+            'status'      => 'accepted',
             'madhab_id'   => $this->madhab->id,
-            'language'    => 'English',
+            'language'    => 'Malayalam',
         ]);
 
         $response = $this->actingAs($this->adminUser)
             ->get(route('admin.questions.answer-sheet.pdf', $question) . '?download=1');
 
-        $response->assertStatus(200);
-        $response->assertHeader('Content-Disposition', 'attachment; filename="Fatwa_Answer_Sheet_Q0888.html"');
+        $expectedFilename = 'fatwa-answer-sheet-' . $question->id . '.pdf';
 
-        // Assert NO file was permanently written to local storage disk
-        $filesInStorage = \Illuminate\Support\Facades\Storage::disk('local')->allFiles();
-        $this->assertEmpty($filesInStorage, 'Server storage must remain clean without permanent PDF/HTML files.');
+        $response->assertStatus(200);
+        $response->assertHeader('Content-Type', 'application/pdf');
+        $response->assertHeader('Content-Disposition', 'attachment; filename="' . $expectedFilename . '"');
+
+        $pdfBytes = $response->getContent();
+        $this->assertTrue(str_starts_with($pdfBytes, '%PDF-'), 'Response must be genuine PDF binary starting with %PDF-');
+        $this->assertStringNotContainsString('<!DOCTYPE html>', $pdfBytes);
+        // Verify A4 page dimensions (595.28 x 841.89 pts) inside PDF MediaBox
+        $this->assertStringContainsString('595.28 841.89', $pdfBytes);
+
+        // Verify persisted PDF in local storage and DB reference updated
+        $question->refresh();
+        $expectedStoragePath = 'fatwa-answer-sheets/' . $expectedFilename;
+        $this->assertEquals($expectedStoragePath, $question->answer_sheet_path);
+        \Illuminate\Support\Facades\Storage::disk('local')->assertExists($expectedStoragePath);
+
+        $storedBytes = \Illuminate\Support\Facades\Storage::disk('local')->get($expectedStoragePath);
+        $this->assertTrue(str_starts_with($storedBytes, '%PDF-'));
+
+        // Verify second request reuses stored PDF without creating duplicate files
+        $response2 = $this->actingAs($this->adminUser)
+            ->get(route('admin.questions.answer-sheet.pdf', $question));
+        $response2->assertStatus(200);
+        $response2->assertHeader('Content-Type', 'application/pdf');
+        $this->assertCount(1, \Illuminate\Support\Facades\Storage::disk('local')->allFiles('fatwa-answer-sheets'));
     }
 
     public function test_pdf_download_button_available_across_all_statuses_including_pending_and_published(): void
@@ -218,7 +241,9 @@ class FatwaAnswerSheetPdfAndQrRoutingTest extends TestCase
             ->get(route('admin.questions.answer-sheet.pdf', $question) . '?download=1');
 
         $response->assertStatus(200);
-        $response->assertHeader('Content-Disposition', 'attachment; filename="Fatwa_Answer_Sheet_Q0999.html"');
+        $response->assertHeader('Content-Type', 'application/pdf');
+        $response->assertHeader('Content-Disposition', 'attachment; filename="fatwa-answer-sheet-' . $question->id . '.pdf"');
+        $this->assertTrue(str_starts_with($response->getContent(), '%PDF-'));
     }
 
     public function test_unauthorized_questioner_or_guest_denied_pdf_access(): void

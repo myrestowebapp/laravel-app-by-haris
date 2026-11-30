@@ -8,6 +8,7 @@ use App\Services\SystemHealth\SystemHealthService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\View\View;
 
 class SystemHealthPortalController extends Controller
@@ -23,9 +24,30 @@ class SystemHealthPortalController extends Controller
 
     /**
      * Display the System Health page or OTP challenge gate.
+     * Authenticated Admins bypass the OTP challenge gate directly.
      */
-    public function index(Request $request): View
+    public function index(Request $request): View|\Illuminate\Http\RedirectResponse
     {
+        // 1. Direct pass for authenticated Administrator
+        if (Auth::check()) {
+            $user = Auth::user();
+            $isAdmin = method_exists($user, 'hasRole')
+                ? $user->hasRole('admin')
+                : (strtolower(trim($user->role?->name ?? '')) === 'admin');
+
+            if ($isAdmin) {
+                return view('system-health.dashboard', $this->buildDashboardData($request));
+            }
+
+            // Authenticated non-admin (Mufti, Questioner) is rejected
+            $userRole = strtolower(trim($user->role?->name ?? 'questioner'));
+            if ($userRole === 'mufti') {
+                return redirect()->route('mufti.dashboard')->with('error', 'Access Denied: This area is restricted to administrators.');
+            }
+            return redirect()->route('user.dashboard')->with('error', 'Access Denied: Administrative access requires privileged credentials.');
+        }
+
+        // 2. Fallback: Check if developer OTP diagnostic session exists
         if (!$this->authService->isAuthenticated($request)) {
             $maskedEmail = $this->authService->maskEmail($this->authService->getAuthorizedEmail());
             $hasActiveOtp = $this->authService->hasActiveOtp();
@@ -40,26 +62,24 @@ class SystemHealthPortalController extends Controller
             ]);
         }
 
-        // Preload initial dashboard data for instant render
-        $overview = $this->healthService->getOverview();
-        $serverInfo = $this->healthService->getServerInfo();
-        $phpInfo = $this->healthService->getPhpInfo();
-        $laravelInfo = $this->healthService->getLaravelInfo();
-        $database = $this->healthService->getDatabaseHealth();
-        $resources = $this->healthService->getResourceUsage();
-        $apiMetrics = $this->healthService->getApiMetrics('24h');
-        $security = $this->healthService->getSecurityChecklist($request);
+        return view('system-health.dashboard', $this->buildDashboardData($request));
+    }
 
-        return view('system-health.dashboard', [
-            'overview'    => $overview,
-            'serverInfo'  => $serverInfo,
-            'phpInfo'     => $phpInfo,
-            'laravelInfo' => $laravelInfo,
-            'database'    => $database,
-            'resources'   => $resources,
-            'apiMetrics'  => $apiMetrics,
-            'security'    => $security,
-        ]);
+    /**
+     * Preload initial dashboard data for instant render.
+     */
+    protected function buildDashboardData(Request $request): array
+    {
+        return [
+            'overview'    => $this->healthService->getOverview(),
+            'serverInfo'  => $this->healthService->getServerInfo(),
+            'phpInfo'     => $this->healthService->getPhpInfo(),
+            'laravelInfo' => $this->healthService->getLaravelInfo(),
+            'database'    => $this->healthService->getDatabaseHealth(),
+            'resources'   => $this->healthService->getResourceUsage(),
+            'apiMetrics'  => $this->healthService->getApiMetrics('24h'),
+            'security'    => $this->healthService->getSecurityChecklist($request),
+        ];
     }
 
     /**
