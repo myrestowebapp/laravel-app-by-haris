@@ -1,0 +1,2753 @@
+{
+  "app/Console/Commands/SendMuftiPendingReminders.php": {
+    "hash": "2aabeb9d52ff24971acfad6b760549ab0d241f4fbc1f0cfb049804c2c96255bf",
+    "size": 1578,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "app/Console/Commands/SnapshotFatwaViews.php": {
+    "hash": "54f243eb79245f4bff52200f7d31ad253a82cd111adead0b88cb2efffc1199a5",
+    "size": 395,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "app/Enums/QuestionStatus.php": {
+    "hash": "42c6765478712f235640f092435648f1fef6c61914961a302e8c6b758d10c1f0",
+    "size": 1559,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "app/Helpers/HijriHelper.php": {
+    "hash": "8b82acf4e299b8fe14541cf99e4a41320dc24cfc986ac5eb78a8446b9e015373",
+    "size": 1859,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "app/Http/Controllers/Admin/CategoryController.php": {
+    "hash": "3dc86a7ae4f7580b40f9001b777788c89d4f177d43ba7e459f9f326144c73585",
+    "size": 5106,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "app/Http/Controllers/Admin/DashboardController.php": {
+    "hash": "8992b15f5b3c585f7215d73184451ac6a35850fc60b05f4dc6904dc5acf7a183",
+    "size": 25157,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "app/Http/Controllers/Admin/FatwaCorrectionController.php": {
+    "hash": "690baa52944c259a6f995aa6e7c84cee1fa950b40d93d8051aa957e2f378d972",
+    "size": 10124,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "app/Http/Controllers/Admin/FeaturedRuleController.php": {
+    "hash": "fac1a00c2108dd3ed2d7f5f0dc26ce66e38970806e95f7a98e7d252edf8a7780",
+    "size": 4759,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "app/Http/Controllers/Admin/ImportOldFatwaController.php": {
+    "hash": "b96781ec3ecb876ba49e890e4f815516184b5b951912fdc913a8a76cd0908ca6",
+    "size": 14016,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "app/Http/Controllers/Admin/MadhabController.php": {
+    "hash": "a03ba4ca2beef4e01fbaedeea1a6c1ececef8291665c98168c1b704a048972a5",
+    "size": 2218,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "app/Http/Controllers/Admin/MailManagementController.php": {
+    "hash": "76fad2a01b6ceee36e10cca90cbcfb08430f414d4dc0b13080f9cb24d4892798",
+    "size": 2159,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "app/Http/Controllers/Admin/MuftiManagementController.php": {
+    "hash": "c609b3f6816eaebd9d4e1fcfd30cfe41f58c70b7056ac95fc52dfd13681515d8",
+    "size": 22097,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "app/Http/Controllers/Admin/QuestionAdminController.php": {
+    "hash": "1a3023242dd053286d5a734d6c70ed0d03b238db584d32833f6a351daa33b92d",
+    "size": 43736,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "app/Http/Controllers/Admin/QuestionerController.php": {
+    "hash": "5936c0a952bc6c176e6053f17a9a3a9aeab71e9648c51b07519962994e98c536",
+    "size": 14254,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "app/Http/Controllers/Admin/ReportController.php": {
+    "hash": "bd076dfa324583713af9be6ba8e778f5e68a000ac72b85f4ec60a58ff2c06949",
+    "size": 12925,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "app/Http/Controllers/Admin/TrafficPerformanceController.php": {
+    "hash": "8089e75520ecfc44c9a074bab479cd6664ff24b271ecedabfc76937ea4e84aad",
+    "size": 13688,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "app/Http/Controllers/Admin/UserActivityLogController.php": {
+    "hash": "86246d5c2180d1c6ac5a733c71eabb5997b6366b6e79ff4cd4f9c5aed8083550",
+    "size": 46416,
+    "deployment_id": "DEP-20261130-062725",
+    "deployed_at": "2026-11-30T00:57:37.285Z",
+    "status": "DEPLOYED"
+  },
+  "app/Http/Controllers/Api/AdminApiController.php": {
+    "hash": "64792c0c14dc41f84b9a6f66033c824ca4b2de9095ed2a6823a10e0f0e28bc72",
+    "size": 2988,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "app/Http/Controllers/Api/Mufti/MuftiAuthApiController.php": {
+    "hash": "06d2dcf68ca3562e24a139865459e5412905704b6cc4170a16fe6ce662641891",
+    "size": 10398,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "app/Http/Controllers/Api/Mufti/MuftiDashboardApiController.php": {
+    "hash": "b6dde0650dcea092ffe03cc005052d54dc9422e8c074ae58aee7b5f88b88e9ae",
+    "size": 3797,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "app/Http/Controllers/Api/Mufti/MuftiProfileApiController.php": {
+    "hash": "984b071fa684350226378445790acb8cf7fd6a3bfb812a794988a96f50d30db7",
+    "size": 3035,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "app/Http/Controllers/Api/Mufti/MuftiQuestionApiController.php": {
+    "hash": "3da3c5ed8e8bde52fa6c91b5761195fd6257862b10143e1668cac450c4a57342",
+    "size": 11854,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "app/Http/Controllers/Api/Mufti/MuftiReportApiController.php": {
+    "hash": "f995ca28c40b5d9884b4d5cd2a6d4ce5c31295bc5697c80a66bcf385a14b6f0a",
+    "size": 1662,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "app/Http/Controllers/Api/MuftiApiController.php": {
+    "hash": "23996332bcef22dfe8c0f2b2dd17367251120d7f8a8205daf212cff999e6db01",
+    "size": 5654,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "app/Http/Controllers/Api/PublicStatsController.php": {
+    "hash": "318c3595e2762c66b17803c987145ab747428ecba3605570a3b339de780962e9",
+    "size": 7780,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "app/Http/Controllers/Auth/ForgotPasswordController.php": {
+    "hash": "8a2147bc6dd4f3911ae0894efda4ccf0779f66219aa503c0c257362e813e57aa",
+    "size": 2931,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "app/Http/Controllers/Auth/GoogleController.php": {
+    "hash": "c0c7c5b2c2b569c668e25d9bd1b38a852c9d64a07efed9ab0e44a796651c0dda",
+    "size": 10832,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "app/Http/Controllers/Auth/LoginController.php": {
+    "hash": "4c62d1d4e71a3b9c9854ec596b0032e48056ea7f4953ebf189c7e380e823573c",
+    "size": 10821,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "app/Http/Controllers/Auth/OtpVerificationController.php": {
+    "hash": "2e3ec5df9386eb43b371d0a992a1af5854a0d8fb917b4b8b873b8c4006d0f8d8",
+    "size": 1803,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "app/Http/Controllers/Auth/ProfileController.php": {
+    "hash": "26c2212797c0678ae912f288cd312ca14bdd82b41448bb7f2cb89c4770f9ff7a",
+    "size": 5698,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "app/Http/Controllers/Auth/RegisterController.php": {
+    "hash": "fa4b34011f8a6460f3f19c49fe4925f078cfff4d47060cffddc1b5855d18f29b",
+    "size": 3232,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "app/Http/Controllers/Controller.php": {
+    "hash": "5a0f655f0fd4549b298154f7d41219c770aeceb9102918eec987fdcf4f74edce",
+    "size": 85,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "app/Http/Controllers/FatwaController.php": {
+    "hash": "24143acb4a91a8957c135930530d1b065e379345b9741f81b036c2f69b34bb50",
+    "size": 17348,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "app/Http/Controllers/FatwaWorkflowQrController.php": {
+    "hash": "9ddeb32ceb9affc079f367a72eb108b50b234e26a5ab9aea4fece9c359185c65",
+    "size": 2531,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "app/Http/Controllers/HomeController.php": {
+    "hash": "a07e2032d2aec409802c428893b0c0fe4a998e523e633f3303540dd376e7dc95",
+    "size": 7857,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "app/Http/Controllers/Mufti/MuftiController.php": {
+    "hash": "c8ca9f433200f06f80df7910a42008bdd2bf8720bb9d9742e1c0a0253a3967f9",
+    "size": 32317,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "app/Http/Controllers/QuestionController.php": {
+    "hash": "487cb8b4c1ec0f3214b06dab461d1f0072c00ec5aafdcb25df95057b1c583001",
+    "size": 7764,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "app/Http/Controllers/QuestionFileController.php": {
+    "hash": "38a6422b511dc80c4f70e488a16678355684aff8c0074fa639efa772bf3dd94a",
+    "size": 1754,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "app/Http/Controllers/SeoAndAiController.php": {
+    "hash": "a722ce1d6e9b8567f52c2e5cb76d47b53bc7b818fceea39a3ce515de1993d928",
+    "size": 27069,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "app/Http/Controllers/SystemHealth/SystemHealthPortalController.php": {
+    "hash": "fbb65b1f10610781dfb98337b33feb0da3ecd60e3108b7afc432a2dfca61c4d3",
+    "size": 7165,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "app/Http/Controllers/User/UserDashboardController.php": {
+    "hash": "ef42427a677691c06009be7bf8a7a692ac3dca91bb02fdf9c49ab7fd6e1760fb",
+    "size": 6551,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "app/Http/Middleware/EnsureDiagnosticAuthenticated.php": {
+    "hash": "c9c249db0c546991ea492cb2bbfe5f0c6e0fd866696003c052edabfd6af12784",
+    "size": 1906,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "app/Http/Middleware/JsonLdMiddleware.php": {
+    "hash": "3e0d73c033ec358a33ad52f823ddc2fec3096edd301303140ceb05be979b7364",
+    "size": 2684,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "app/Http/Middleware/ProfileCompleted.php": {
+    "hash": "6aa36e0b67cdad663e2a57376fd9b4cd040fc3ce385d4754921ab0f3102354f2",
+    "size": 511,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "app/Http/Middleware/RecordApiTelemetry.php": {
+    "hash": "bb029f0563f93e8f1f855ff08f61f6a714839e1b0e2b9f20a8f7f24843e18bd1",
+    "size": 4599,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "app/Http/Middleware/RoleMiddleware.php": {
+    "hash": "10bf75d2cf8dcfaae5af223395f99276c9defb88f4eb20291f276987c2909f41",
+    "size": 1941,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "app/Http/Middleware/TrackVisitor.php": {
+    "hash": "244c10d74f9022b7afff9d570d599f48caf7d28e54fa46d350281514b1117811",
+    "size": 2532,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "app/Mail/AnswerSubmittedMail.php": {
+    "hash": "bed417553734586eba6fc80cb31de1ae1cbd62a7c917c4561a3a692e0ee51a16",
+    "size": 743,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "app/Mail/CompleteProfileRequestMail.php": {
+    "hash": "77153630eac923a63e7275eebb47415bf0a9f6689469ee9645386e8784147e50",
+    "size": 1159,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "app/Mail/ContactFormMail.php": {
+    "hash": "e765613b9ffbcf5cf1c31335aeae9ba575166dbed5d01e818c6bee733a1e2983",
+    "size": 1320,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "app/Mail/FatwaDeletionOtpMail.php": {
+    "hash": "6c7ab22507cc96c1a670e6de4447e63b3d34878474b9a027e7102520c6c2b923",
+    "size": 1458,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "app/Mail/FatwaPublishedMail.php": {
+    "hash": "79509c306ceaf99dae46b11c2fb6d042fdf467f40bd7217b65c50b2c5af3d754",
+    "size": 736,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "app/Mail/MuftiPendingReminderMail.php": {
+    "hash": "05b5fefe5866520483d2e7d9e741ebf3bb6f86879014b4f25bd5da10b6583d44",
+    "size": 861,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "app/Mail/NewQuestionMail.php": {
+    "hash": "255b01f9cb7b135359a619755b4f96872c26b2f9b53f14b61b918505194b8633",
+    "size": 730,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "app/Mail/QuestionAssignedMail.php": {
+    "hash": "1ca640143dd8b3b104e777864d084d391eac814a0276eac0f1274a4b822cce0b",
+    "size": 741,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "app/Mail/RegistrationOtpMail.php": {
+    "hash": "7cb10de1baca33e77eb1194b23f8502dddc0d4e06a580a3f3d8b182aa0adc524",
+    "size": 1140,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "app/Mail/SystemHealthOtpMail.php": {
+    "hash": "14d06c943a016ed8b7f1b722f4fe0e421ad3c5bcbc140af79ac193b25813ee07",
+    "size": 1314,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "app/Mail/UserQuestionSubmittedMail.php": {
+    "hash": "d70072e94603f8efeb16960e166890083f9dbcb6152bcd2b60090b15b90e37d4",
+    "size": 765,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "app/Models/Category.php": {
+    "hash": "0b130999adab9ccede49e5a8964e7f49d174316d2812637c551a5bb7297d567c",
+    "size": 695,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "app/Models/FatwaActivityLog.php": {
+    "hash": "add8e1a670a6ba101d88bb3796d0126272f77771a539b3e5939371a3773705d1",
+    "size": 14224,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "app/Models/FatwaFeaturedRule.php": {
+    "hash": "faad57cf05d2316ad4c672f7115665eb215c2e0bdd702ccf0fcb9b475b422300",
+    "size": 2075,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "app/Models/FatwaIntegrityAuditLog.php": {
+    "hash": "0a180650934b6a8ead456d4ee6b1c33857713f7a98cb951cbab40bbae19a7672",
+    "size": 1499,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "app/Models/FatwaIntegrityBackup.php": {
+    "hash": "28ad36bad638072967b77ec0cdba418b358cde3973637ff63fb82b9d0e6519fa",
+    "size": 2856,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "app/Models/FatwaLike.php": {
+    "hash": "2180b39c32bd9e8b7fac02f2409463d964e7fcc2cabc4556e98a09576910d679",
+    "size": 262,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "app/Models/FatwaUserView.php": {
+    "hash": "18207e774817d476282e6f35211f30f8d83c4e1d37d0b8f52cb32255005ee7b0",
+    "size": 409,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "app/Models/FatwaViewSnapshot.php": {
+    "hash": "ae2de009e3752994a9f53f4a57eb4c5d8a6a2db1416b936ed394c1cb8254e8d7",
+    "size": 387,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "app/Models/Madhab.php": {
+    "hash": "c31484e6cd828885045f849a947fd8404843da78c92623e7ae173113cb2add6c",
+    "size": 900,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "app/Models/PortalVisitorLog.php": {
+    "hash": "d0bfe2a53dc0d70b50c0ec5830be43d7a2087d8a4f2a163e970fe17df6652122",
+    "size": 5520,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "app/Models/QuestionAndAnswer.php": {
+    "hash": "2c43f89c6b9a3e67a732977999c3ccd62540f93b400c17f75114a4989f0243ca",
+    "size": 13042,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "app/Models/QuestionFile.php": {
+    "hash": "aeac5b77b038ae400fe8bb6b3063730ab01f1526c9cca9366d221e04a4a72317",
+    "size": 419,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "app/Models/QuestionStatusHistory.php": {
+    "hash": "bc7c22ae8e606dec704074b318ff6411b2d189acfa6d477a75dabc6bd73bb660",
+    "size": 947,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "app/Models/Reference.php": {
+    "hash": "2cd4ea5fa468252ea6f0ea8d744fe8da06ac5f8b9ef5d79ef7e498cddc660500",
+    "size": 560,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "app/Models/Role.php": {
+    "hash": "d73c609e6f34b3fe9e03af1e2b407c9684e914bfe5392b18c188e2bcdd20d8a3",
+    "size": 334,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "app/Models/SiteSetting.php": {
+    "hash": "5919d0f12f44253078273fc7cd4409984f88e9bf26b9a85d275bcdb85620e860",
+    "size": 1049,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "app/Models/Status.php": {
+    "hash": "554db9b90576e0566c5555dadfeca4d3676e8f992f53939dac6c3dc5dc5ffbc8",
+    "size": 3381,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "app/Models/SystemApiLog.php": {
+    "hash": "c33813f1a8aad915b15750c4a0aaed3c314c46f4cd17a4de444c56574a4050c1",
+    "size": 631,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "app/Models/SystemHealthAuditLog.php": {
+    "hash": "c86731ee067fd96aebc0cc361f4f836a2cd79ff6941b91dce14907ff5a19d58b",
+    "size": 364,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "app/Models/User.php": {
+    "hash": "6465bcbcb98ea37ca27d003704612762ac84277b16bf3a8c97cdd0804df55efd",
+    "size": 3653,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "app/Models/UserActivityLog.php": {
+    "hash": "3a265ae5ec807eb0ff0c428fafd0afa1695b9622b35a7a77ed48675555e06a5b",
+    "size": 9910,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "app/Models/UserLoginLog.php": {
+    "hash": "987156d65bb8a094305c469e2c45251ff1c2bf4c888882d6b0dfa27deca6c5e8",
+    "size": 4611,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "app/Providers/AppServiceProvider.php": {
+    "hash": "92264a1748254a7b52bb1c865a27ced05af216bb6100a20dd40c185bf1ce6e5a",
+    "size": 13929,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "app/Services/FatwaAnswerSheetService.php": {
+    "hash": "84d4d83aea6d05556dccdebdc9b03b6c8bd76115fd58bff84f3cf2efd152bfe7",
+    "size": 4928,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "app/Services/FatwaIntegrityRestorationService.php": {
+    "hash": "3a36177ac94eb1311400bdcd4f0fd07e8f11057e52502b9c065ecf70ee237391",
+    "size": 20282,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "app/Services/FeaturedFatwaService.php": {
+    "hash": "2daff4d4a58d6761330280708a7792141ede8600647cef320c0e6886a9f5d67b",
+    "size": 3994,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "app/Services/GeoVisitorIntelligenceService.php": {
+    "hash": "f6e199d481be8ee59748581b011cd0b63b36c1ba547d80be03ba9e523bc663bc",
+    "size": 26048,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "app/Services/GlobalVisitorAnalyticsService.php": {
+    "hash": "53444247c4e2acff4fff107a9db040acfd5f2921c78b40a9a8e60d113dc01d4f",
+    "size": 4372,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "app/Services/Mail/EmailContentSanitizer.php": {
+    "hash": "903567e02dbf87bd43b1db25476f8ece94e65e518ae6285e870b2ea8317bd1c8",
+    "size": 10977,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "app/Services/QrCodeService.php": {
+    "hash": "ffcf99d6f19ad1cd03bf6ad1d42d0a3c0475146c9c95c9fe2db3881c81064c61",
+    "size": 22036,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "app/Services/ReportingService.php": {
+    "hash": "af515849d950052c989980cb837deb729c173e4a5c46ea8b114b6ee6b903e29b",
+    "size": 39465,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "app/Services/SystemHealth/DiagnosticAuthService.php": {
+    "hash": "dec60e282db5073dfb7ecf939d52b02339748bf9d8985e0607c237783270b8bc",
+    "size": 13372,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "app/Services/SystemHealth/SystemHealthService.php": {
+    "hash": "71ea7c9fe27cae55538607ef008b776219189d93a0f09b445161e36f6a324267",
+    "size": 37437,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "app/Traits/HandleAvatars.php": {
+    "hash": "36c940b3b18c1f4ec0bc43fa17cdca3c349bd8c05c4ca2d61fcad7de1ac1bf0d",
+    "size": 2339,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "bootstrap/app.php": {
+    "hash": "9ec99da350d24ace2c1b06bea16d73bc931e68c669cfb052ccba988a3658db5a",
+    "size": 1977,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "bootstrap/cache/.gitignore": {
+    "hash": "240a3e0d37d2e86b614063f5347eb02d4f99ca6c254de6b82871ff8d95532a7d",
+    "size": 14,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "bootstrap/cache/packages.php": {
+    "hash": "f334d39f82e2179eb4604c9a47751f07d019e26566d5635672731529ef8ce44a",
+    "size": 1347,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "bootstrap/cache/services.php": {
+    "hash": "02a0e091a00b456835384413d21b2f89f8d1ac0d817ed004cf7867bb92369d57",
+    "size": 22347,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "bootstrap/providers.php": {
+    "hash": "2ef405f988a6ef3f5222bfbdd89352a6ad7b2e9e21aa25e236ac5dff58358953",
+    "size": 64,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "config/app.php": {
+    "hash": "9cc24ff61a541a9a81b252a747866c783a6de1320624eb6ef1e9aa2ae270faed",
+    "size": 4407,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "config/auth.php": {
+    "hash": "4eea4af843f75b062f0aad190eb6508211ecaa7694c20f4adcbc467926e2cf22",
+    "size": 4144,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "config/cache.php": {
+    "hash": "a2958cfdbba0f66bd84b71834c214a208ee852554a4c48c9a2b1c859239faf85",
+    "size": 3800,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "config/database.php": {
+    "hash": "e453147aa50f2fe40ebb4e226551f78001a355dee917d39f9caaebb4c8a21ed3",
+    "size": 7162,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "config/filesystems.php": {
+    "hash": "9e4414984fb22f61e77397e306a758947626b357fbb0d729d9e8faf7b99fa07f",
+    "size": 2612,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "config/logging.php": {
+    "hash": "4cd10f11b95fb05222d32e6601889a7d4fbe36d292c6281ca085e6f4fb9e1cda",
+    "size": 4459,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "config/mail.php": {
+    "hash": "fbeba9c358180c6dfcbcd730b6223c5747f3c3401b78a644441074c48bd88c6d",
+    "size": 4202,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "config/permission.php": {
+    "hash": "2497c347dc1d12fd26f34cbc0be7f306fade31f17b5bcea3933475d7e7b58af6",
+    "size": 7253,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "config/queue.php": {
+    "hash": "a463f142c338d4ce9e3ffef52206ece83b6dde49f5356790333f3866c47886dd",
+    "size": 4328,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "config/sanctum.php": {
+    "hash": "797bd69c696b20299d61b0a4b373b4ebf6c23403346e270d5a03e0005e410fe1",
+    "size": 3037,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "config/services.php": {
+    "hash": "38febabee93daff356d2edd27264247809d39973acf3c08ad97d48ce07eedbd4",
+    "size": 1297,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "config/session.php": {
+    "hash": "708781f0830bf62409c87a6508919f158835c8520eb1640e7a4c0f5edaf53b93",
+    "size": 8065,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "config/system_health.php": {
+    "hash": "dc73f6ad2968b12a8d86fc93c41d97aaefcc4301a33d661b6046c14c82261208",
+    "size": 1944,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "database/.gitignore": {
+    "hash": "1b7026fba3d9cf4ec58fc00a41bd569dccde3408f58c99fab99ed1da29c12ec7",
+    "size": 11,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "database/factories/UserFactory.php": {
+    "hash": "90f3d7c20ce7ae833f504ab36c9ef76923202c68f9f37a35fa32cd51a8d33290",
+    "size": 1119,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "database/migrations/2026_07_05_120000_refactor_to_final_eight_table_schema.php": {
+    "hash": "7d63aa386263f1662897857d581b2850174a93ee54359cdb834f51be5b0b0936",
+    "size": 26744,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "database/migrations/2026_07_06_000000_create_fatwa_featured_rules_table.php": {
+    "hash": "3e35520d401d953f8290f19e16e1928a30b0bb2dcf682705cec4f86e83559124",
+    "size": 1596,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "database/migrations/2026_09_03_214022_create_personal_access_tokens_table.php": {
+    "hash": "c81ecde85ea5072188c468dcaf79776728b6eb8f684d63fc0d88a4908484ca75",
+    "size": 863,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "database/migrations/2026_09_08_000000_create_statuses_table.php": {
+    "hash": "2465aa5339f36536784c39cf5d71a4e792a1543049e66b5a792a3d08396bd2d2",
+    "size": 6203,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "database/migrations/2026_09_18_120000_add_login_tracking_to_users_table.php": {
+    "hash": "990f1d24221c121205d3d2835eb6e7ef7a4152041c4776a285531bdcdb3023e8",
+    "size": 1486,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "database/migrations/2026_09_18_130000_create_user_login_logs_table.php": {
+    "hash": "94d310677372fa8b49448c1ba6a4d56decd3cfd94b75c845a91e90b7549a4150",
+    "size": 1367,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "database/migrations/2026_09_18_140000_make_question_id_nullable_in_fatwa_activity_logs_table.php": {
+    "hash": "615f2537a11c4f6c80f6378a52ac8fb89c053715614f720453e94022a55b0c9e",
+    "size": 737,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "database/migrations/2026_09_18_150000_add_is_public_to_question_and_answer_table.php": {
+    "hash": "40d3f62cc90ee60fc63701327deaaf2f264824bb8291f82cd431fcba79068610",
+    "size": 839,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "database/migrations/2026_09_18_160000_add_dob_to_users_table.php": {
+    "hash": "8ba5ccad7ea1ada92971767c59ced721dee546c9740abe71fdbbea7456b91c23",
+    "size": 744,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "database/migrations/2026_09_20_000000_change_book_name_to_text_in_references_table.php": {
+    "hash": "e9ac8e38ebe2334ef9d32ca8b22bb83beaf8715780cf999bade0a0d1ff490f84",
+    "size": 644,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "database/migrations/2026_10_29_000000_create_portal_visitor_logs_table.php": {
+    "hash": "a8d72a4b01aa7c7bf640c84375e1d6e4a90f21ba1b593ec7401f9b4930d18765",
+    "size": 1497,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "database/migrations/2026_10_29_110000_create_system_health_tables.php": {
+    "hash": "7074812f9c7f46f7d6c51241923f3016862cfe164ad325b217c7952e17ea41d9",
+    "size": 1989,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "database/migrations/2026_10_30_010000_create_fatwa_integrity_backups_table.php": {
+    "hash": "a3a02d2e735ed685e224d69d96ab755fafd92ca13a0b2bcaef9de0c5516f8c29",
+    "size": 2122,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "database/migrations/2026_10_30_020000_create_fatwa_integrity_audit_logs_table.php": {
+    "hash": "53d375ddb84d07733cb7ade8f18384e2a60f2b516773659a43a420f3b14dbe11",
+    "size": 1677,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "database/migrations/2026_11_04_000000_create_user_activity_logs_table.php": {
+    "hash": "1c98737b4ecf671736a6ed071541724a21bc696c79072b02b3de497462217d4b",
+    "size": 2892,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "database/migrations/2026_11_29_215200_add_answer_sheet_path_to_question_and_answer_table.php": {
+    "hash": "4286d69c81a36158b598c1c51801eac183f9428504d0e2024b5257db6b0dfa45",
+    "size": 866,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "database/migrations_data/migrate_from_mongodb_to_mysql.sql": {
+    "hash": "baf1f0ebf6dd1d7edfde2344414d5ac4a663d6ba564b822660261d25fb5c2e33",
+    "size": 1574008,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "database/migrations_data/questions.sql": {
+    "hash": "1b61dd53d721803a6cede4b83d0665cc9e08aabcca1e02207e36db50bd3cb787",
+    "size": 53947,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "database/scripts/import_old_questions.php": {
+    "hash": "0ebb847272518d0553b21d2bdb8d66e04a14b46ae03400d603aa1e6b765e9017",
+    "size": 87239,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "database/seeders/CategorySeeder.php": {
+    "hash": "82db8b18bf5c519b5968d3c1f588c8378278afe3d949d85ff5c7e9554c9f8c6e",
+    "size": 7256,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "database/seeders/DatabaseSeeder.php": {
+    "hash": "17fa9b5c5b6cdf196c8196c3bae736e0d5cd969352718009feb41a1a4c2bc70d",
+    "size": 8194,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "database/seeders/MadhabSeeder.php": {
+    "hash": "2bac98162f8fa79d71c5e5597f0ed8d1db0bfaa4b252ceedcd8f0ec6df0a10fa",
+    "size": 374,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "public/$null": {
+    "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "size": 0,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "public/.htaccess": {
+    "hash": "8e40a6564d92c561015972c63f7571b1d911c5dfa6de04048ad8c12e4b5d9727",
+    "size": 2460,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "public/app-logo.png": {
+    "hash": "4caa71c2864f0110973a178fde23b63f690af359c0ef141401d66c06487aa50b",
+    "size": 163774,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "public/assets/css/app-fonts.css": {
+    "hash": "afabadfe6c18c09853b9593e58f251360e2b2e66fccca06026c4ca4968481f18",
+    "size": 2587,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "public/assets/css/variables.css": {
+    "hash": "1764cffffc0fd949029dd15abe33c0c5bbcb9790fc7d6410a9084132e29fa0b1",
+    "size": 859,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "public/assets/data/world-110m.json": {
+    "hash": "2516c915867c7baf18ddec727aec46c315541a07cfb3d79a6559b05d5e94eee8",
+    "size": 107761,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "public/assets/font/Google_Sans_eng/GoogleSansFlex-VariableFont_GRAD,ROND,opsz,slnt,wdth,wght.ttf": {
+    "hash": "0b67daf86ec4af890308d540f853082f6f77d98029cecbbd0134c6aafa0de39c",
+    "size": 4153208,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "public/assets/font/Google_Sans_eng/OFL.txt": {
+    "hash": "07424db4089211e77dd8a0bca14fbf46e8801045d6db9061fbd6ce08e582594e",
+    "size": 4394,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "public/assets/font/Google_Sans_eng/README.txt": {
+    "hash": "09226fb56dd2346c0f71e39294fa27f3e5049515b3d1445c6a773828e6219a2b",
+    "size": 4842,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "public/assets/font/Noto_Naskh_Arabic/NotoNaskhArabic-VariableFont_wght.ttf": {
+    "hash": "ea3dc89317339ef864aef318a2cf461c89b646caf6cf1500361ecb6dd548e800",
+    "size": 305724,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "public/assets/font/Noto_Naskh_Arabic/OFL.txt": {
+    "hash": "fa27a4641d00020ca4522b71d7e9d2eddafcd5031a2e55b4cfb3eedfe33a865a",
+    "size": 4475,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "public/assets/font/Noto_Naskh_Arabic/README.txt": {
+    "hash": "f4c2f816bb6585011c22a83866e1239b8d6dc43fcc62372663b26584d8c95a7a",
+    "size": 2374,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "public/assets/font/Noto_Nastaliq_Urdu/NotoNastaliqUrdu-VariableFont_wght.ttf": {
+    "hash": "46ae9f140ae1ed9ab93cb6cc2c26810dbff065f3da7494ea7e4d551078ec2de4",
+    "size": 692748,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "public/assets/font/Noto_Nastaliq_Urdu/OFL.txt": {
+    "hash": "4a4f18960122a3c6cf8b221e2120171b7d45acfa13345eb22d30682d9019e500",
+    "size": 4477,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "public/assets/font/Noto_Nastaliq_Urdu/README.txt": {
+    "hash": "e8f7c0ef2844d7dde579afaee31f20f23e5ae4bc75ee7b61618bf7c8bd18e2ee",
+    "size": 2389,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "public/assets/font/Noto_Serif_Malayalam/NotoSerifMalayalam-VariableFont_wght.ttf": {
+    "hash": "12a2ef16294b684a5fa08078ef8ae5b25821654e95bfc187214d3c80394c3399",
+    "size": 230056,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "public/assets/font/Noto_Serif_Malayalam/OFL.txt": {
+    "hash": "e2564e3c6bf166a5d01889c664ea9850422d9a3c58534b71b596c13ebf6bb638",
+    "size": 4478,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "public/assets/font/Noto_Serif_Malayalam/README.txt": {
+    "hash": "8f5ed52daa5f916430e4d59bfd0f5c18957ff465d54085d9ffe83111f5c789a1",
+    "size": 2727,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "public/assets/img/avatars/1775781949_3707d3bf-7ba8-40e7-9819-d8148abe99b7-1_all_66151.jpg": {
+    "hash": "fce29fe6f12eda0cda4d0d3fca03c07ac47f9b288292291274bbd6fcb978fcfe",
+    "size": 1817654,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "public/assets/img/avatars/1775820738_1001480896.jpg": {
+    "hash": "e4ac764d41bc78aa6e6b8f7648e3985224f9070b34abc0c5950991ee17470c95",
+    "size": 89029,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "public/assets/img/avatars/1789618941_6.jpg": {
+    "hash": "a2c18292810c3f1e1a498efef1d85138a97e69521973252366f79ac254719361",
+    "size": 49305,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "public/assets/img/dark-fiqh-library.jpg": {
+    "hash": "313d5bc9cb5dad8db612b1584afdfaba777aa0ae76a4bb0ef1ead64e42d714a7",
+    "size": 884429,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "public/assets/img/fatwa-placeholder.svg": {
+    "hash": "3cd1aca71d36ef3fa4986566af808d7ce19a171d34b20d514d99dbe08359cede",
+    "size": 1818,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "public/assets/img/site-bg.png": {
+    "hash": "96b5334e989923f1d83122e7c6f885d86ba17e78e24203765c5cd9f3e19ecc87",
+    "size": 873568,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "public/assets/img/slider/center.png": {
+    "hash": "80858e022443df58822735ed4199666a0d6471c9f29490238bcab0d7c1a2c88e",
+    "size": 234256,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "public/assets/img/slider/kauzariyya.jpg": {
+    "hash": "5bed78a8dee0645e996efa12fcb1c1bd696f346df2a265b5eb05fb6a6495609d",
+    "size": 110853,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "public/assets/img/slider/library.png": {
+    "hash": "3029baaa0222323b5ba822ae9f2029899a4ce899c08dd43894cbc5ba410290b9",
+    "size": 273292,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "public/assets/img/slider/quran.png": {
+    "hash": "59570fe09819f5fbf3742dd557ab5587fe524a84618a416c0beb8bd0527ca980",
+    "size": 224746,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "public/assets/js/d3.v7.min.js": {
+    "hash": "f2094bbf6141b359722c4fe454eb6c4b0f0e42cc10cc7af921fc158fceb86539",
+    "size": 279706,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "public/assets/js/topojson-client.min.js": {
+    "hash": "25cd02ae486cc5063e0215a4e4cfb15de83700c87ac48bac4d57dc6aaf3ebb89",
+    "size": 7169,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "public/assets/logo/Darul-Ifta-Logo.png": {
+    "hash": "32b772cf251b63ed89063e02c8ddb5b041ebca9d72d1867f02dc1146e33f1cfd",
+    "size": 395786,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "public/assets/logo/fecher.png": {
+    "hash": "871937cbec46a526733b7a5e2407fe07f511ce98f8ccd7bb4b6be0f0234d6b4d",
+    "size": 1666234,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "public/assets/logo/fevi.png": {
+    "hash": "29ab60a1d0e442f12c390fa5b6d4c702d14b48e01bb5b78ddfe5beeb4c532638",
+    "size": 70934,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "public/assets/logo/logoblueNew.svg": {
+    "hash": "c902cb5778c5ea07291a671302e15cc4a41112abfb517c30ff0ff15ce5d9a143",
+    "size": 111601,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "public/build/assets/app-BjqOcoUn.js": {
+    "hash": "e870b1232a21b75ab85622358f8dc719c7e7aea089d6a838372ff4adb02834bd",
+    "size": 37211,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "public/build/assets/app-dtIDfcNR.css": {
+    "hash": "81b4fa4f9c5464dc925f092ae5bdec20332881efbfd823d26549488f966b3dc1",
+    "size": 35623,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "public/build/manifest.json": {
+    "hash": "cfff0083d609bf46a9c09b22d4cdcc73de258d83a35f43d7d809715062443da3",
+    "size": 331,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "public/downloads/mufti-app.apk": {
+    "hash": "74bd17c6840b08eb847f303ab54431d27e77953a78f5b9fc942569f92cb74577",
+    "size": 7978546,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "public/DSC03427.JPG.jpeg": {
+    "hash": "0c910053ececf13c793f0f5949da8097642c1361642f732af126223d05dc1360",
+    "size": 13549336,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "public/DSC09332.jpg.jpeg": {
+    "hash": "c26a5c4931a2c000700a9f3273673a30660eceb6511f655582f0681700c96e37",
+    "size": 10402678,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "public/DSC09758.jpg.jpeg": {
+    "hash": "4c42fb48ecd0c5cffcfa7db812b006c9d92d5cf0d346babd2514c890b7fc979e",
+    "size": 10500750,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "public/favicon.ico": {
+    "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "size": 0,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "public/hot": {
+    "hash": "04f38fc06ceea50a1c122105c49c5001179483fe91f99859071eb243661f7dfd",
+    "size": 21,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "public/ibrahim.jpeg": {
+    "hash": "659c0f80c96b49b64bffa8827f8b435fb5f38706e2acc0c45ea456f0d1dc81d2",
+    "size": 40554,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "public/images/mosque-walkway-hero.png": {
+    "hash": "ce5e117ff6df0225dabd317cccaed1cb75d80fa8156fb41e50c8d32de9c98fd2",
+    "size": 889044,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "public/images/team-hero-bg.png": {
+    "hash": "ad902e4a4100ab1a97c5f23fa907c63988983f14a1230eef63d1f1d1c780aef3",
+    "size": 891870,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "public/IMG_20250810_105354.jpg.jpeg": {
+    "hash": "51ffb2458bf66874f9cdcc2550998ab190d82f94be9363c59ad57aaff8356f34",
+    "size": 3671393,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "public/IMG_20250818_124133.jpg.jpeg": {
+    "hash": "f92b91e1eb217bd3bb93d78e2117eb6d573e2786d4cde32e17f66ea2e84a2c45",
+    "size": 3364245,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "public/implementation_plan.md": {
+    "hash": "aeb51b24aeb48f9370a60da4370abadca6c689d91821cf53dc57335abe316619",
+    "size": 8763,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "public/index.php": {
+    "hash": "0725ab622e74d241b95770db9a2b34fc59c6266e4fb69663d5bbdccd5946bdd8",
+    "size": 672,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "public/install-fonts.php": {
+    "hash": "b01369d9262169d7e23271069a25f299bf875d67f24a47c06e08df0fdb6457dc",
+    "size": 1629,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "public/js/admin-live-search.js": {
+    "hash": "54479455d312bb6e1ccddc4c0dac74b77c0b7263cf512f311170d86516ae5276",
+    "size": 12944,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "public/manifest.json": {
+    "hash": "b14ccb501d32f57e674cc8eb3178274f39492385b70ba7c52fa6237c48c25be1",
+    "size": 648,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "public/mufti-app.apk": {
+    "hash": "74bd17c6840b08eb847f303ab54431d27e77953a78f5b9fc942569f92cb74577",
+    "size": 7978546,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "public/robots.txt": {
+    "hash": "2cbc9c0bc7a5c34a0458b6e80c51d505afc7a352777637519d53a695460f51ff",
+    "size": 1022,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "public/storage/avatars/2.jpg": {
+    "hash": "631bd0318c014ac1398c4d329ed445e0cd5b1b7ff26910f70e4e8b14294a993d",
+    "size": 32226,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "public/storage/avatars/4.jpg": {
+    "hash": "01b3b3bee0f1624cd2134582897dc56d989d195c465cfc6a225f699c6b9a041f",
+    "size": 41374,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "public/storage/avatars/6.jpg": {
+    "hash": "a2c18292810c3f1e1a498efef1d85138a97e69521973252366f79ac254719361",
+    "size": 49305,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "public/storage/avatars/9.jpg": {
+    "hash": "766d80cd103712280c8382452f7ebaa4cc6d50d30f21ad49d869fd7cdf1bc56b",
+    "size": 24201,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "public/storage/avatars/pending_2.jpg": {
+    "hash": "9828bba0c7370a49f26e18a71977fb6d8f5e2cb3d02af001df51688c6c679218",
+    "size": 85015,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "public/storage/avatars/pending_4.jpg": {
+    "hash": "5e0ac66b2f78dabb7d761545f041fe3a424f973747ce4c041a4766ffc2f39bc0",
+    "size": 40326,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "public/sw.js": {
+    "hash": "96db74c7d7b6a0418ebea4fae1ab4af09644ebac11da51b0316ff97e77a12122",
+    "size": 6002,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "public/team-photos/Abdul-Samad.png": {
+    "hash": "237a5d467afb8b09709d896b603d15e1193dd9b9b15295b5eaa9eb8e0bf19274",
+    "size": 503328,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "public/team-photos/Abid.png": {
+    "hash": "40ebf57e3dc20a3e9776e51b76202bdc072eadc36a936803f3fdf399e57279ee",
+    "size": 567392,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "public/team-photos/ibrahim.jpeg": {
+    "hash": "94651cebc3640fae283f0ad5e3e677dd7c58e2608f2fe290a7e9d3e44352c323",
+    "size": 319504,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "public/team-photos/rajeeb.png": {
+    "hash": "26bfba0f4f0e78b8e846bd9f8c3bc253a3344b0af4122ec8a8012bd3aa10af34",
+    "size": 1130229,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "public/team-photos/Usthad-Ilyas.png": {
+    "hash": "5f6c94b11f734235bed8aae38d259802009641cc93cf02df10ed453107905feb",
+    "size": 611572,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "public/uploads/audit/selfies/selfie_qQ0076_u1_1789766852.jpeg": {
+    "hash": "2e340bfce9711510e69cf358b4ff51d866512732035f15f9801bd0b409573ab6",
+    "size": 63117,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "public/uploads/audit/selfies/selfie_qQ0161_u1_1789766374.jpeg": {
+    "hash": "c68943d50c9369aecbb08410a3aad82c3b3d8d83302fbc42f029b48ed7dc4aed",
+    "size": 57233,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "public/uploads/audit/selfies/selfie_qQ0161_u1_1789766411.jpeg": {
+    "hash": "860116d53fb69260c883c2640331646c0f42fb22eea6fd13d57d2ff854cc9dbb",
+    "size": 57460,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "public/uploads/audit/selfies/selfie_qQ0161_u1_1789766592.jpeg": {
+    "hash": "8f8ccf0bc99b314704468c89e6a72e737f77ed678c8b71009706e1b9149a983f",
+    "size": 61461,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "public/uploads/fatwas/fatwa_1775590866_7rc4G.jpeg": {
+    "hash": "74b85748a3b9349c7b2864eabbf79b1c07c4f75e4622735efd68fabdf2a00072",
+    "size": 44357,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "public/uploads/fatwas/fatwa_1775590947_Yvqni.jpeg": {
+    "hash": "96cf0b6ca0acf30ca394fd4b0285a39bd46374ebd40bf7cd72247d9bb64471cb",
+    "size": 84841,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "public/uploads/fatwas/fatwa_1775650143_PplTv.jpeg": {
+    "hash": "d66ded42059b08fa2b9c070d1a449702e5aaffa5a85f5318ea7502a10eaf9015",
+    "size": 44020,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "public/uploads/fatwas/fatwa_1775744859_0Dwjp.jpeg": {
+    "hash": "45d7cd8a0d78be5a8fac116232dc3bd21b2979fd2b0a5799b2061598690c920a",
+    "size": 34540,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "public/uploads/fatwas/fatwa_1775792409_QGRB5.jpeg": {
+    "hash": "27d49bf88f9967f604257563ff9a0bbd468c1cb3b513dcd812b9f75eb254bd03",
+    "size": 58449,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "public/uploads/fatwas/fatwa_1775802828_xJ11D.jpeg": {
+    "hash": "6ad376c827fa0029d6e6d0db6618176670f9d87b98d1bc7ffee02de2b8eb6fb9",
+    "size": 67390,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "public/uploads/fatwas/fatwa_1789710200_7ZRmP.jpeg": {
+    "hash": "1faa6a8d4dce8811a297ad42a4b6c56fc8c159ad1bc56191136c049a565b8ef0",
+    "size": 57222,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "public/video_20250815_093401_exported_1799.jpg.jpeg": {
+    "hash": "2bf7fe297fa178904b04fdbbcd2488e970691a34be6aa0a90b4cc396dcb282e8",
+    "size": 1608694,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/css/app.css": {
+    "hash": "8698ffb01cb030d090ac9d6231c980a9ab0dafdf8ad387f1e29934f6c61dd158",
+    "size": 401,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/font/Google_Sans_eng/GoogleSansFlex-VariableFont_GRAD,ROND,opsz,slnt,wdth,wght.ttf": {
+    "hash": "0b67daf86ec4af890308d540f853082f6f77d98029cecbbd0134c6aafa0de39c",
+    "size": 4153208,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/font/Google_Sans_eng/OFL.txt": {
+    "hash": "07424db4089211e77dd8a0bca14fbf46e8801045d6db9061fbd6ce08e582594e",
+    "size": 4394,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/font/Google_Sans_eng/README.txt": {
+    "hash": "09226fb56dd2346c0f71e39294fa27f3e5049515b3d1445c6a773828e6219a2b",
+    "size": 4842,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/font/Google_Sans_eng/static/GoogleSansFlex_120pt-Black.ttf": {
+    "hash": "7f2a035eb65f663007db2670449af4bd9c9be4b1166ad36e762f29a2ffcc8e6d",
+    "size": 133496,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/font/Google_Sans_eng/static/GoogleSansFlex_120pt-Bold.ttf": {
+    "hash": "c7544dc96f88b1926222c9a2a5e587663696ad54d02f0458f1c054b171664a97",
+    "size": 133352,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/font/Google_Sans_eng/static/GoogleSansFlex_120pt-ExtraBold.ttf": {
+    "hash": "6bf03dab6bcec77d15f852c654e5a3799a5289a6921a09c6ac178787f297afc9",
+    "size": 133516,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/font/Google_Sans_eng/static/GoogleSansFlex_120pt-ExtraLight.ttf": {
+    "hash": "8b9a004ae234651b529ea5a20a98ded036d558c1bb75c15c7db8cf9731c8c280",
+    "size": 133228,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/font/Google_Sans_eng/static/GoogleSansFlex_120pt-Light.ttf": {
+    "hash": "6de44db3c5bdb4edd3f5fd49e1f69e94d06bcaf2b0819e6b2c85103354e4d6be",
+    "size": 133176,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/font/Google_Sans_eng/static/GoogleSansFlex_120pt-Medium.ttf": {
+    "hash": "088b431ee65f102b58eaefbf774280b7de5328f7fd4053bf25efaec4781e75ba",
+    "size": 133176,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/font/Google_Sans_eng/static/GoogleSansFlex_120pt-Regular.ttf": {
+    "hash": "6d7d982d029542dad56d23b136c862cf3b56e0d066d55cabcfebdb398b45bac2",
+    "size": 133080,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/font/Google_Sans_eng/static/GoogleSansFlex_120pt-SemiBold.ttf": {
+    "hash": "0ef6417a8f64db0c53e3aa20dd67ad4a8d1751fba7d95a221749407f5d429f1e",
+    "size": 133256,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/font/Google_Sans_eng/static/GoogleSansFlex_120pt-Thin.ttf": {
+    "hash": "f7a14c04e89f345f7b458fbd400ef5cfa76ddf4a4631b12d000fa556b89e9285",
+    "size": 133184,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/font/Google_Sans_eng/static/GoogleSansFlex_24pt-Black.ttf": {
+    "hash": "5d17f927d15dd627e5214bc7e56ed023af5d1f3c9678e458d33ea5f732ca1a2e",
+    "size": 133372,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/font/Google_Sans_eng/static/GoogleSansFlex_24pt-Bold.ttf": {
+    "hash": "d2c4395f56cf4f04b4efe83b05af50d4687696eb89afbd6ec5ab26e0da0d3648",
+    "size": 133276,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/font/Google_Sans_eng/static/GoogleSansFlex_24pt-ExtraBold.ttf": {
+    "hash": "3efb5eb61580d0ab29e6560d582962d4af2db8d6bbadf637a8df7ab2d5ad843a",
+    "size": 133396,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/font/Google_Sans_eng/static/GoogleSansFlex_24pt-ExtraLight.ttf": {
+    "hash": "8ebb7ac41e4b463c00b204b075e702869dad5735ca8f7597c0d594e57a84f103",
+    "size": 133052,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/font/Google_Sans_eng/static/GoogleSansFlex_24pt-Light.ttf": {
+    "hash": "ec0de91446a34089b5ca59e0cb87fc58710123d2c3ae60943b9b29e5672a5d46",
+    "size": 133004,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/font/Google_Sans_eng/static/GoogleSansFlex_24pt-Medium.ttf": {
+    "hash": "053005bf3e32574c1432d3fd209bc833e248b94095977bce177efa297e7603ca",
+    "size": 132908,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/font/Google_Sans_eng/static/GoogleSansFlex_24pt-Regular.ttf": {
+    "hash": "36499d7779cbbf831767fca3b83a00118f70bb7c93367b34e6c6ac3f1e4040d3",
+    "size": 132932,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/font/Google_Sans_eng/static/GoogleSansFlex_24pt-SemiBold.ttf": {
+    "hash": "5fcad98d57756839febb33b71c2918c20723423e4337d1eab1c0ac14895a803e",
+    "size": 133092,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/font/Google_Sans_eng/static/GoogleSansFlex_24pt-Thin.ttf": {
+    "hash": "88d1c21d17765b74073d453c86827a87c676f29a9968028f13e130538c371980",
+    "size": 132996,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/font/Google_Sans_eng/static/GoogleSansFlex_36pt-Black.ttf": {
+    "hash": "0045c2801fdedbd348e1855891515e92c52d8b63f285c4c1205394c4f412d8ea",
+    "size": 133492,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/font/Google_Sans_eng/static/GoogleSansFlex_36pt-Bold.ttf": {
+    "hash": "09184c782b339d6bfbc93af521b5e3d89cfa6e3e2eaebfeb45c40bd18b37af51",
+    "size": 133316,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/font/Google_Sans_eng/static/GoogleSansFlex_36pt-ExtraBold.ttf": {
+    "hash": "1e3f2d416f2ac73f097fe172920a29e0626a3d4e443d9812627d5947cde9a4f9",
+    "size": 133476,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/font/Google_Sans_eng/static/GoogleSansFlex_36pt-ExtraLight.ttf": {
+    "hash": "f1488df255b6b9aebabf0af775679ed972f4ca347078d239f63ac04f0d006c07",
+    "size": 133124,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/font/Google_Sans_eng/static/GoogleSansFlex_36pt-Light.ttf": {
+    "hash": "5da3268fc99056034564b9860240891d8d4f098d461925e4e85ce1284440b4e6",
+    "size": 133108,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/font/Google_Sans_eng/static/GoogleSansFlex_36pt-Medium.ttf": {
+    "hash": "22c0a41ad5879e25bee7df6f9d89b5a7c44e477dd093a7a3a57921af645845da",
+    "size": 133088,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/font/Google_Sans_eng/static/GoogleSansFlex_36pt-Regular.ttf": {
+    "hash": "bc7f8697d485f888477c9174abeb185849e3ad9b3624e54cc5e64bb5c9c67c0e",
+    "size": 132980,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/font/Google_Sans_eng/static/GoogleSansFlex_36pt-SemiBold.ttf": {
+    "hash": "dd20155db382d9565eb6fe43c8795a346fc223fdf2584e4dcddc4a5ee5c7ca3d",
+    "size": 133220,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/font/Google_Sans_eng/static/GoogleSansFlex_36pt-Thin.ttf": {
+    "hash": "b4cfa3c24774fdd00f4f1a9e60ef3bf0f482d5baeeda70964f3081e817eb9850",
+    "size": 133056,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/font/Google_Sans_eng/static/GoogleSansFlex_72pt-Black.ttf": {
+    "hash": "2e0688f1b9379450d8e68785d65f050ab4eb497c4df25a1b8965ed3c4ff5c246",
+    "size": 133528,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/font/Google_Sans_eng/static/GoogleSansFlex_72pt-Bold.ttf": {
+    "hash": "e8823eed841fedf0c2b52c12021c837905f1352978c03571a168cc053d2cc05c",
+    "size": 133332,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/font/Google_Sans_eng/static/GoogleSansFlex_72pt-ExtraBold.ttf": {
+    "hash": "2d8793a8b6bab4ec1319415df65bd90d8d489b3e2660e5fa2f8438d08dfc304e",
+    "size": 133516,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/font/Google_Sans_eng/static/GoogleSansFlex_72pt-ExtraLight.ttf": {
+    "hash": "2b61368d0bfe63f57512d65e954313a6b29d73140c6ecc1620223af140f78e41",
+    "size": 133180,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/font/Google_Sans_eng/static/GoogleSansFlex_72pt-Light.ttf": {
+    "hash": "a7b2dc340a73647e5178603cd76101cdc98541a577f51362b9568d74bc28e99e",
+    "size": 133120,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/font/Google_Sans_eng/static/GoogleSansFlex_72pt-Medium.ttf": {
+    "hash": "ff7bacad9ab481cc9b0673d6d1c22fb1f160dff7e692041d76653513f611daae",
+    "size": 133124,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/font/Google_Sans_eng/static/GoogleSansFlex_72pt-Regular.ttf": {
+    "hash": "a516b6b8c819f393fa0b1f0e6a61dc6e1523b06225111cba5619bb31a1505e8e",
+    "size": 133024,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/font/Google_Sans_eng/static/GoogleSansFlex_72pt-SemiBold.ttf": {
+    "hash": "0121b091d12a0ec0e9e9ab74540fcad0c1f105850994cba9f7436f9c96e9add1",
+    "size": 133268,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/font/Google_Sans_eng/static/GoogleSansFlex_72pt-Thin.ttf": {
+    "hash": "6b12440f35be433e0a4588eeb32c6f786ed17c9edecb3e01ff9ef6f2aa576a0b",
+    "size": 133220,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/font/Google_Sans_eng/static/GoogleSansFlex_9pt-Black.ttf": {
+    "hash": "14b4f68e7fb474dc143f3e93c06db0848a52e4e0801361baa9df6f907c4f87dc",
+    "size": 133336,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/font/Google_Sans_eng/static/GoogleSansFlex_9pt-Bold.ttf": {
+    "hash": "648e2d62652f140c637a578ce836fdfecff2a820cb2dc4b420e623bcdd196503",
+    "size": 133184,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/font/Google_Sans_eng/static/GoogleSansFlex_9pt-ExtraBold.ttf": {
+    "hash": "897c2322c5907d9753c8cebeb267d27455dd4acb39d9835b934f99e5fcd5af96",
+    "size": 133332,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/font/Google_Sans_eng/static/GoogleSansFlex_9pt-ExtraLight.ttf": {
+    "hash": "c20f639b5051301cc9e2f7eed740b29fab0b4a30c091be650f1aaf5c375a1dd8",
+    "size": 132872,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/font/Google_Sans_eng/static/GoogleSansFlex_9pt-Light.ttf": {
+    "hash": "a8d67a9fc5e33549eea67ab4bf4748e04354195957555437d8590c2bdfcf1927",
+    "size": 132836,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/font/Google_Sans_eng/static/GoogleSansFlex_9pt-Medium.ttf": {
+    "hash": "d08acc13ea923bb6af19b53df3654bfd659d4a01f10142a50148cde841407e27",
+    "size": 132988,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/font/Google_Sans_eng/static/GoogleSansFlex_9pt-Regular.ttf": {
+    "hash": "1059a755c105d9105be87f51ab2cbbc94c70d0cf65c661025e6308becf8e9f1d",
+    "size": 132824,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/font/Google_Sans_eng/static/GoogleSansFlex_9pt-SemiBold.ttf": {
+    "hash": "ca2d32fe7709b36bd5decca521ff38ffd041e89e8fd43749a508317445d98c0a",
+    "size": 133128,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/font/Google_Sans_eng/static/GoogleSansFlex_9pt-Thin.ttf": {
+    "hash": "de14ca99021c7858333d9e319eb998cc02146825bc1587d49b70fda0b2f5ca12",
+    "size": 132868,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/font/Noto_Naskh_Arabic/NotoNaskhArabic-VariableFont_wght.ttf": {
+    "hash": "ea3dc89317339ef864aef318a2cf461c89b646caf6cf1500361ecb6dd548e800",
+    "size": 305724,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/font/Noto_Naskh_Arabic/OFL.txt": {
+    "hash": "fa27a4641d00020ca4522b71d7e9d2eddafcd5031a2e55b4cfb3eedfe33a865a",
+    "size": 4475,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/font/Noto_Naskh_Arabic/README.txt": {
+    "hash": "f4c2f816bb6585011c22a83866e1239b8d6dc43fcc62372663b26584d8c95a7a",
+    "size": 2374,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/font/Noto_Naskh_Arabic/static/NotoNaskhArabic-Bold.ttf": {
+    "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "size": 0,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/font/Noto_Naskh_Arabic/static/NotoNaskhArabic-Medium.ttf": {
+    "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "size": 0,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/font/Noto_Naskh_Arabic/static/NotoNaskhArabic-Regular.ttf": {
+    "hash": "706b4580c025f6c75ec1c06013e17f00a23ec1780091b77a5a5b339469bda94d",
+    "size": 199512,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/font/Noto_Naskh_Arabic/static/NotoNaskhArabic-SemiBold.ttf": {
+    "hash": "20fe1526e7e1af9f230f27383dfed3fd264eb78da219fc289d3fcbf52e441c82",
+    "size": 199912,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/font/Noto_Nastaliq_Urdu/NotoNastaliqUrdu-VariableFont_wght.ttf": {
+    "hash": "46ae9f140ae1ed9ab93cb6cc2c26810dbff065f3da7494ea7e4d551078ec2de4",
+    "size": 692748,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/font/Noto_Nastaliq_Urdu/OFL.txt": {
+    "hash": "4a4f18960122a3c6cf8b221e2120171b7d45acfa13345eb22d30682d9019e500",
+    "size": 4477,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/font/Noto_Nastaliq_Urdu/README.txt": {
+    "hash": "e8f7c0ef2844d7dde579afaee31f20f23e5ae4bc75ee7b61618bf7c8bd18e2ee",
+    "size": 2389,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/font/Noto_Nastaliq_Urdu/static/NotoNastaliqUrdu-Bold.ttf": {
+    "hash": "0f76cabd37fb8a5458eae1cd143d2fff3101b4d19448d13373e30c0407ba56a7",
+    "size": 529980,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/font/Noto_Nastaliq_Urdu/static/NotoNastaliqUrdu-Medium.ttf": {
+    "hash": "1ecf06e158e847feed1e33a41280822c5b12df7b32e8b7a87c976674deffcc00",
+    "size": 531020,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/font/Noto_Nastaliq_Urdu/static/NotoNastaliqUrdu-Regular.ttf": {
+    "hash": "360220888c7519d127c143d0a830d187dd41e184036508a868dd89e6cbfc7521",
+    "size": 529104,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/font/Noto_Nastaliq_Urdu/static/NotoNastaliqUrdu-SemiBold.ttf": {
+    "hash": "92d99c6194f9c5d48d6e6bdbd50eb0e47ac6e58cf7fbab49083bd6773909a9da",
+    "size": 530928,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/font/Noto_Serif_Malayalam/NotoSerifMalayalam-VariableFont_wght.ttf": {
+    "hash": "12a2ef16294b684a5fa08078ef8ae5b25821654e95bfc187214d3c80394c3399",
+    "size": 230056,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/font/Noto_Serif_Malayalam/OFL.txt": {
+    "hash": "e2564e3c6bf166a5d01889c664ea9850422d9a3c58534b71b596c13ebf6bb638",
+    "size": 4478,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/font/Noto_Serif_Malayalam/README.txt": {
+    "hash": "8f5ed52daa5f916430e4d59bfd0f5c18957ff465d54085d9ffe83111f5c789a1",
+    "size": 2727,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/font/Noto_Serif_Malayalam/static/NotoSerifMalayalam-Black.ttf": {
+    "hash": "5af6b86ba6d9ccb628a2e24627aab313b75da31c208748a288c04313df307390",
+    "size": 105592,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/font/Noto_Serif_Malayalam/static/NotoSerifMalayalam-Bold.ttf": {
+    "hash": "7ac33dd1dfbcbe7a1646eb8cafd4ccc9522c290175aaca70096d8443ef129f93",
+    "size": 105460,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/font/Noto_Serif_Malayalam/static/NotoSerifMalayalam-ExtraBold.ttf": {
+    "hash": "be966eced57b78b71d761ebd0737539b71c7f23040799d730b20aafef71dc65c",
+    "size": 105628,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/font/Noto_Serif_Malayalam/static/NotoSerifMalayalam-ExtraLight.ttf": {
+    "hash": "bd5e3fe4283ad8c2180d191d07cd3e6138697f2911bcf2459b74ff9b623b8e20",
+    "size": 105520,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/font/Noto_Serif_Malayalam/static/NotoSerifMalayalam-Light.ttf": {
+    "hash": "413b347374e5fd401c05a5c344012274e581804d139da409f5532edc8d9e3d48",
+    "size": 105504,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/font/Noto_Serif_Malayalam/static/NotoSerifMalayalam-Medium.ttf": {
+    "hash": "4c5b53cb3f495bec58603ca877bc847e823c1227c98a1373862857babe0a0a1a",
+    "size": 105544,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/font/Noto_Serif_Malayalam/static/NotoSerifMalayalam-Regular.ttf": {
+    "hash": "881c3a84ca15f8b241aec1eccb1a1ac6c139abfa8cdb9baefe1b2f0c61442f9f",
+    "size": 105456,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/font/Noto_Serif_Malayalam/static/NotoSerifMalayalam-SemiBold.ttf": {
+    "hash": "9023af4555e960f5ae937ccc6e8c5916ed87a3fe1659268e9900e3719c0e6911",
+    "size": 105488,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/font/Noto_Serif_Malayalam/static/NotoSerifMalayalam-Thin.ttf": {
+    "hash": "a8a5a902395fbddca416982b8d9a1e3e9201e509d40748cb130c25c46297fea9",
+    "size": 105480,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/js/app.js": {
+    "hash": "71b0c31ad0eeb160c2d571164f8da515d14b6f0b3c14f4bb8b8d9d52d9395e97",
+    "size": 23,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/js/bootstrap.js": {
+    "hash": "e78f04a697a091b432ca1d58dfbfb215ba85e05e4c1b37446429249188ef61e2",
+    "size": 131,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/views/admin/analytics/visitors.blade.php": {
+    "hash": "6ad6c4fe73fdab455c29aa9ab7f891d0901742ebf04c06147697bbfe768d13f1",
+    "size": 67280,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/views/admin/categories/index.blade.php": {
+    "hash": "5174ce6c3c1e5e0d00c2259d63ddeca9da7dd341e892f3cb2a84a8d672c0086f",
+    "size": 43141,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/views/admin/categories/_tree_item.blade.php": {
+    "hash": "d854d6fd4bf3217866379c8939d110ab792ec8f9b46cc2e87828ee2b24a8f73c",
+    "size": 2413,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/views/admin/dashboard.blade.php": {
+    "hash": "c0e24db49e9ca563da8516bb9b48afbdd8598dbf548d86aea398b0d900023f2c",
+    "size": 85339,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/views/admin/fatwa-correction/index.blade.php": {
+    "hash": "b5443813e49fc1de0a1c2cd9e7ff52245d8a9b637828d0b121e45e8279f084a7",
+    "size": 13080,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/views/admin/fatwa-correction/show.blade.php": {
+    "hash": "b11e8fb050d25a25d247b776632641adff0d880a56f3de7700c5c0a872d73fd9",
+    "size": 36284,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/views/admin/fatwas/export-pdf.blade.php": {
+    "hash": "cf1fdd92c89e9a3c83ffe2d9459a96e8cb656ddb49ff0a52a10b6a9a18dea459",
+    "size": 25225,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/views/admin/fatwas/import-old.blade.php": {
+    "hash": "c099963cf3e34cac8ed4281c645c2af764ee11be081e3cabda4436c9f1e26258",
+    "size": 38156,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/views/admin/fatwas/verify.blade.php": {
+    "hash": "f7dcb543d84ea6572dad92bf2d3059cd4c1c8023f45c559011a709e5eb1c3ad0",
+    "size": 16901,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/views/admin/featured-rules/create.blade.php": {
+    "hash": "31a8b68f250b07c0b29e26db04fc8f15945b595f3db213b723429ebb3714795c",
+    "size": 17755,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/views/admin/featured-rules/edit.blade.php": {
+    "hash": "f87475c1c09dbf648b18818485733b7596123d7aa547ef1de70ea77431d72b0c",
+    "size": 16143,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/views/admin/featured-rules/index.blade.php": {
+    "hash": "76e0c0f64b4253aa7954b14122505863fb36f554d821328c31929936c4e9fd36",
+    "size": 10448,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/views/admin/madhabs/index.blade.php": {
+    "hash": "270df884a9225e43c5e5d6901f610ea9f44f5f6b7683662a8efe7c51126eae7a",
+    "size": 26341,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/views/admin/mail-management/index.blade.php": {
+    "hash": "b884dbf84bb51a9b74594d34abbb09ed486a1157e639f39111d75c1b22f69767",
+    "size": 9036,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/views/admin/mail-management/show.blade.php": {
+    "hash": "772513df4585d3fd40418e9d9c2c5abe817aafd34d8658bd9b8750dcfc99499d",
+    "size": 6875,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/views/admin/muftis/activity.blade.php": {
+    "hash": "003e84005eabf0a1a9b6d6f0f8c5b2e9ffd21c9260da8ed90a44b67cc92671d0",
+    "size": 31200,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/views/admin/muftis/create.blade.php": {
+    "hash": "7da53c6a697bb81388e3e213b1d514a29457f767b09dd8c9c606f342b7a93077",
+    "size": 10889,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/views/admin/muftis/edit.blade.php": {
+    "hash": "2e76a9220b47551e450d9ed569c060d9263d7f07699772e53d1b0a4ea0af4233",
+    "size": 18701,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/views/admin/muftis/history.blade.php": {
+    "hash": "f784b12e908913f1f47f03d588725294f1ba6ef1e2aad06ea7d50def5a2631cd",
+    "size": 32840,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/views/admin/muftis/index.blade.php": {
+    "hash": "880fd19468904f4fb9dbe48c736cae10dc709a8a312985e1013967af45a2f4dd",
+    "size": 22966,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/views/admin/questioners/index.blade.php": {
+    "hash": "29951b7685377f8554ca34f81cae4b881f985f2fc08726770e891d468a30d7ff",
+    "size": 50083,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/views/admin/questioners/show.blade.php": {
+    "hash": "853edf92ddea06617210306a04ac1afbf433e5a2f62778a6e19b6827b7a1d43c",
+    "size": 13497,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/views/admin/questions/accept.blade.php": {
+    "hash": "d7fd010b54d19dc9a8b62c5cc0407babd69c0016a0dd0a04a5d9444ddd3db967",
+    "size": 24034,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/views/admin/questions/answer-sheet-pdf.blade.php": {
+    "hash": "b1af34e47f93f9cd28cc78ac7f5da7042c569d98c6dba619ff09d31242a8f675",
+    "size": 20936,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/views/admin/questions/answer.blade.php": {
+    "hash": "33820db9cb0fc64d9e72977d3e15c9ea5d5950cd2dbaf95752ef13eeb576042e",
+    "size": 57768,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/views/admin/questions/history.blade.php": {
+    "hash": "b20d515e294712e3e1a71bdd2dfa1fa8ce7097a4326a89c19ecc381b03b0d4f9",
+    "size": 12243,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/views/admin/questions/index.blade.php": {
+    "hash": "321d09baf558b0389350089c122341fcd0bb026f4b0d76b41b1a43dd0ddc89b5",
+    "size": 34246,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/views/admin/questions/show.blade.php": {
+    "hash": "09d00df97e7a5abd8853127654de982e758fbad1be3ab2c4450ffa9af6ac845b",
+    "size": 64015,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/views/admin/reports/index.blade.php": {
+    "hash": "d6e21b01f0e15c4324a5399f9912e5afd92598acc9b744bf830463633c852166",
+    "size": 62321,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/views/admin/reports/pdf.blade.php": {
+    "hash": "f839856662dfac3833207ec6272339979efd57e8f0421f84cbfb34afcbf11269",
+    "size": 30722,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/views/admin/settings/system.blade.php": {
+    "hash": "c097ad90b46c5945f356a56dc85557b30ba5abe1b396e519bf5c39e87e5d6154",
+    "size": 30350,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/views/admin/traffic-performance/index.blade.php": {
+    "hash": "6bdeea6d398937ee7c8ed1ebf6990d6424d67e551800944100259463a38ad299",
+    "size": 42431,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/views/admin/user-logs/index.blade.php": {
+    "hash": "8fa0710896a32657f887312515d6153e15f951ca5f92e9e970882b4b4d99e015",
+    "size": 29067,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/views/admin/user-logs/partials/table-unified.blade.php": {
+    "hash": "c698800ed75530c1a4daa248b2a4dfd8cacc8c437956ca40cc589fcbfd561704",
+    "size": 20035,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/views/admin/user-logs/partials/table.blade.php": {
+    "hash": "d2b3beb121d1ce59dd12050a8ddeb2260bff04da1e347eacf4c90269dcda1c0f",
+    "size": 13791,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/views/ask-question.blade.php": {
+    "hash": "ccf6e1e971e1bfd598cd58ed7bd617bd9738c68e7b8f1a98bf82d7f6b15db20a",
+    "size": 22014,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/views/auth/forgot-password.blade.php": {
+    "hash": "89ea990e338065fc61113ab87aeca94d5b9a44e49ea9077d0eb04299c277cf30",
+    "size": 13624,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/views/auth/login.blade.php": {
+    "hash": "ff56e0af241f58596ac65ad66f1eb9c6f89d67a1a057a6183552c0332fb722da",
+    "size": 49202,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/views/auth/profile-complete.blade.php": {
+    "hash": "0234c8aa059090a790954d4fc78fe4d8b8c751b1c34d5434885a054e5ecdd37e",
+    "size": 45686,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/views/auth/register.blade.php": {
+    "hash": "03570abfcaf9cb044914c8b67f64a0b6ebb8f31c0f27e7ef7e8f2abb9c0b0177",
+    "size": 25950,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/views/auth/reset-password.blade.php": {
+    "hash": "fab3a0ace3ad97c4e1d30082b74f68ec1513153f8c225f83d0725791e94182ba",
+    "size": 10280,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/views/auth/verify-otp.blade.php": {
+    "hash": "87fafe2f8d94b7df0b2f8d6188f648f25e653754419e871e36c1414c0599c534",
+    "size": 1675,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/views/components/admin-footer.blade.php": {
+    "hash": "eecb2d4a36437de885e3c31f733fd6042ed86d45e57fdb623368dae22b6a18ca",
+    "size": 661,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/views/components/fatwa-delete-security-modal.blade.php": {
+    "hash": "9e544c3b43162050e6b987de11424835ccb8f37067f9732ea371b07979112fe1",
+    "size": 29298,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/views/components/universal-presence-tracker.blade.php": {
+    "hash": "4485c97683fdd53e3a41f6ed6d90ce0beae3c56efde17863599592b0b5ae8aad",
+    "size": 1768,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/views/contact.blade.php": {
+    "hash": "fee0988f83c1fb211659e18d46849d315c2e2be5fb0233ffee0c4e3553018de7",
+    "size": 10039,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/views/emails/answer-submitted-text.blade.php": {
+    "hash": "e655d82d8ac009461e9a8b753c92f0e36c20789fc3ba302ee5230f25fae25267",
+    "size": 1144,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/views/emails/answer-submitted.blade.php": {
+    "hash": "1b8224fb45655a606ec1ef58847afd6ec949193b9a35962ec23f566f8d766cea",
+    "size": 4650,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/views/emails/complete-profile.blade.php": {
+    "hash": "4c70a9ac47d571e25908fef9e8419aafbabe577cab358e8ee6d5f062209a41a6",
+    "size": 5071,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/views/emails/contact-form.blade.php": {
+    "hash": "dbbbe4758226371e92d295e22e8d2e7c1aa04a7b561fb24691ee5aebd5fba02d",
+    "size": 4889,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/views/emails/fatwa-deletion-otp.blade.php": {
+    "hash": "970d39c90b98e1fd5a07954cba4aabaade8c71e7bc7d680481d14a2d06cacc62",
+    "size": 3971,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/views/emails/fatwa-published-text.blade.php": {
+    "hash": "9ebd3237756dc1a241b3e4051890985f26a59c7ce3817bbf0c503930ce42ce62",
+    "size": 793,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/views/emails/fatwa-published.blade.php": {
+    "hash": "af5512857d22cc3491c40beb88b7c580ad1dfeb9657b3b8c0e1cbed4542395fa",
+    "size": 3880,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/views/emails/mufti-pending-reminder.blade.php": {
+    "hash": "def69972856753f5d5062eae40e698c2feecc353006ea8432d3a527b31fefb16",
+    "size": 7832,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/views/emails/new-question-text.blade.php": {
+    "hash": "461fbc9ddccd0a3287b3ce3c4c82b261f2dfe42353cb622a21f892d410581666",
+    "size": 1101,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/views/emails/new-question.blade.php": {
+    "hash": "d7f47d87b83541d2565733eabd289d826aa960e9ad10ddebcd91e58d35f3215e",
+    "size": 5005,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/views/emails/otp.blade.php": {
+    "hash": "b0a913c03d4c43e371d228c086848be0574e6b3031cdedb1c1c940272e82359e",
+    "size": 3288,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/views/emails/question-assigned-text.blade.php": {
+    "hash": "dce2251146ffa630c008bf275bea03b7b35d7818dd67548f74acc4dee4a2793a",
+    "size": 1044,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/views/emails/question-assigned.blade.php": {
+    "hash": "347cd8aa643dbfb6f03917019dbf9b1fb20d0a16a5d2da019c4cf02d04ee0f95",
+    "size": 4930,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/views/emails/question-rejected.blade.php": {
+    "hash": "269a73b8bda9b251985afbab3bb59208f6cc53911a2d579b60fe5bdc1dd91e84",
+    "size": 2548,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/views/emails/system-health-otp.blade.php": {
+    "hash": "1837bb2ccb7ed3eed5f391ec09b98d09aa4deb861b31d5350b588601c4293a40",
+    "size": 4087,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/views/emails/user-question-submitted-text.blade.php": {
+    "hash": "81c9cb81c6e79942bfb6d6c7cd5ea7a0d32c97a6018a632a438ffb2cdd6f91b1",
+    "size": 809,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/views/emails/user-question-submitted.blade.php": {
+    "hash": "35e33ad3f077aa4069ff482bbe0abb70e32b0fd3d7bb9b67f92871d87974f4e3",
+    "size": 4036,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/views/errors/403.blade.php": {
+    "hash": "0551c5893f62b43d437dcb7f6f6e319d7c0fb3bda5b8b014c8633ac720cc67c7",
+    "size": 5991,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/views/errors/404.blade.php": {
+    "hash": "362ac3a7b95f552a1aeed3e3a3b0591272e47e458c370b825bdff617c2da5bcf",
+    "size": 7748,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/views/errors/qr-unauthorized.blade.php": {
+    "hash": "8e272449cdda7e2a3974e0d8a7c79e756691b9ca80f756f26402f858220788b6",
+    "size": 2857,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/views/fatwa-archive.blade.php": {
+    "hash": "d4c00028183ffca74ddf37a7b47be42ffcd52ec4d471c3a31cbd8362a330c39d",
+    "size": 11345,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/views/fatwa-show.blade.php": {
+    "hash": "ddb860e1f890b42eb1f24472a8e2421c2f449dfc5ce4da1f2a318d5e291032a7",
+    "size": 63191,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/views/home.blade.php": {
+    "hash": "b4fc2a9b7fab8d57048d7a7bc04cf99563fd52c02f3d9270d387b1d7e7e28cdd",
+    "size": 57187,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/views/layouts/admin.blade.php": {
+    "hash": "168c1492b2a04ac92c8325c378c0f59d2ce68cfb5477e2d1f6ad4d5a294b2cc0",
+    "size": 52184,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/views/layouts/auth.blade.php": {
+    "hash": "732603b5f541b63380898ae06b58d3b540f3d111361f012863836f61d6286875",
+    "size": 2225,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/views/layouts/mufti.blade.php": {
+    "hash": "8ce2ea7e1fc1c1a675c7c832fe4e80fca667adcebc788bdb6898a9c01e612bd1",
+    "size": 40726,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/views/layouts/public.blade.php": {
+    "hash": "ce2b010870051f9653c7a3bb91a26bc4691e110dbd802fd88da3697a1db9e8a3",
+    "size": 44656,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/views/mufti/dashboard.blade.php": {
+    "hash": "ff715d3afdb9527a5c3b13161540ea43b0e9b965b7acd16512ffc07403755672",
+    "size": 18802,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/views/mufti/profile.blade.php": {
+    "hash": "a9f5b9657d9d6f9b1457ea5b52a0bea1d5c5f3ae5a719b997438569a51ca7ccc",
+    "size": 13856,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/views/mufti/questions/answer.blade.php": {
+    "hash": "91fc2177f7cd55162f37fa48f063f985d9706ba08dbd22120eaac614b988b58d",
+    "size": 22343,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/views/mufti/questions/index.blade.php": {
+    "hash": "92fc4da684342ab5ab65365a82da3d475665bc44e091a3d050ec631bc8ba0b82",
+    "size": 16312,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/views/mufti/questions/pending.blade.php": {
+    "hash": "cb5c1c050bae265eecd377816371c8fdf72c47401845df0789dea04188217feb",
+    "size": 12646,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/views/mufti/questions/published.blade.php": {
+    "hash": "549fad03d774cb9e08e464b3b4b971fb344c3c76ae5692f2fae5e723584e24d7",
+    "size": 17946,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/views/mufti/questions/read.blade.php": {
+    "hash": "a91274a152e70f30141258b56c3c05f518d918d91c863fe678f99d819fb1f056",
+    "size": 24064,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/views/mufti/reports.blade.php": {
+    "hash": "7b1fec8e4c92555034926f4ab72f092bdeca5b90565af7e30c796b56664a94f5",
+    "size": 22867,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/views/mufti/search.blade.php": {
+    "hash": "86efab7f55a93f2d3b057b9c3c3e1b4411b9561d36b421c149e83c1fd0e9be7c",
+    "size": 15664,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/views/mufti-archive.blade.php": {
+    "hash": "e754ad4d1d4338e30e28485a9f3ae8ed5889f46caad968db48124d0bcfba26a1",
+    "size": 17866,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/views/partials/fatwa-card.blade.php": {
+    "hash": "47a4a2c498fdcfb515282c2a046d36327d3ecc264974e82c7de06cf435ff643c",
+    "size": 4279,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/views/partials/fatwa-mention-modal.blade.php": {
+    "hash": "0f10b466cc2212d85eb458f6b102ecc12a7a16a1fe5b80a7eccb8c69bad0bce7",
+    "size": 16519,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/views/privacy.blade.php": {
+    "hash": "6be22b2db644f810bd98ce6ad37dff83b183a40c2cc63198589d0efa53da5c29",
+    "size": 14973,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/views/system-health/auth.blade.php": {
+    "hash": "b7055207717badb9e263cc69ccb002f4495c5ff5abed37f3e10b662cde7d0874",
+    "size": 15341,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/views/system-health/dashboard.blade.php": {
+    "hash": "1b1de3154ff0d4dc70dddee716daac7de765b4896fcc72f2acf4c4fbacbe1435",
+    "size": 61897,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/views/system-health/layout.blade.php": {
+    "hash": "d9e137df718cce41cb420551c9dfb798fc2b28bb93902116fb002a1bff6a7243",
+    "size": 8348,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/views/team.blade.php": {
+    "hash": "74e2b4f8a53906bc57f9b6b9b656db5a2c1419585376ce02e86a113891b0a40f",
+    "size": 9571,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/views/terms.blade.php": {
+    "hash": "438e07ae8e255a82ef0237774787ac1832a76188551b3e34252674bf03132030",
+    "size": 13006,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/views/user/dashboard.blade.php": {
+    "hash": "b19fbd2032dbb6bf2b59dee8622d107a3452e38094b29ed14d9091519f72def7",
+    "size": 39985,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/views/user/question.blade.php": {
+    "hash": "c4e6d138159a14a59bf2c1eba5cf3055bb5a697a803535cd89ed892d944d1fb0",
+    "size": 23830,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/views/user/settings.blade.php": {
+    "hash": "787e21a85516a893ee9bc103fb5ca5d2c16dc5ec69abb37154ee6a0f8a02dc8f",
+    "size": 43058,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "resources/views/welcome.blade.php": {
+    "hash": "e50e41602994840b788471625fec54a4db6138ec971be05cfdfba40daf906c22",
+    "size": 82568,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "routes/api.php": {
+    "hash": "5d3561faf08dce2a94c0ec4b662a2e7be028248cf4bb28a3c76fe9106049e77a",
+    "size": 10582,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "routes/console.php": {
+    "hash": "0eec7d3cbf923840c81c82134fab54cb8dfe63e4ec9a62a7bdf2f010d4608c39",
+    "size": 1002,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "routes/mufti_mobile_app_api.php": {
+    "hash": "1fc1cb8fab6d9571080f8a3727082ab335dd125edc4ca654b6fd952743d5f988",
+    "size": 2280,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "routes/user_mobile_app_api.php": {
+    "hash": "47f38571fb1abd80d44cb01531d120959411eca941225fd198192ca9d76dee48",
+    "size": 9404,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "routes/web.php": {
+    "hash": "ab736bf5bb373af2ba8ebf8ef3d7846c201c70d37c0b8065944f7cf102419ed9",
+    "size": 31348,
+    "deployment_id": "DEP-20261130-062725",
+    "deployed_at": "2026-11-30T00:57:37.285Z",
+    "status": "DEPLOYED"
+  },
+  "artisan": {
+    "hash": "a018316fe8d9e5e61a760abe466b6fef5065f521225a9130c798fd984cc34cf5",
+    "size": 443,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "composer.json": {
+    "hash": "0cf92238126e44e25171cf9fd199c33e0622a77fa8fca4982c6308b0a3b30be9",
+    "size": 3029,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  },
+  "composer.lock": {
+    "hash": "7639d5181648dfaf262874ae882022960ba90ba8221367ac8dd1edb336e4a5be",
+    "size": 336622,
+    "deployment_id": "DEP-20261129-222038",
+    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "status": "DEPLOYED"
+  }
+}

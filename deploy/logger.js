@@ -30,7 +30,7 @@ export function log(msg = '') {
     const cleanMsg = sanitize(msg);
     const timestamp = new Date().toISOString().replace('T', ' ').slice(0, 19);
     console.log(cleanMsg);
-    if (logStream) {
+    if (logStream && !logStream.writableEnded && !logStream.destroyed) {
         logStream.write(`[${timestamp}] ${cleanMsg}\n`);
     }
 }
