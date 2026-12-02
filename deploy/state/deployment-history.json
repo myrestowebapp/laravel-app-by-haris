@@ -491,5 +491,36 @@
       "resources/views/admin/user-logs/index.blade.php"
     ],
     "failed_files": []
+  },
+  {
+    "deployment_id": "DEP-20261202-150311",
+    "timestamp": "2026-12-02 09:33:11",
+    "completed_at": "2026-12-02 09:34:24",
+    "duration_seconds": 73,
+    "type": "INCREMENTAL",
+    "status": "SUCCESS",
+    "server": "darulifta-live@2026",
+    "files_scanned": 392,
+    "files_changed": 14,
+    "files_uploaded": 14,
+    "files_failed": 0,
+    "backup": "E:\\code-from-haris\\darulifta-kauzariyya-NEW-2026\\laravel-app-by-haris\\deploy\\backups\\deployment-backup-2026-12-02-150312.zip",
+    "uploaded_files": [
+      "app/Http/Controllers/Admin/QuestionAdminController.php",
+      "app/Services/FatwaAnswerSheetService.php",
+      "app/Services/QrCodeService.php",
+      "resources/views/admin/questions/accept.blade.php",
+      "resources/views/admin/questions/answer-sheet-pdf.blade.php",
+      "resources/views/admin/questions/index.blade.php",
+      "resources/views/admin/questions/show.blade.php",
+      "resources/views/mufti/questions/answer.blade.php",
+      "resources/views/mufti/questions/index.blade.php",
+      "resources/views/mufti/questions/pending.blade.php",
+      "resources/views/mufti/questions/published.blade.php",
+      "resources/views/mufti/questions/read.blade.php",
+      "composer.json",
+      "composer.lock"
+    ],
+    "failed_files": []
   }
 ]

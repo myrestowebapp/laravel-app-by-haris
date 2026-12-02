@@ -84,10 +84,10 @@
     "status": "DEPLOYED"
   },
   "app/Http/Controllers/Admin/QuestionAdminController.php": {
-    "hash": "1a3023242dd053286d5a734d6c70ed0d03b238db584d32833f6a351daa33b92d",
-    "size": 43736,
-    "deployment_id": "DEP-20261129-222038",
-    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "hash": "0140c3f841538b652c2a1604c8f3ae371f02e19c42f7c1aa54c45e8034dd55c5",
+    "size": 44434,
+    "deployment_id": "DEP-20261202-150311",
+    "deployed_at": "2026-12-02T09:34:24.483Z",
     "status": "DEPLOYED"
   },
   "app/Http/Controllers/Admin/QuestionerController.php": {
@@ -567,10 +567,10 @@
     "status": "DEPLOYED"
   },
   "app/Services/FatwaAnswerSheetService.php": {
-    "hash": "0685cff159f6655c4e6bbeca798a9199014405fdadad0b4fe94a349f149c89ae",
-    "size": 3542,
-    "deployment_id": "DEP-20261130-071654",
-    "deployed_at": "2026-11-30T01:47:33.558Z",
+    "hash": "52323ef696db8f480ec129a08c2a05d5ec42aca62b23415232a007722bfb7736",
+    "size": 9875,
+    "deployment_id": "DEP-20261202-150311",
+    "deployed_at": "2026-12-02T09:34:24.483Z",
     "status": "DEPLOYED"
   },
   "app/Services/FatwaIntegrityRestorationService.php": {
@@ -609,10 +609,10 @@
     "status": "DEPLOYED"
   },
   "app/Services/QrCodeService.php": {
-    "hash": "ffcf99d6f19ad1cd03bf6ad1d42d0a3c0475146c9c95c9fe2db3881c81064c61",
-    "size": 22036,
-    "deployment_id": "DEP-20261129-222038",
-    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "hash": "a9dad9ca9fc9bcb48d6c4287a0f7aa66cf7a1d56c64c88785bd63c3150af3694",
+    "size": 23452,
+    "deployment_id": "DEP-20261202-150311",
+    "deployed_at": "2026-12-02T09:34:24.483Z",
     "status": "DEPLOYED"
   },
   "app/Services/ReportingService.php": {
@@ -2184,17 +2184,17 @@
     "status": "DEPLOYED"
   },
   "resources/views/admin/questions/accept.blade.php": {
-    "hash": "d7fd010b54d19dc9a8b62c5cc0407babd69c0016a0dd0a04a5d9444ddd3db967",
-    "size": 24034,
-    "deployment_id": "DEP-20261129-222038",
-    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "hash": "12d8799df367e8043b842ab5c83a73212c42c6eafd2f60ce869d72272fbf2a0b",
+    "size": 23835,
+    "deployment_id": "DEP-20261202-150311",
+    "deployed_at": "2026-12-02T09:34:24.483Z",
     "status": "DEPLOYED"
   },
   "resources/views/admin/questions/answer-sheet-pdf.blade.php": {
-    "hash": "e8906bf71ce12a43c0a9cb1ecdce6e65fcb6955dc33f82f521f74f6bee964e85",
-    "size": 26312,
-    "deployment_id": "DEP-20261130-071654",
-    "deployed_at": "2026-11-30T01:47:33.558Z",
+    "hash": "b468cd7eff3ef8cdeef70349f36141f6cb65ee6a1f760bacb53c2b77d6a0429e",
+    "size": 17254,
+    "deployment_id": "DEP-20261202-150311",
+    "deployed_at": "2026-12-02T09:34:24.483Z",
     "status": "DEPLOYED"
   },
   "resources/views/admin/questions/answer.blade.php": {
@@ -2212,17 +2212,17 @@
     "status": "DEPLOYED"
   },
   "resources/views/admin/questions/index.blade.php": {
-    "hash": "891f795f9392a776e353921f5fac69bb3884d51e53e30897a32e048a31983d1a",
-    "size": 33456,
-    "deployment_id": "DEP-20261130-071654",
-    "deployed_at": "2026-11-30T01:47:33.558Z",
+    "hash": "19cbed6f788ed385c9539cabde2564f6a005e1480f1d9f88d7aa3729f774d165",
+    "size": 33408,
+    "deployment_id": "DEP-20261202-150311",
+    "deployed_at": "2026-12-02T09:34:24.483Z",
     "status": "DEPLOYED"
   },
   "resources/views/admin/questions/show.blade.php": {
-    "hash": "09d00df97e7a5abd8853127654de982e758fbad1be3ab2c4450ffa9af6ac845b",
-    "size": 64015,
-    "deployment_id": "DEP-20261129-222038",
-    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "hash": "dfd95cb3e6c6ad54ddd27752f7d74f0a9c1434da6e1d860e3ab4ad7e1d5c0e55",
+    "size": 64278,
+    "deployment_id": "DEP-20261202-150311",
+    "deployed_at": "2026-12-02T09:34:24.483Z",
     "status": "DEPLOYED"
   },
   "resources/views/admin/reports/index.blade.php": {
@@ -2555,38 +2555,38 @@
     "status": "DEPLOYED"
   },
   "resources/views/mufti/questions/answer.blade.php": {
-    "hash": "91fc2177f7cd55162f37fa48f063f985d9706ba08dbd22120eaac614b988b58d",
-    "size": 22343,
-    "deployment_id": "DEP-20261129-222038",
-    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "hash": "8d029cb5d08aa5874e115877e0557a981a557fb56122b45b9500c70727e18ea7",
+    "size": 22338,
+    "deployment_id": "DEP-20261202-150311",
+    "deployed_at": "2026-12-02T09:34:24.483Z",
     "status": "DEPLOYED"
   },
   "resources/views/mufti/questions/index.blade.php": {
-    "hash": "92fc4da684342ab5ab65365a82da3d475665bc44e091a3d050ec631bc8ba0b82",
-    "size": 16312,
-    "deployment_id": "DEP-20261129-222038",
-    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "hash": "0d82bd17fe7d563c99b0c6edbc05e0d8315e56244b740831982b21a149b7b6d9",
+    "size": 16248,
+    "deployment_id": "DEP-20261202-150311",
+    "deployed_at": "2026-12-02T09:34:24.483Z",
     "status": "DEPLOYED"
   },
   "resources/views/mufti/questions/pending.blade.php": {
-    "hash": "ceb07a447bfcd17d89e2ac3d219731e89b32fb3b431ae77c70638e2d91dcd63d",
-    "size": 13698,
-    "deployment_id": "DEP-20261130-071654",
-    "deployed_at": "2026-11-30T01:47:33.558Z",
+    "hash": "4a6bdc8e06e54afd1994e6db004630cfd333dd92a42a864826b3a99a299c17e1",
+    "size": 13666,
+    "deployment_id": "DEP-20261202-150311",
+    "deployed_at": "2026-12-02T09:34:24.483Z",
     "status": "DEPLOYED"
   },
   "resources/views/mufti/questions/published.blade.php": {
-    "hash": "8e4a26f5a6c3d6909ca943ce297c051f839e5ee57f24bffd0676f44796ca8b61",
-    "size": 18889,
-    "deployment_id": "DEP-20261130-071654",
-    "deployed_at": "2026-11-30T01:47:33.558Z",
+    "hash": "a002298608b3fade7ac594a27b391de2ce24cb5ec4d9c71ef5e7f25dc54a09ff",
+    "size": 18857,
+    "deployment_id": "DEP-20261202-150311",
+    "deployed_at": "2026-12-02T09:34:24.483Z",
     "status": "DEPLOYED"
   },
   "resources/views/mufti/questions/read.blade.php": {
-    "hash": "3a558122cbc0ade8b3146fbe1b0b56a12c764193e68f7848d7c3d61bc7be733b",
-    "size": 25016,
-    "deployment_id": "DEP-20261130-071654",
-    "deployed_at": "2026-11-30T01:47:33.558Z",
+    "hash": "09e810504cbea1b7a29bd6bc8ee74c6c870fa9f0c4473c30d386dc4d3b8fe2a2",
+    "size": 25006,
+    "deployment_id": "DEP-20261202-150311",
+    "deployed_at": "2026-12-02T09:34:24.483Z",
     "status": "DEPLOYED"
   },
   "resources/views/mufti/reports.blade.php": {
@@ -2737,17 +2737,17 @@
     "status": "DEPLOYED"
   },
   "composer.json": {
-    "hash": "0cf92238126e44e25171cf9fd199c33e0622a77fa8fca4982c6308b0a3b30be9",
-    "size": 3029,
-    "deployment_id": "DEP-20261129-222038",
-    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "hash": "625dce5887f2acfe692835d17ffbc4509be7fb1a74c245260aebe83f2e0b7650",
+    "size": 3058,
+    "deployment_id": "DEP-20261202-150311",
+    "deployed_at": "2026-12-02T09:34:24.483Z",
     "status": "DEPLOYED"
   },
   "composer.lock": {
-    "hash": "7639d5181648dfaf262874ae882022960ba90ba8221367ac8dd1edb336e4a5be",
-    "size": 336622,
-    "deployment_id": "DEP-20261129-222038",
-    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "hash": "68daac5067569ba2cd8633ce394514bf9d1af5fde4d8549ed9d61559edaf4fe9",
+    "size": 346109,
+    "deployment_id": "DEP-20261202-150311",
+    "deployed_at": "2026-12-02T09:34:24.483Z",
     "status": "DEPLOYED"
   }
 }
