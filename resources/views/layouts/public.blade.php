@@ -1065,6 +1065,7 @@
         }
     </script>
     @include('components.universal-presence-tracker')
+    @include('components.portal-public-chat')
     @stack('scripts')
 </body>
 

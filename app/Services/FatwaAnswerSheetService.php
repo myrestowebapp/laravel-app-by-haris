@@ -103,6 +103,24 @@ class FatwaAnswerSheetService
      */
     public static function generatePdfBinary(QuestionAndAnswer $question): string
     {
+        // mPDF's Unicode shaping and font subsetting can exceed PHP's common 128 MB default.
+        // Raise the per-request limit when hosting policy permits it; leave unlimited or higher limits alone.
+        $currentMemoryLimit = ini_get('memory_limit');
+        if ($currentMemoryLimit !== false && $currentMemoryLimit !== '-1' && (int) $currentMemoryLimit < 256) {
+            @ini_set('memory_limit', '256M');
+        }
+
+        // Shared-hosting deployments may not run Composer after uploading vendor packages.
+        // Register the locked mPDF and FPDI package paths explicitly so PDF downloads do not
+        // depend on Composer regenerating vendor/composer autoload metadata on the server.
+        $vendorPath = base_path('vendor');
+        $composerAutoloader = require $vendorPath . '/autoload.php';
+        $composerAutoloader->addPsr4('Mpdf\\', $vendorPath . '/mpdf/mpdf/src');
+        $composerAutoloader->addPsr4('Mpdf\\PsrHttpMessageShim\\', $vendorPath . '/mpdf/psr-http-message-shim/src');
+        $composerAutoloader->addPsr4('Mpdf\\PsrLogAwareTrait\\', $vendorPath . '/mpdf/psr-log-aware-trait/src');
+        $composerAutoloader->addPsr4('setasign\\Fpdi\\', $vendorPath . '/setasign/fpdi/src');
+        require_once $vendorPath . '/mpdf/mpdf/src/functions.php';
+
         $html = self::renderHtml($question);
 
         $tempDir = storage_path('app/mpdf_tmp');

@@ -166,7 +166,7 @@ class FatwaAnswerSheetPdfAndQrRoutingTest extends TestCase
         $this->assertTrue(str_starts_with($pdfBytes, '%PDF-'), 'Response must be genuine PDF binary starting with %PDF-');
         $this->assertStringNotContainsString('<!DOCTYPE html>', $pdfBytes);
         // Verify A4 page dimensions (595.28 x 841.89 pts) inside PDF MediaBox
-        $this->assertStringContainsString('595.28 841.89', $pdfBytes);
+        $this->assertMatchesRegularExpression('/595\.28\d*\s+841\.89\d*/', $pdfBytes);
 
         // Verify persisted PDF in local storage and DB reference updated
         $question->refresh();

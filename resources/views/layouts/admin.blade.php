@@ -809,6 +809,9 @@
                 <i class="bi bi-bar-chart-line-fill"></i>
                 <span>Reports & Analytics</span>
             </a>
+            <a href="{{ route('admin.chat-management') }}" class="nav-link {{ request()->routeIs('admin.chat-management') ? 'active' : '' }}">
+                <i class="bi bi-chat-square-dots-fill"></i><span>Chat Management</span>
+            </a>
             <a href="{{ route('admin.user-logs.index') }}"
                 class="nav-link {{ request()->routeIs('admin.user-logs*') ? 'active' : '' }}">
                 <i class="bi bi-person-lines-fill"></i>
@@ -1215,6 +1218,8 @@
 
     {{-- Domain-Wide Universal Live Presence Tracker --}}
     @include('components.universal-presence-tracker')
+
+    @include('components.portal-admin-chat')
 
     @stack('scripts')
 </body>

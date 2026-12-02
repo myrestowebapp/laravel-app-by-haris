@@ -25,6 +25,14 @@ Route::get('/contact', [HomeController::class, 'contact'])->name('contact');
 Route::post('/contact', [HomeController::class, 'submitContact'])->name('contact.submit');
 Route::get('/team', [HomeController::class, 'team'])->name('team');
 
+// Public notices and authenticated portal chat (polling works on shared hosting)
+Route::get('/portal/notices', [\App\Http\Controllers\PortalChatController::class, 'publicNotices'])->name('portal.notices');
+Route::middleware(['auth', 'role:questioner|user'])->prefix('portal/chat')->name('portal.chat.')->group(function () {
+    Route::get('/messages', [\App\Http\Controllers\PortalChatController::class, 'userMessages'])->name('messages');
+    Route::post('/messages', [\App\Http\Controllers\PortalChatController::class, 'userSend'])->middleware('throttle:30,1')->name('send');
+    Route::post('/messages/read', [\App\Http\Controllers\PortalChatController::class, 'userMarkRead'])->name('read');
+});
+
 // Fatwa Archive & Short URL
 Route::get('/f/{code}', [FatwaController::class, 'shortUrlRedirect'])->name('fatwa.short');
 Route::get('/qr/workflow/{code}', [\App\Http\Controllers\FatwaWorkflowQrController::class, 'route'])->name('fatwa.workflow.qr');
@@ -270,6 +278,16 @@ Route::middleware(['auth'])->group(function () {
 |--------------------------------------------------------------------------
 */
 Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->group(function () {
+    Route::get('/chat-management', [\App\Http\Controllers\PortalChatController::class, 'chatManagement'])->name('chat-management');
+    Route::get('/portal-chat/users', [\App\Http\Controllers\PortalChatController::class, 'searchUsers'])->middleware('throttle:60,1')->name('portal-chat.users');
+    Route::get('/portal-chat/{user}/messages', [\App\Http\Controllers\PortalChatController::class, 'adminMessages'])->name('portal-chat.messages');
+    Route::post('/portal-chat/{user}/messages/read', [\App\Http\Controllers\PortalChatController::class, 'adminMarkRead'])->name('portal-chat.read');
+    Route::post('/portal-chat/{user}/messages', [\App\Http\Controllers\PortalChatController::class, 'adminSend'])->middleware('throttle:60,1')->name('portal-chat.send');
+    Route::get('/portal-chat/notices', [\App\Http\Controllers\PortalChatController::class, 'notices'])->name('portal-chat.notices');
+    Route::post('/portal-chat/notices', [\App\Http\Controllers\PortalChatController::class, 'publishNotice'])->middleware('throttle:20,1')->name('portal-chat.notices.publish');
+    Route::patch('/portal-chat/notices/{notice}', [\App\Http\Controllers\PortalChatController::class, 'updateNotice'])->name('portal-chat.notices.update');
+    Route::delete('/portal-chat/notices/{notice}', [\App\Http\Controllers\PortalChatController::class, 'deactivateNotice'])->name('portal-chat.notices.deactivate');
+
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
     Route::get('/visitor-insights', [DashboardController::class, 'visitorInsights'])->name('visitor.insights');
     Route::get('/api/visitor-insights-globe', [DashboardController::class, 'visitorInsightsGlobeApi'])->name('visitor.insights.api');
