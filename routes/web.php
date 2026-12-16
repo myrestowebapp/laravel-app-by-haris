@@ -392,6 +392,8 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
     // Fatwa Data Integrity & Restoration Portal
     Route::get('/fatwa-correction', [\App\Http\Controllers\Admin\FatwaCorrectionController::class, 'index'])->name('fatwa-correction.index');
     Route::get('/fatwa-correction/search-candidates', [\App\Http\Controllers\Admin\FatwaCorrectionController::class, 'searchCandidates'])->name('fatwa-correction.search-candidates');
+    Route::get('/fatwa-correction/waiting', [\App\Http\Controllers\Admin\FatwaCorrectionController::class, 'waiting'])->name('fatwa-correction.waiting');
+    Route::post('/fatwa-correction/{fatwa}/verify', [\App\Http\Controllers\Admin\FatwaCorrectionController::class, 'verify'])->whereNumber('fatwa')->name('fatwa-correction.verify');
     Route::get('/fatwa-correction/{fatwa}', [\App\Http\Controllers\Admin\FatwaCorrectionController::class, 'show'])->name('fatwa-correction.show');
     Route::post('/fatwa-correction/restore', [\App\Http\Controllers\Admin\FatwaCorrectionController::class, 'restore'])->name('fatwa-correction.restore');
     Route::post('/fatwa-correction/rollback', [\App\Http\Controllers\Admin\FatwaCorrectionController::class, 'rollback'])->name('fatwa-correction.rollback');

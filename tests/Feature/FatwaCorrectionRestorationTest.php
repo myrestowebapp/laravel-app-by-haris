@@ -10,6 +10,7 @@ use App\Models\Role;
 use App\Models\User;
 use App\Services\FatwaIntegrityRestorationService;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Mail;
 use Tests\TestCase;
 
 class FatwaCorrectionRestorationTest extends TestCase
@@ -343,5 +344,149 @@ class FatwaCorrectionRestorationTest extends TestCase
 
         $this->assertNotEmpty($results);
         $this->assertEquals('Q0200', $results[0]['question_id']);
+    }
+
+    /** A 2025 question under the old site's answer and references, and the old fatwa from the archive. */
+    private function mixedRecord(string $qid = 'Q0010'): array
+    {
+        $hanafi = Madhab::firstOrCreate(['name' => 'Hanafi']);
+        $fatwa = QuestionAndAnswer::create([
+            'question_id' => $qid,
+            'user_id'     => $this->getOrCreateQuestioner()->id,
+            'title'       => 'Digital gold',
+            'body'        => 'Is buying digital gold allowed?',
+            'answer'      => '<p>Selling materials for temples is &nbsp;disliked.</p>',
+            'language'    => 'English',
+            'status'      => 'published',
+            'is_public'   => true,
+            'views'       => 12,
+        ]);
+        $fatwa->references()->create(['arabic_text' => 'نص من الكتاب', 'book_name' => 'رد المحتار', 'language' => 'Arabic', 'sort_order' => 1, 'is_draft' => false]);
+
+        $old = [
+            'question_id' => $qid, 'title' => 'Materials for temples', 'body' => 'May I sell materials for a temple?',
+            'language' => 'Malayalam', 'status' => 'published', 'answer' => '<p>Selling materials for temples is disliked.</p>',
+            'user_id' => $this->getOrCreateAdmin()->id, 'category_id' => null, 'madhab_id' => $hanafi->id,
+            'assigned_mufti_id' => null, 'checked_approved_by' => null, 'created_at' => '2019-09-29 07:12:56',
+        ];
+
+        return [$fatwa, $old];
+    }
+
+    public function test_separation_command_only_writes_with_apply(): void
+    {
+        $admin = $this->getOrCreateAdmin();
+        [$fatwa, $old] = $this->mixedRecord();
+        Cache::put('mongo_migration_dump_index_v2', ['Q0010' => $old]);
+
+        $this->artisan('fatwa:separate-mixed', ['--admin' => $admin->id])->assertSuccessful();
+        $this->assertSame('published', $fatwa->fresh()->status);
+        $this->assertSame(1, QuestionAndAnswer::count());
+        $this->assertSame(0, FatwaIntegrityBackup::count());
+
+        $this->artisan('fatwa:separate-mixed', ['--admin' => $this->getOrCreateQuestioner()->id, '--apply' => true])->assertFailed();
+        $this->assertSame(1, QuestionAndAnswer::count());
+
+        Cache::put('mongo_migration_dump_index_v2', ['Q0010' => $old]);
+        $this->artisan('fatwa:separate-mixed', ['--admin' => $admin->id, '--apply' => true])->assertSuccessful();
+        $this->assertSame(2, QuestionAndAnswer::count());
+
+        // A second run finds nothing left to do
+        Cache::put('mongo_migration_dump_index_v2', ['Q0010' => $old]);
+        $this->artisan('fatwa:separate-mixed', ['--admin' => $admin->id, '--apply' => true])->assertSuccessful();
+        $this->assertSame(2, QuestionAndAnswer::count());
+    }
+
+    public function test_separation_gives_the_old_fatwa_the_next_number_outside_the_public_archive(): void
+    {
+        $admin = $this->getOrCreateAdmin();
+        [$fatwa, $old] = $this->mixedRecord();
+        QuestionAndAnswer::create(['question_id' => 'Q0732', 'user_id' => $admin->id, 'body' => 'Latest', 'status' => 'pending']);
+
+        $new = app(FatwaIntegrityRestorationService::class)->separateMixedRecord($fatwa->id, $old, $admin->id)->fresh();
+
+        $this->assertSame('Q0733', $new->question_id);
+        $this->assertSame('May I sell materials for a temple?', $new->body);
+        $this->assertSame($old['madhab_id'], $new->madhab_id);
+        $this->assertSame('answered', $new->status);
+        $this->assertFalse($new->is_public);
+        $this->assertSame('2019-09-29 10:42:56', $new->created_at->format('Y-m-d H:i:s'));
+        $this->assertSame(1, $new->draftReferences()->count());
+
+        $fatwa->refresh();
+        $this->assertSame('Q0010', $fatwa->question_id);
+        $this->assertSame('Is buying digital gold allowed?', $fatwa->body);
+        $this->assertSame('pending', $fatwa->status);
+        $this->assertNull($fatwa->answer);
+        $this->assertSame($this->getOrCreateQuestioner()->id, $fatwa->user_id);
+        $this->assertSame(0, $fatwa->references()->count());
+        $this->assertSame(0, QuestionAndAnswer::publicArchive()->count());
+
+        $this->assertStringContainsString('temples', FatwaIntegrityBackup::where('record_id', $fatwa->id)->first()->original_answer);
+    }
+
+    public function test_one_click_verification_publishes_the_fatwa_with_its_references(): void
+    {
+        Mail::fake();
+        $admin = $this->getOrCreateAdmin();
+        [$fatwa, $old] = $this->mixedRecord();
+        $new = app(FatwaIntegrityRestorationService::class)->separateMixedRecord($fatwa->id, $old, $admin->id, ['doubt' => 'Check this pair']);
+
+        $this->actingAs($this->getOrCreateQuestioner())->post(route('admin.fatwa-correction.verify', $new->id))->assertRedirect();
+        $this->assertSame('answered', $new->fresh()->status);
+
+        $this->actingAs($admin)->get(route('admin.fatwa-correction.waiting'))->assertOk()
+            ->assertSee($new->question_id)->assertSee('May I sell materials for a temple?')->assertSee('رد المحتار')
+            ->assertSee('Check this pair')
+            ->assertSee('action="' . url("admin/fatwa-correction/{$new->id}/verify") . '"', false)->assertSee('Is buying digital gold allowed?');
+
+        // Only records of the waiting list can be published this way
+        $this->post(route('admin.fatwa-correction.verify', $fatwa->id))->assertSessionHas('error');
+        $this->assertSame('pending', $fatwa->fresh()->status);
+
+        $this->post(route('admin.fatwa-correction.verify', $new->id))->assertSessionHas('success');
+        $new->refresh();
+        $this->assertSame('published', $new->status);
+        $this->assertTrue($new->is_public);
+        $this->assertSame(1, $new->references()->count());
+        $this->assertSame('2019', $new->published_at->format('Y'));
+        $this->assertSame($admin->id, $new->published_by);
+        Mail::assertNothingSent();
+
+        $this->post(route('admin.fatwa-correction.verify', $new->id))->assertSessionHas('error');
+        $this->get(route('admin.fatwa-correction.waiting'))->assertOk()->assertDontSee('id="fatwa-' . $new->id . '"', false);
+        $this->get(route('admin.fatwa-correction.waiting', ['tab' => 'verified']))->assertOk()->assertSee('id="fatwa-' . $new->id . '"', false);
+        $this->get(route('admin.fatwa-correction.index'))->assertOk();
+        $this->get(route('admin.fatwa-correction.show', $fatwa->id))->assertOk();
+
+        auth()->logout();
+        $this->get(route('fatwa.show', $new->id))->assertOk()->assertSee('Materials for temples');
+    }
+
+    public function test_separation_and_verification_can_be_undone(): void
+    {
+        $admin = $this->getOrCreateAdmin();
+        $service = app(FatwaIntegrityRestorationService::class);
+
+        [$fatwa, $old] = $this->mixedRecord();
+        $new = $service->separateMixedRecord($fatwa->id, $old, $admin->id);
+        $service->executeRollback(FatwaIntegrityAuditLog::first()->id, $admin->id, 'Undo separation');
+
+        $fatwa->refresh();
+        $this->assertNull(QuestionAndAnswer::find($new->id));
+        $this->assertSame('published', $fatwa->status);
+        $this->assertStringContainsString('temples', $fatwa->answer);
+        $this->assertSame(1, $fatwa->references()->count());
+        $this->assertSame(12, $fatwa->views);
+        $this->assertSame(1, $service->mixedPublishedQuery()->count());
+
+        $new = $service->separateMixedRecord($fatwa->id, $old, $admin->id);
+        $service->verifyAndPublish($new->id, $admin->id, 'Admin');
+        $service->executeRollback(FatwaIntegrityAuditLog::where('action_type', 'verify_and_publish')->first()->id, $admin->id, 'Undo verification');
+        $new->refresh();
+        $this->assertSame('answered', $new->status);
+        $this->assertFalse($new->is_public);
+        $this->assertSame(1, $new->draftReferences()->count());
+        $this->assertSame(1, $service->separatedFatwasQuery()->count());
     }
 }

@@ -55,6 +55,13 @@
     @endif
 
     {{-- Top Comparison Grid: Current Production Record vs. Historical Mongo Source --}}
+    @if(in_array($fatwa->question_id, \App\Services\FatwaIntegrityRestorationService::MIXED_QIDS))
+        <div class="alert alert-warning" style="line-height: 1.8;">
+            ഈ നമ്പറിലെ പഴയ ഫത്‌വ പുതിയ നമ്പർ നൽകി <a href="{{ route('admin.fatwa-correction.waiting') }}" class="alert-link">വെയിറ്റിംഗ് ലിസ്റ്റിലാണ്</a> പരിശോധിക്കേണ്ടത്.
+            താഴെയുള്ള ഫോം മദ്ഹബും ചോദ്യകർത്താവിനെയും റഫറൻസുകളും മാറ്റില്ല.
+        </div>
+    @endif
+
     <div class="row g-4 mb-4">
         {{-- Panel 1: Current Production Record --}}
         <div class="col-lg-6">

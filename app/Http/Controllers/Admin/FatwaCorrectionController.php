@@ -37,7 +37,7 @@ class FatwaCorrectionController extends Controller
         if ($filterType === 'collisions') {
             $query->whereIn('question_id', $collisionQIds);
         } elseif ($filterType === 'published_collisions') {
-            $query->whereIn('question_id', $collisionQIds)->where('status', 'published');
+            $query->whereIn('id', $this->restorationService->mixedPublishedQuery()->pluck('id'));
         } elseif ($filterType === 'restored') {
             $restoredIds = [];
             try {
@@ -148,6 +148,51 @@ class FatwaCorrectionController extends Controller
         return response()->json([
             'candidates' => $results,
         ]);
+    }
+
+    /**
+     * Old fatwas that were given a number of their own: those to verify, or those already published.
+     */
+    public function waiting(Request $request)
+    {
+        $this->authorizeAdmin();
+
+        $tab = $request->query('tab') === 'verified' ? 'verified' : 'waiting';
+        $waitingCount = $this->restorationService->separatedFatwasQuery()->count();
+        $verifiedCount = $this->restorationService->separatedFatwasQuery(false)->count();
+
+        $fatwas = $this->restorationService->separatedFatwasQuery($tab === 'waiting')
+            ->with(['madhab', 'references', 'draftReferences'])
+            ->orderBy('id')
+            ->paginate(10)
+            ->withQueryString();
+
+        $separations = $this->restorationService->activeSeparations()->keyBy('forked_question_id');
+        $questions = QuestionAndAnswer::whereIn('id', $fatwas->map(fn ($f) => $separations[$f->question_id]->record_id))
+            ->get()
+            ->keyBy('id');
+
+        return view('admin.fatwa-correction.waiting', compact('fatwas', 'separations', 'questions', 'tab', 'waitingCount', 'verifiedCount'));
+    }
+
+    /**
+     * Publish one fatwa of the waiting list.
+     */
+    public function verify(Request $request, int $fatwa)
+    {
+        $this->authorizeAdmin();
+
+        $back = redirect()->route('admin.fatwa-correction.waiting', array_filter(['page' => (int) $request->input('page') > 1 ? (int) $request->input('page') : null]));
+
+        try {
+            $published = $this->restorationService->verifyAndPublish($fatwa, Auth::id(), Auth::user()->name);
+
+            return $back->with('success', "{$published->question_id} പ്രസിദ്ധീകരിച്ചു.");
+        } catch (\Throwable $e) {
+            report($e);
+
+            return $back->with('error', 'പ്രസിദ്ധീകരിച്ചില്ല, ഒന്നും മാറിയിട്ടില്ല: ' . $e->getMessage());
+        }
     }
 
     /**

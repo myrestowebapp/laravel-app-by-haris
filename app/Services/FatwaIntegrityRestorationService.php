@@ -2,9 +2,13 @@
 
 namespace App\Services;
 
+use App\Models\FatwaActivityLog;
 use App\Models\FatwaIntegrityAuditLog;
 use App\Models\FatwaIntegrityBackup;
 use App\Models\QuestionAndAnswer;
+use App\Models\QuestionStatusHistory;
+use Carbon\Carbon;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
@@ -26,8 +30,28 @@ class FatwaIntegrityRestorationService
         'Q0072', 'Q0073', 'Q0074', 'Q0075', 'Q0076', 'Q0077', 'Q0078', 'Q0079', 'Q0080',
         'Q0081', 'Q0082', 'Q0083', 'Q0084', 'Q0085', 'Q0086', 'Q0087', 'Q0088', 'Q0089',
         'Q0090', 'Q0091', 'Q0092', 'Q0093', 'Q0094', 'Q0095', 'Q0096', 'Q0097', 'Q0098',
-        'Q0099', 'Q0100', 'Q0101', 'Q0102', 'Q0103', 'Q0104', 'Q0105'
+        'Q0099', 'Q0100', 'Q0101', 'Q0102', 'Q0103', 'Q0104', 'Q0105',
+        'Q0106', 'Q0107', 'Q0108', 'Q0110'
     ];
+
+    /**
+     * The numbers whose 2025 question was published under the old site's answer. Each one was compared
+     * with the old site's archive: the answer is that of the old fatwa, the question is another one.
+     */
+    public const MIXED_QIDS = [
+        'Q0007', 'Q0010', 'Q0013', 'Q0014', 'Q0015', 'Q0016', 'Q0018', 'Q0019', 'Q0021', 'Q0022',
+        'Q0023', 'Q0024', 'Q0025', 'Q0027', 'Q0028', 'Q0029', 'Q0030', 'Q0031', 'Q0042', 'Q0048',
+        'Q0049', 'Q0050', 'Q0051', 'Q0053', 'Q0065', 'Q0066', 'Q0067', 'Q0069', 'Q0070', 'Q0071',
+        'Q0072', 'Q0073', 'Q0074', 'Q0075', 'Q0077', 'Q0078', 'Q0079', 'Q0080', 'Q0082', 'Q0083',
+        'Q0084', 'Q0085', 'Q0086', 'Q0087', 'Q0088', 'Q0092', 'Q0093', 'Q0094', 'Q0096', 'Q0098',
+        'Q0099', 'Q0100', 'Q0101', 'Q0103', 'Q0104', 'Q0108', 'Q0110'
+    ];
+
+    public const ACTION_SEPARATE = 'separate_mixed_record';
+    public const ACTION_VERIFY   = 'verify_and_publish';
+
+    /** The old site's dates were written in this timezone. */
+    private const ARCHIVE_TIMEZONE = 'Europe/Paris';
 
     /**
      * Get live dashboard telemetry metrics.
@@ -38,9 +62,7 @@ class FatwaIntegrityRestorationService
         $confirmedCollisions = count(self::COLLISION_QIDS);
 
         // Published collisions currently in database
-        $publishedCollisions = QuestionAndAnswer::whereIn('question_id', self::COLLISION_QIDS)
-            ->where('status', 'published')
-            ->count();
+        $publishedCollisions = $this->mixedPublishedQuery()->count();
 
         // Snapshots captured (with schema existence fallback)
         $totalBackups = 0;
@@ -77,36 +99,86 @@ class FatwaIntegrityRestorationService
      */
     public function getMongoArchiveIndex(): array
     {
-        return Cache::remember('mongo_migration_dump_index', 3600, function () {
+        return Cache::remember('mongo_migration_dump_index_v2', 3600, function () {
             $dumpPath = base_path('database/migrations_data/migrate_from_mongodb_to_mysql.sql');
             if (!file_exists($dumpPath)) {
                 return [];
             }
 
             $archive = [];
-            $fp = fopen($dumpPath, 'r');
-            while (($line = fgets($fp)) !== false) {
-                if (strpos($line, "INSERT INTO `question_and_answer`") !== false) {
-                    if (preg_match("/VALUES\s*\(\s*'([^']+)'\s*,\s*(\d+)\s*,\s*(?:NULL|(\d+))\s*,\s*(?:NULL|(\d+))\s*,\s*(?:NULL|(\d+))\s*,\s*(?:NULL|(\d+))\s*,\s*'([^']*)'\s*,\s*'([^']*)'\s*,\s*'([^']*)'\s*,\s*'([^']*)'\s*,\s*(?:NULL|'([^']*)')/u", $line, $m)) {
-                        $qid = $m[1];
-                        $archive[$qid] = [
-                            'question_id'         => $qid,
-                            'title'               => $m[7],
-                            'body'                => $m[8],
-                            'language'            => $m[9],
-                            'status'              => $m[10],
-                            'answer'              => $m[11] ?? '',
-                            'category_id'         => !empty($m[3]) ? (int)$m[3] : null,
-                            'madhab_id'           => !empty($m[4]) ? (int)$m[4] : null,
-                            'assigned_mufti_id'   => !empty($m[5]) ? (int)$m[5] : null,
-                            'checked_approved_by' => !empty($m[6]) ? (int)$m[6] : null,
-                        ];
-                    }
+            // One statement can span several lines, and its texts contain escaped quotes
+            foreach (preg_split("~\n(?=INSERT INTO)~", file_get_contents($dumpPath)) as $statement) {
+                if (!str_starts_with($statement, 'INSERT INTO `question_and_answer`')) {
+                    continue;
                 }
+                $v = $this->parseSqlValues($statement, strpos($statement, 'VALUES (') + 8);
+                if (count($v) !== 18) {
+                    continue;
+                }
+                $archive[$v[0]] = [
+                    'question_id'         => $v[0],
+                    'title'               => (string)$v[6],
+                    'body'                => (string)$v[7],
+                    'language'            => (string)$v[8],
+                    'status'              => (string)$v[9],
+                    'answer'              => (string)$v[10],
+                    'user_id'             => (int)$v[1],
+                    'category_id'         => $v[2] !== null ? (int)$v[2] : null,
+                    'madhab_id'           => $v[3] !== null ? (int)$v[3] : null,
+                    'assigned_mufti_id'   => $v[4] !== null ? (int)$v[4] : null,
+                    'checked_approved_by' => $v[5] !== null ? (int)$v[5] : null,
+                    'created_at'          => $v[16],
+                ];
             }
-            fclose($fp);
             return $archive;
         });
+    }
+
+    /**
+     * Read the comma-separated SQL values that start at $pos, up to the closing bracket.
+     */
+    private function parseSqlValues(string $sql, int $pos): array
+    {
+        $values = [];
+        $length = strlen($sql);
+
+        while ($pos < $length) {
+            $pos += strspn($sql, " ,\n\r\t", $pos);
+            if ($pos >= $length || $sql[$pos] === ')') {
+                break;
+            }
+            if ($sql[$pos] !== "'") {
+                $end = $pos + strcspn($sql, ',)', $pos);
+                $token = trim(substr($sql, $pos, $end - $pos));
+                $values[] = strtoupper($token) === 'NULL' ? null : $token;
+                $pos = $end;
+                continue;
+            }
+
+            $pos++;
+            $text = '';
+            while ($pos < $length) {
+                $char = $sql[$pos];
+                if ($char === '\\') {
+                    $next = $sql[$pos + 1] ?? '';
+                    $text .= ['n' => "\n", 'r' => "\r", 't' => "\t", '0' => "\0"][$next] ?? $next;
+                    $pos += 2;
+                } elseif ($char === "'") {
+                    if (($sql[$pos + 1] ?? '') !== "'") {
+                        $pos++;
+                        break;
+                    }
+                    $text .= "'";
+                    $pos += 2;
+                } else {
+                    $text .= $char;
+                    $pos++;
+                }
+            }
+            $values[] = $text;
+        }
+
+        return $values;
     }
 
     /**
@@ -443,6 +515,18 @@ class FatwaIntegrityRestorationService
                 'published_at' => $orig['published_at'] ?? null,
             ];
 
+            if ($log->action_type === self::ACTION_SEPARATE) {
+                $this->undoSeparation($log, $target);
+                foreach (['checked_approved_by', 'views'] as $field) {
+                    $restoreFields[$field] = $orig[$field] ?? ($field === 'views' ? 0 : null);
+                }
+            } elseif ($log->action_type === self::ACTION_VERIFY) {
+                // Back to the waiting list, where the answer and its references are a draft
+                $restoreFields['draft_answer'] = $orig['draft_answer'] ?? null;
+                $restoreFields['published_by'] = $orig['published_by'] ?? null;
+                $target->references()->update(['is_draft' => true]);
+            }
+
             $target->update($restoreFields);
 
             $postRollbackSnapshot = $target->fresh()->toArray();
@@ -472,5 +556,272 @@ class FatwaIntegrityRestorationService
             ];
         });
     }
-}
 
+    /**
+     * Published records that still show a question under another question's answer.
+     */
+    public function mixedPublishedQuery()
+    {
+        return QuestionAndAnswer::whereIn('question_id', self::MIXED_QIDS)
+            ->where('status', 'published')
+            ->whereNotIn('id', $this->activeSeparations()->pluck('record_id'));
+    }
+
+    /**
+     * Separations that were not undone, newest first.
+     */
+    public function activeSeparations(): Collection
+    {
+        $undone = FatwaIntegrityAuditLog::where('action_type', 'rollback_restoration')
+            ->get(['id', 'source_record_info'])
+            ->pluck('source_record_info.reverted_log_id')
+            ->filter();
+
+        return FatwaIntegrityAuditLog::where('action_type', self::ACTION_SEPARATE)
+            ->whereNotIn('id', $undone)
+            ->latest('id')
+            ->get(['id', 'record_id', 'question_id', 'forked_question_id', 'source_record_info']);
+    }
+
+    /**
+     * Compare the mixed-up records with the archive. Nothing is written.
+     *
+     * @return array{ready: array, skipped: array<string, string>}
+     */
+    public function planSeparation(): array
+    {
+        $archive = $this->getMongoArchiveIndex();
+        if (!$archive) {
+            throw new RuntimeException('The archive file of the old site was not found on this computer.');
+        }
+
+        $records = QuestionAndAnswer::with('references')->whereIn('question_id', self::MIXED_QIDS)->get()->keyBy('question_id');
+        $separated = $this->activeSeparations()->pluck('forked_question_id', 'record_id');
+        $ready = [];
+        $skipped = [];
+
+        foreach (self::MIXED_QIDS as $qid) {
+            $record = $records->get($qid);
+            $old = $archive[$qid] ?? null;
+
+            if (!$record || !$old) {
+                $skipped[$qid] = 'record or archive entry not found';
+            } elseif ($separated->has($record->id)) {
+                $skipped[$qid] = 'already separated as ' . $separated[$record->id];
+            } elseif ($record->status !== 'published') {
+                $skipped[$qid] = 'no longer published (' . $record->status . ')';
+            } elseif ($this->plainText($record->answer) !== $this->plainText($old['answer'])) {
+                $skipped[$qid] = 'the answer was changed after the import';
+            } elseif ($this->plainText($record->body) === $this->plainText($old['body'])) {
+                $skipped[$qid] = 'the question already is the one of this answer';
+            } else {
+                $ready[] = ['record' => $record, 'old' => $old];
+            }
+        }
+
+        return ['ready' => $ready, 'skipped' => $skipped];
+    }
+
+    /**
+     * Split one mixed-up record in two. The 2025 question keeps its number and asker and returns to the
+     * pending list without an answer. The old question, its answer and its references become a new,
+     * non-public record under the next free number, and wait there for verification.
+     */
+    public function separateMixedRecord(int $recordId, array $old, int $adminId, array $notes = []): QuestionAndAnswer
+    {
+        $operationUuid = (string)Str::uuid();
+
+        return DB::transaction(function () use ($recordId, $old, $adminId, $notes, $operationUuid) {
+            $record = QuestionAndAnswer::where('id', $recordId)->lockForUpdate()->firstOrFail();
+
+            if ($record->status !== 'published' || $record->question_id !== $old['question_id']
+                || $this->plainText($record->answer) !== $this->plainText($old['answer'])) {
+                throw new RuntimeException("#{$record->question_id} changed since it was compared with the archive.");
+            }
+
+            $reason = "Number {$record->question_id} was given to two questions; the old fatwa gets its own number.";
+            $backup = $this->createImmutableSnapshot($record, $adminId, $reason, $operationUuid);
+            $this->verifySnapshotIntegrity($backup, $record);
+            $preSnapshot = $record->toArray();
+            $askedAt = Carbon::parse($old['created_at'], self::ARCHIVE_TIMEZONE)->setTimezone(config('app.timezone'));
+
+            // A mufti assigned on this portal was assigned to the 2025 question; otherwise the mufti came with the answer
+            $assignedHere = $record->activityLogs()->where('event', 'assigned')->exists();
+
+            $fatwa = new QuestionAndAnswer([
+                'question_id'         => QuestionAndAnswer::generateQuestionId(),
+                'user_id'             => $old['user_id'],
+                'category_id'         => null,
+                'madhab_id'           => $old['madhab_id'],
+                'assigned_mufti_id'   => $assignedHere ? null : $record->assigned_mufti_id,
+                'checked_approved_by' => $record->checked_approved_by,
+                'title'               => Str::limit($old['title'], 252),
+                'body'                => $old['body'],
+                'language'            => $old['language'] ?: 'Malayalam',
+                'status'              => 'answered',
+                'is_public'           => false,
+                'answer'              => $record->answer,
+                'draft_answer'        => $record->answer,
+                'views'               => $record->views,
+            ]);
+            $fatwa->created_at = $askedAt;
+            $fatwa->save();
+
+            // Draft, because that is what the normal publishing page turns into the published references
+            $record->references()->update(['question_and_answer_id' => $fatwa->id, 'is_draft' => true]);
+
+            $record->unsetRelation('references');
+            $record->update([
+                'status'              => 'pending',
+                'is_public'           => false,
+                'answer'              => null,
+                'checked_approved_by' => null,
+                'published_at'        => null,
+                'views'               => 0,
+            ]);
+
+            FatwaIntegrityAuditLog::create([
+                'operation_uuid'            => $operationUuid,
+                'record_id'                 => $record->id,
+                'question_id'               => $record->question_id,
+                'backup_id'                 => $backup->id,
+                'admin_id'                  => $adminId,
+                'action_type'               => self::ACTION_SEPARATE,
+                'changed_fields'            => ['status', 'is_public', 'answer', 'checked_approved_by', 'published_at', 'views', 'references'],
+                'pre_restoration_snapshot'  => $preSnapshot,
+                'post_restoration_snapshot' => $record->fresh()->toArray(),
+                'source_record_info'        => ['origin' => 'mongodb_archive', 'qid' => $old['question_id']] + $notes,
+                'forked_question_id'        => $fatwa->question_id,
+                'reason'                    => $reason,
+                'ip_address'                => request()?->ip(),
+            ]);
+
+            $this->logStatusChange($record, 'published', 'unpublished', 'Fatwa Unpublished from Public', "The answer shown here belongs to another question and was moved to {$fatwa->question_id}. This question still needs its answer.", $adminId);
+            $this->logStatusChange($fatwa, null, 'recovered', 'Old Fatwa Recovered', "Old question, answer and references that were shown under {$record->question_id}. Waiting for verification.", $adminId);
+
+            return $fatwa;
+        });
+    }
+
+    /**
+     * The separated fatwas, waiting or already verified, as a query.
+     */
+    public function separatedFatwasQuery(bool $waiting = true)
+    {
+        $query = QuestionAndAnswer::whereIn('question_id', $this->activeSeparations()->pluck('forked_question_id'));
+
+        return $waiting ? $query->where('status', '!=', 'published') : $query->where('status', 'published');
+    }
+
+    /**
+     * Publish a waiting fatwa after an administrator checked that question, answer and references belong together.
+     */
+    public function verifyAndPublish(int $fatwaId, int $adminId, string $adminName): QuestionAndAnswer
+    {
+        $operationUuid = (string)Str::uuid();
+
+        return DB::transaction(function () use ($fatwaId, $adminId, $adminName, $operationUuid) {
+            $fatwa = $this->separatedFatwasQuery()->where('id', $fatwaId)->lockForUpdate()->first();
+            if (!$fatwa) {
+                throw new RuntimeException('This fatwa is not in the waiting list, or it is already published.');
+            }
+
+            // Corrections made on the answer page are in the draft
+            $answer = $fatwa->draft_answer ?: $fatwa->answer;
+            if (!$fatwa->title || trim(strip_tags((string)$answer)) === '') {
+                throw new RuntimeException('A fatwa needs a title and an answer before it is published.');
+            }
+
+            $previousStatus = $fatwa->status;
+            $reason = 'Question, answer and references verified by ' . $adminName;
+            $backup = $this->createImmutableSnapshot($fatwa, $adminId, Str::limit($reason, 250), $operationUuid);
+            $this->verifySnapshotIntegrity($backup, $fatwa);
+            $preSnapshot = $fatwa->toArray();
+
+            if ($fatwa->draftReferences()->exists()) {
+                $fatwa->references()->delete();
+                $fatwa->draftReferences()->update(['is_draft' => false]);
+            }
+
+            $fatwa->unsetRelation('references');
+            $fatwa->update([
+                'status'       => 'published',
+                'is_public'    => true,
+                'answer'       => $answer,
+                'draft_answer' => null,
+                'published_by' => $adminId,
+                // Its own old date, so that it does not appear among the newest fatwas
+                'published_at' => $fatwa->created_at,
+            ]);
+
+            FatwaIntegrityAuditLog::create([
+                'operation_uuid'            => $operationUuid,
+                'record_id'                 => $fatwa->id,
+                'question_id'               => $fatwa->question_id,
+                'backup_id'                 => $backup->id,
+                'admin_id'                  => $adminId,
+                'action_type'               => self::ACTION_VERIFY,
+                'changed_fields'            => ['status', 'is_public', 'answer', 'draft_answer', 'published_by', 'published_at'],
+                'pre_restoration_snapshot'  => $preSnapshot,
+                'post_restoration_snapshot' => $fatwa->fresh()->toArray(),
+                'source_record_info'        => null,
+                'forked_question_id'        => null,
+                'reason'                    => $reason,
+                'ip_address'                => request()?->ip(),
+            ]);
+
+            $this->logStatusChange($fatwa, $previousStatus, 'published', 'Fatwa Published Publicly', $reason, $adminId);
+
+            return $fatwa;
+        });
+    }
+
+    /**
+     * Give the references back to the record they were taken from and remove the record made by the separation.
+     */
+    private function undoSeparation(FatwaIntegrityAuditLog $log, QuestionAndAnswer $target): void
+    {
+        $fatwa = QuestionAndAnswer::where('question_id', $log->forked_question_id)->lockForUpdate()->first();
+
+        if (!$fatwa) {
+            throw new RuntimeException('This separation was already undone.');
+        }
+        if ($fatwa->status === 'published' || FatwaIntegrityBackup::where('record_id', $fatwa->id)->exists()) {
+            throw new RuntimeException("{$fatwa->question_id} was already verified, so the separation can no longer be undone.");
+        }
+        if ($target->answer || $target->draft_answer) {
+            throw new RuntimeException("{$target->question_id} has a new answer, so the separation can no longer be undone.");
+        }
+
+        $fatwa->references()->update(['question_and_answer_id' => $target->id]);
+        $fatwa->draftReferences()->update(['question_and_answer_id' => $target->id, 'is_draft' => false]);
+        $fatwa->delete();
+    }
+
+    private function logStatusChange(QuestionAndAnswer $question, ?string $previousStatus, string $event, string $label, string $notes, int $adminId): void
+    {
+        FatwaActivityLog::log(
+            $question->id, $event, $label,
+            $event === 'published' ? 'bi-patch-check-fill' : 'bi-intersect',
+            $event === 'published' ? 'success' : 'warning',
+            $notes, $adminId
+        );
+
+        QuestionStatusHistory::create([
+            'question_and_answer_id' => $question->id,
+            'previous_status'        => $previousStatus,
+            'new_status'             => $question->status,
+            'user_id'                => $adminId,
+            'remarks'                => $notes,
+        ]);
+    }
+
+    /** Letters and digits only, so that two texts compare equal whatever their markup and spacing. */
+    private function plainText(?string $html): string
+    {
+        $text = preg_replace('~<(xml|style)\b.*?</\1>|<!--.*?-->~is', '', (string)$html);
+        $text = html_entity_decode(html_entity_decode(strip_tags($text), ENT_QUOTES | ENT_HTML5), ENT_QUOTES | ENT_HTML5);
+
+        return mb_strtolower(preg_replace('/[^\p{L}\p{N}\p{M}]+/u', '', $text));
+    }
+}

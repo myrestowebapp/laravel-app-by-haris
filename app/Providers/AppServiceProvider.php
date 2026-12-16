@@ -98,9 +98,8 @@ class AppServiceProvider extends ServiceProvider
 
                     $collisionCount = 0;
                     if (class_exists(FatwaIntegrityRestorationService::class)) {
-                        $collisionCount = QuestionAndAnswer::whereIn('question_id', FatwaIntegrityRestorationService::COLLISION_QIDS)
-                            ->where('status', 'published')
-                            ->count();
+                        $collisionCount = app(FatwaIntegrityRestorationService::class)->mixedPublishedQuery()->count()
+                            + app(FatwaIntegrityRestorationService::class)->separatedFatwasQuery()->count();
                     }
 
                     $userLogsCount = 0;

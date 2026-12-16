@@ -19,6 +19,9 @@
             <p class="text-muted small mb-0">Audit, verify, and resolve historical question-answer mismatches with permanent cryptographic snapshots.</p>
         </div>
         <div class="d-flex align-items-center gap-2">
+            <a href="{{ route('admin.fatwa-correction.waiting') }}" class="btn btn-success btn-sm px-3 rounded-pill">
+                <i class="bi bi-check2-square me-1"></i>വെരിഫിക്കേഷൻ വെയിറ്റിംഗ് ലിസ്റ്റ്
+            </a>
             <a href="{{ route('admin.dashboard') }}" class="btn btn-outline-secondary btn-sm px-3 rounded-pill">
                 <i class="bi bi-arrow-left me-1"></i>Back to Dashboard
             </a>
@@ -78,11 +81,11 @@
             <div class="col-12 col-md-auto d-flex flex-wrap gap-1">
                 <a href="{{ route('admin.fatwa-correction.index', ['filter' => 'collisions']) }}"
                    class="btn btn-sm rounded-pill px-3 {{ $filterType === 'collisions' ? 'btn-danger' : 'btn-outline-secondary' }}">
-                    <i class="bi bi-exclamation-triangle-fill me-1"></i>All Collisions (94)
+                    <i class="bi bi-exclamation-triangle-fill me-1"></i>All Collisions ({{ count($collisionQIds) }})
                 </a>
                 <a href="{{ route('admin.fatwa-correction.index', ['filter' => 'published_collisions']) }}"
                    class="btn btn-sm rounded-pill px-3 {{ $filterType === 'published_collisions' ? 'btn-warning text-dark' : 'btn-outline-secondary' }}">
-                    <i class="bi bi-globe me-1"></i>Published Only (59)
+                    <i class="bi bi-globe me-1"></i>Published Mismatches ({{ $metrics['published_collisions'] }})
                 </a>
                 <a href="{{ route('admin.fatwa-correction.index', ['filter' => 'restored']) }}"
                    class="btn btn-sm rounded-pill px-3 {{ $filterType === 'restored' ? 'btn-success' : 'btn-outline-secondary' }}">
@@ -180,7 +183,7 @@
                             </td>
                             <td>
                                 @if($isCollision)
-                                    @if($fatwa->status === 'published')
+                                    @if($fatwa->status === 'published' && in_array($fatwa->question_id, \App\Services\FatwaIntegrityRestorationService::MIXED_QIDS))
                                         <span class="badge bg-danger bg-opacity-10 text-danger border border-danger border-opacity-25 rounded-pill px-2 py-0.5 small fw-semibold" title="MongoDB answer overwritten onto 2025 question">
                                             <i class="bi bi-exclamation-triangle-fill me-1"></i>Hybrid Mismatch
                                         </span>
