@@ -1197,5 +1197,33 @@
       ".htaccess"
     ],
     "failed_files": []
+  },
+  {
+    "deployment_id": "DEP-20261216-110334",
+    "timestamp": "2026-12-16 05:33:34",
+    "completed_at": "2026-12-16 05:34:46",
+    "duration_seconds": 71,
+    "type": "INCREMENTAL",
+    "status": "SUCCESS",
+    "server": "darulifta-live@2026",
+    "files_scanned": 918,
+    "files_changed": 11,
+    "files_uploaded": 11,
+    "files_failed": 0,
+    "backup": "E:\\code-from-haris\\darulifta-kauzariyya-NEW-2026\\laravel-app-by-haris\\deploy\\backups\\deployment-backup-2026-12-16-110336.zip",
+    "uploaded_files": [
+      "database/migrations/2026_12_16_000000_add_speed_indexes.php",
+      "vendor/setasign/fpdi/src/Fpdi.php",
+      "vendor/setasign/fpdi/src/PdfParser/CrossReference/FixedReader.php",
+      "vendor/setasign/fpdi/src/PdfParser/Filter/Flate.php",
+      "vendor/setasign/fpdi/src/PdfParser/Filter/FlateException.php",
+      "vendor/setasign/fpdi/src/PdfParser/Filter/Lzw.php",
+      "vendor/setasign/fpdi/src/PdfParser/Filter/LzwException.php",
+      "vendor/setasign/fpdi/src/PdfParser/PdfParser.php",
+      "vendor/setasign/fpdi/src/PdfReader/PdfReader.php",
+      "vendor/setasign/fpdi/src/Tcpdf/Fpdi.php",
+      "vendor/setasign/fpdi/src/Tfpdf/Fpdi.php"
+    ],
+    "failed_files": []
   }
 ]
