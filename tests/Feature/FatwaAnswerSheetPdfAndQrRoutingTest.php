@@ -240,6 +240,42 @@ class FatwaAnswerSheetPdfAndQrRoutingTest extends TestCase
         $response->assertSee(route('admin.questions.answer-sheet.pdf', $publishedQ) . '?download=1');
     }
 
+    public function test_only_a_published_fatwa_carries_its_answer_and_references(): void
+    {
+        $question = QuestionAndAnswer::create([
+            'user_id'      => $this->questionerUser->id,
+            'question_id'  => 'Q0777',
+            'title'        => 'Fasting',
+            'body'         => 'Is it sunnah?',
+            'answer'       => '<p style="color:red" onclick="x()">Yes, it is sunnah. 🔖</p><p><br></p><p>قال رسول الله</p><script>bad()</script>',
+            'draft_answer' => 'Unfinished draft text',
+            'status'       => 'answered',
+            'madhab_id'    => $this->madhab->id,
+            'language'     => 'English',
+        ]);
+        \App\Models\Reference::create([
+            'question_and_answer_id' => $question->id, 'arabic_text' => 'نص المرجع', 'book_name' => 'Fath (Vol: ٦)',
+            'language' => 'Arabic', 'sort_order' => 0, 'is_draft' => false,
+        ]);
+
+        $html = \App\Services\FatwaAnswerSheetService::renderHtml($question->fresh());
+        $this->assertStringNotContainsString('Yes, it is sunnah', $html);
+        $this->assertStringNotContainsString('Unfinished draft text', $html);
+        $this->assertStringContainsString('class="ruled-line"', $html);
+
+        $question->update(['status' => 'published', 'is_public' => true, 'published_at' => now()]);
+        $html = \App\Services\FatwaAnswerSheetService::renderHtml($question->fresh());
+        $this->assertStringContainsString('<p>Yes, it is sunnah. </p><p class="lang-arabic">قال رسول الله</p>', $html);
+        $this->assertStringContainsString('نص المرجع', $html);
+        $this->assertStringContainsString('Fath (Vol: ٦)', $html);
+        $this->assertStringNotContainsString('Unfinished draft text', $html);
+        $this->assertStringNotContainsString('bad()', $html);
+        $this->assertStringNotContainsString('class="ruled-line"', $html);
+
+        $pdf = \App\Services\FatwaAnswerSheetService::generatePdfBinary($question->fresh());
+        $this->assertSame(1, preg_match_all('~/Type\s*/Page\b~', $pdf));
+    }
+
     public function test_authorized_mufti_can_download_answer_sheet(): void
     {
         $question = QuestionAndAnswer::create([

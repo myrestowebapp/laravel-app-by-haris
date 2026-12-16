@@ -207,6 +207,30 @@
             padding: 4px 10px 8px 10px;
         }
 
+        .answer-text {
+            padding: 7px 10px;
+            color: #1e293b;
+            font-size: 9.6pt;
+            line-height: 1.65;
+        }
+
+        .answer-text p {
+            margin-top: 0;
+            margin-bottom: 5px;
+        }
+
+        .ref-box {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            padding: 5px 8px;
+            margin: 5px 10px;
+        }
+
+        .ref-book {
+            font-size: 8.4pt;
+            color: #166534;
+        }
+
         .ruled-line {
             border-bottom: 1px solid #e2e8f0;
             height: 22px;
@@ -285,7 +309,7 @@
     $hasHtml = strip_tags($fullQuestionText) !== $fullQuestionText;
     $cleanFullQuestion = $hasHtml
         ? strip_tags(\App\Services\Mail\EmailContentSanitizer::sanitizeForWeb($fullQuestionText), '<p><br><b><strong><i><em><u><ul><ol><li><blockquote>')
-        : nl2br(e($fullQuestionText));
+        : nl2br(e($fullQuestionText, false));
 
     // 5. Questioner Country & Place/Location extraction (Strictly NO PII)
     $user = $question->user;
@@ -304,6 +328,13 @@
     }
     $locationParts = array_filter([$country, $place]);
     $locationText = !empty($locationParts) ? implode(' — ', $locationParts) : null;
+
+    // Published fatwas carry the answer; every other status keeps the blank writing space
+    $isPublishedFatwa = filled($publishedAnswer ?? null);
+    $scriptClass = fn ($text) => \App\Services\FatwaAnswerSheetService::scriptClass($text, $question->language);
+    $printable = fn ($text) => \App\Services\FatwaAnswerSheetService::printableText($text);
+    // Some imported fatwas carry 1970 as an empty date
+    $publishedOn = $question->published_at && $question->published_at->year > 1970 ? $question->published_at->format('d M Y') : 'Published';
 
     // 6. Adaptive writing line count so typical inquiries fill a single A4 page cleanly
     $plainLen = mb_strlen(trim(strip_tags($cleanFullQuestion)));
@@ -333,7 +364,7 @@
                 <div class="arabic-sub">دار الإفتاء الكوثرية — كيرالا</div>
                 <table cellspacing="0" cellpadding="0" style="margin-top: 2px;">
                     <tr>
-                        <td class="sheet-badge">Official Fatwa Answer Writing Sheet · ഫത്‌വ രേഖ</td>
+                        <td class="sheet-badge">{{ $isPublishedFatwa ? 'Official Fatwa' : 'Official Fatwa Answer Writing Sheet' }} · ഫത്‌വ രേഖ</td>
                     </tr>
                 </table>
             </td>
@@ -388,7 +419,7 @@
                         Question Details (ചോദ്യ വിവരണം)
                     </td>
                     <td align="right" style="font-size: 8pt; font-weight: bold; color: #166534;">
-                        {{ $locationText ?: 'Confidential Scholar Document' }}
+                        {{ $locationText ?: ($isPublishedFatwa ? '' : 'Confidential Scholar Document') }}
                     </td>
                 </tr>
             </table>
@@ -423,16 +454,16 @@
         </div>
     </div>
 
-    {{-- Fatwa Answer Writing Space --}}
-    <div class="answer-space-card">
+    {{-- Fatwa Answer (published) or Writing Space. A long answer must be free to run on to the next page. --}}
+    <div class="answer-space-card" @if($isPublishedFatwa) style="page-break-inside: auto;" @endif>
         <div class="answer-space-header">
             <table width="100%" cellspacing="0" cellpadding="0">
                 <tr>
                     <td style="color: #ffffff; font-weight: bold; font-size: 8.5pt; text-transform: uppercase;">
-                        Scholarly Ruling &amp; Fatwa Answer Writing Space
+                        {{ $isPublishedFatwa ? 'Fatwa Answer (ഉത്തരം)' : 'Scholarly Ruling & Fatwa Answer Writing Space' }}
                     </td>
                     <td align="right" style="color: #bbf7d0; font-size: 7.5pt;">
-                        For Mufti Official Use Only
+                        {{ $isPublishedFatwa ? $publishedOn : 'For Mufti Official Use Only' }}
                     </td>
                 </tr>
             </table>
@@ -442,11 +473,28 @@
             بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ · الْجَوَابُ وَبِاللَّهِ التَّوْفِيقُ
         </div>
 
+        @if($isPublishedFatwa)
+            <div class="answer-text {{ $scriptClass(strip_tags($publishedAnswer)) }}">{!! $publishedAnswer !!}</div>
+
+            @foreach($question->references as $ref)
+                <div class="ref-box">
+                    @if(filled($ref->arabic_text))
+                        <div class="{{ $scriptClass(preg_replace('/[A-Za-z]/', '', $ref->arabic_text)) }}">{{ $printable($ref->arabic_text) }}</div>
+                    @endif
+                    @if(filled($ref->book_name))
+                        <div class="ref-book {{ $scriptClass(preg_replace('/[A-Za-z]/', '', $ref->book_name)) }}">{{ $printable($ref->book_name) }}</div>
+                    @endif
+                </div>
+            @endforeach
+
+            <div class="bismillah-row" style="border-bottom: none;">والله أعلم بالصواب</div>
+        @else
         <div class="writing-area">
             @for($lineIdx = 0; $lineIdx < $ruledLineCount; $lineIdx++)
                 <div class="ruled-line"></div>
             @endfor
         </div>
+        @endif
 
         {{-- Mufti & Verifier Signature Strip --}}
         <table class="signatures-table" cellspacing="0" cellpadding="0">
@@ -459,7 +507,7 @@
                         <tr>
                             <td class="sig-line">
                                 Name: {{ $question->assignedMufti?->name ?? '........................' }}
-                                &nbsp;&nbsp;&nbsp; Sign &amp; Date: ...............
+                                @unless($isPublishedFatwa) &nbsp;&nbsp;&nbsp; Sign &amp; Date: ............... @endunless
                             </td>
                         </tr>
                     </table>
@@ -472,7 +520,7 @@
                         <tr>
                             <td class="sig-line">
                                 Name: {{ $question->approver?->name ?? 'Authorized Scholar' }}
-                                &nbsp;&nbsp;&nbsp; Sign &amp; Seal: ...............
+                                @unless($isPublishedFatwa) &nbsp;&nbsp;&nbsp; Sign &amp; Seal: ............... @endunless
                             </td>
                         </tr>
                     </table>
@@ -485,7 +533,7 @@
     <table class="footer-table" cellspacing="0" cellpadding="0">
         <tr>
             <td style="color: #b91c1c; font-weight: bold; text-transform: uppercase;">
-                Strict Internal Confidentiality · Contains No Questioner Personal Data
+                {{ $isPublishedFatwa && $question->is_public ? '' : 'Strict Internal Confidentiality · ' }}Contains No Questioner Personal Data
             </td>
             <td align="right">
                 Inquiry #{{ $question->question_id ?: $question->id }} · Darul Ifta Kauzariyya Portal

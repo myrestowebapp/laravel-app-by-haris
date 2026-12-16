@@ -5,11 +5,13 @@ namespace App\Services;
 use App\Models\FatwaActivityLog;
 use App\Models\QuestionAndAnswer;
 use App\Models\User;
+use App\Services\Mail\EmailContentSanitizer;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
 use Mpdf\Config\ConfigVariables;
 use Mpdf\Config\FontVariables;
+use Mpdf\Language\LanguageToFont;
 use Mpdf\Mpdf;
 use Mpdf\Output\Destination;
 use Symfony\Component\HttpFoundation\Response;
@@ -43,11 +45,79 @@ class FatwaAnswerSheetService
      */
     public static function renderHtml(QuestionAndAnswer $question): string
     {
-        $question->loadMissing(['category', 'madhab', 'assignedMufti', 'approver', 'user']);
+        $question->loadMissing(['category', 'madhab', 'assignedMufti', 'approver', 'user', 'references']);
 
         return view('admin.questions.answer-sheet-pdf', [
-            'question' => $question,
+            'question'        => $question,
+            'publishedAnswer' => self::publishedAnswerHtml($question),
         ])->render();
+    }
+
+    /**
+     * The answer of a published fatwa as simple HTML for the PDF. Null while it is not published,
+     * so a draft never gets into the sheet.
+     */
+    public static function publishedAnswerHtml(QuestionAndAnswer $question): ?string
+    {
+        if ($question->status !== 'published' || trim(strip_tags((string) $question->answer)) === '') {
+            return null;
+        }
+
+        // Settings that Word leaves behind when text is pasted from it
+        $raw = preg_replace(['~<!--.*?-->~s', '~<xml\b.*?</xml>~is'], '', $question->answer) ?? $question->answer;
+        $html = QuestionAndAnswer::parseFatwaReferences(EmailContentSanitizer::sanitizeForWeb($raw));
+
+        // Keep the structure, drop web-only styling and links
+        $html = strip_tags($html, '<p><div><br><b><strong><i><em><u><ul><ol><li><blockquote><h1><h2><h3><h4><h5><h6><table><thead><tbody><tr><td><th>');
+        $html = preg_replace('~<([a-z][a-z0-9]*)\s[^>]*>~i', '<$1>', $html) ?? $html;
+        $html = self::printableText($html);
+
+        if (!preg_match('~<(p|div|li|h[1-6]|table|blockquote)>~i', $html)) {
+            $html = '<p>' . preg_replace('~(?:<br\s*/?>\s*)+~i', '</p><p>', $html) . '</p>';
+        }
+
+        // Blank paragraphs used as spacing in the web editor
+        $html = preg_replace('~<p>(?:\s|&nbsp;|\x{00A0}|<br\s*/?>)*</p>~u', '', $html) ?? $html;
+
+        // Arabic and Urdu paragraphs read from right to left, also inside a Malayalam or English answer
+        return preg_replace_callback('~<(p|li|h[1-6]|blockquote)>(.*?)</\1>~is', function ($m) use ($question) {
+            $class = self::scriptClass(strip_tags($m[2]), $question->language);
+
+            if ($class === '') {
+                // The Latin font has no Arabic digits
+                return preg_replace('/[\x{0660}-\x{0669}\x{06F0}-\x{06F9}]+/u', '<span style="font-family: freeserif;">$0</span>', $m[0]) ?? $m[0];
+            }
+
+            return $class === 'lang-malayalam' ? $m[0] : "<{$m[1]} class=\"{$class}\">{$m[2]}</{$m[1]}>";
+        }, $html) ?? $html;
+    }
+
+    /**
+     * CSS class of the PDF template that has the right font and direction for a piece of text.
+     */
+    public static function scriptClass(?string $text, ?string $language = null): string
+    {
+        $text = (string) $text;
+
+        if (preg_match('/[\x{0D00}-\x{0D7F}]/u', $text)) {
+            return 'lang-malayalam';
+        }
+        if (!preg_match('/[\x{0600}-\x{06FF}]/u', $text) || preg_match('/[A-Za-z]/', html_entity_decode($text))) {
+            return '';
+        }
+
+        return strtolower((string) $language) === 'urdu' ? 'lang-urdu' : 'lang-arabic';
+    }
+
+    /**
+     * Text without the characters that no PDF font has and that would print as empty boxes:
+     * emoji are left out and the open tanween forms become the ordinary ones.
+     */
+    public static function printableText(?string $text): string
+    {
+        $text = strtr((string) $text, ["\u{08F0}" => "\u{064B}", "\u{08F1}" => "\u{064C}", "\u{08F2}" => "\u{064D}"]);
+
+        return preg_replace('/[\x{1F000}-\x{1FAFF}\x{2B00}-\x{2BFF}\x{E000}-\x{F8FF}\x{FE0F}]/u', '', $text) ?? $text;
     }
 
     /**
@@ -163,7 +233,24 @@ class FatwaAnswerSheetService
             ];
         }
 
+        // Quran marks such as the small waqf letters are missing from mPDF's usual Arabic font
+        // and print as empty boxes; FreeSerif has them, so such a sheet uses it for its Arabic.
+        $languageToFont = new LanguageToFont();
+        if (preg_match('/[\x{06D6}-\x{06ED}\x{FDF2}]/u', $html)) {
+            // FreeSerif in turn lacks the one-character salawat, so that is written out
+            $html = str_replace("\u{FDFA}", 'صلى الله عليه وسلم', $html);
+            $languageToFont = new class extends LanguageToFont {
+                public function getLanguageOptions($llcc, $adobeCJK)
+                {
+                    [$coreSuitable, $font] = parent::getLanguageOptions($llcc, $adobeCJK);
+
+                    return [$coreSuitable, $font === 'xbriyaz' ? 'freeserif' : $font];
+                }
+            };
+        }
+
         $mpdf = new Mpdf([
+            'languageToFont'   => $languageToFont,
             'mode'             => 'utf-8',
             'format'           => 'A4',
             'orientation'      => 'P',
@@ -209,7 +296,9 @@ class FatwaAnswerSheetService
             // A sheet made with an older version of the template is also out of date
             $templateUpdated = (int) @filemtime(resource_path('views/admin/questions/answer-sheet-pdf.blade.php'));
 
-            if (max($questionUpdated, $templateUpdated) <= $storedMtime) {
+            $referencesUpdated = (int) strtotime((string) $question->references()->max('updated_at'));
+
+            if (max($questionUpdated, $templateUpdated, $referencesUpdated) <= $storedMtime) {
                 return $targetPath;
             }
         }
