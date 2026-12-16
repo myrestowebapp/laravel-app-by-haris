@@ -5,8 +5,8 @@
     <title>Fatwa Answer Sheet · #{{ $question->question_id ?: $question->id }}</title>
     <style>
         /* ── Base A4 PDF Typography (mPDF-compatible, OTL enabled) ── */
+        /* Page size is set in FatwaAnswerSheetService: mPDF misreads a "size" here and spreads one fatwa over hundreds of pages. */
         @page {
-            size: A4 portrait;
             margin: 8mm 10mm 8mm 10mm;
         }
 

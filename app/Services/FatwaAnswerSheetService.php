@@ -206,8 +206,10 @@ class FatwaAnswerSheetService
         if (!$force && $currentPath === $targetPath && self::isValidStoredPdf($targetPath)) {
             $storedMtime = Storage::disk('local')->lastModified($targetPath);
             $questionUpdated = $question->updated_at ? $question->updated_at->timestamp : 0;
+            // A sheet made with an older version of the template is also out of date
+            $templateUpdated = (int) @filemtime(resource_path('views/admin/questions/answer-sheet-pdf.blade.php'));
 
-            if ($questionUpdated <= $storedMtime) {
+            if (max($questionUpdated, $templateUpdated) <= $storedMtime) {
                 return $targetPath;
             }
         }

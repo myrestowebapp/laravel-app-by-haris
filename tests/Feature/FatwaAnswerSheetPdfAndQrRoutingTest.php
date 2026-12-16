@@ -168,6 +168,9 @@ class FatwaAnswerSheetPdfAndQrRoutingTest extends TestCase
         // Verify A4 page dimensions (595.28 x 841.89 pts) inside PDF MediaBox
         $this->assertMatchesRegularExpression('/595\.28\d*\s+841\.89\d*/', $pdfBytes);
 
+        // One short fatwa must fit on one page (it once spread over hundreds)
+        $this->assertSame(1, preg_match_all('~/Type\s*/Page\b~', $pdfBytes));
+
         // Verify persisted PDF in local storage and DB reference updated
         $question->refresh();
         $expectedStoragePath = 'fatwa-answer-sheets/' . $expectedFilename;
@@ -183,6 +186,18 @@ class FatwaAnswerSheetPdfAndQrRoutingTest extends TestCase
         $response2->assertStatus(200);
         $response2->assertHeader('Content-Type', 'application/pdf');
         $this->assertCount(1, \Illuminate\Support\Facades\Storage::disk('local')->allFiles('fatwa-answer-sheets'));
+        $this->assertSame($storedBytes, $response2->getContent());
+
+        // A PDF stored before the template last changed is made again
+        $disk = \Illuminate\Support\Facades\Storage::disk('local');
+        $disk->put($expectedStoragePath, '%PDF-' . str_repeat('old sheet ', 20));
+        touch($disk->path($expectedStoragePath), filemtime(resource_path('views/admin/questions/answer-sheet-pdf.blade.php')) - 60);
+        \Illuminate\Support\Facades\DB::table('question_and_answer')->where('id', $question->id)->update(['updated_at' => now()->subYears(5)]);
+        clearstatcache();
+        $response3 = $this->actingAs($this->adminUser)
+            ->get(route('admin.questions.answer-sheet.pdf', $question));
+        $response3->assertStatus(200);
+        $this->assertStringNotContainsString('old sheet', $response3->getContent());
     }
 
     public function test_pdf_download_button_available_across_all_statuses_including_pending_and_published(): void
