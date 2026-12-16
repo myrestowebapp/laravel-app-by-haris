@@ -567,10 +567,10 @@
     "status": "DEPLOYED"
   },
   "app/Services/FatwaAnswerSheetService.php": {
-    "hash": "15f9078d4511c9de206979832149412df15e24b7f59e9ee6ffdfae70f42c2bae",
-    "size": 11391,
-    "deployment_id": "DEP-20261216-142214",
-    "deployed_at": "2026-12-16T08:52:24.444Z",
+    "hash": "d9154d15a085e75f36cd7da06e0d2fb0f97175bc34d19acca076ed34df62c96d",
+    "size": 15751,
+    "deployment_id": "DEP-20261216-142959",
+    "deployed_at": "2026-12-16T09:00:09.964Z",
     "status": "DEPLOYED"
   },
   "app/Services/FatwaIntegrityRestorationService.php": {
@@ -2191,10 +2191,10 @@
     "status": "DEPLOYED"
   },
   "resources/views/admin/questions/answer-sheet-pdf.blade.php": {
-    "hash": "8cd35ce3eafa0f2afcc82ed0b96c3f5a5d573e5d2a051cc9146312f262e9b359",
-    "size": 17414,
-    "deployment_id": "DEP-20261216-142214",
-    "deployed_at": "2026-12-16T08:52:24.444Z",
+    "hash": "71c2a30bbb857a95d82e428a6971243810ff0f6f764c2b832cb642994fa72979",
+    "size": 19807,
+    "deployment_id": "DEP-20261216-142959",
+    "deployed_at": "2026-12-16T09:00:09.964Z",
     "status": "DEPLOYED"
   },
   "resources/views/admin/questions/answer.blade.php": {
