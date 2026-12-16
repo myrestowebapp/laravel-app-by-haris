@@ -284,7 +284,7 @@
     // 4. Safe sanitization of full question preserving paragraph structure
     $hasHtml = strip_tags($fullQuestionText) !== $fullQuestionText;
     $cleanFullQuestion = $hasHtml
-        ? strip_tags($fullQuestionText, '<p><br><b><strong><i><em><u><ul><ol><li><blockquote>')
+        ? strip_tags(\App\Services\Mail\EmailContentSanitizer::sanitizeForWeb($fullQuestionText), '<p><br><b><strong><i><em><u><ul><ol><li><blockquote>')
         : nl2br(e($fullQuestionText));
 
     // 5. Questioner Country & Place/Location extraction (Strictly NO PII)

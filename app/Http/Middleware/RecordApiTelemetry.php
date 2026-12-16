@@ -28,7 +28,7 @@ class RecordApiTelemetry
         $response->headers->set('X-Response-Time-Ms', (string) $durationMs);
 
         // Record telemetry asynchronously or safely in background
-        $this->recordTelemetry($request, $response, $durationMs, $correlationId);
+        defer(fn () => $this->recordTelemetry($request, $response, $durationMs, $correlationId))->always();
 
         return $response;
     }

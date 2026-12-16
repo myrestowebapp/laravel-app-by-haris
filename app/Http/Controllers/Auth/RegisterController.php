@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
 use App\Models\User;
+use App\Services\Auth\OtpService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
@@ -35,7 +36,7 @@ class RegisterController extends Controller
         return view('auth.register', compact('loginId', 'email', 'mobile', 'madhabs'));
     }
 
-    public function register(Request $request)
+    public function register(Request $request, OtpService $otpService)
     {
         $request->validate([
             'name'           => ['required', 'string', 'max:255'],
@@ -45,8 +46,6 @@ class RegisterController extends Controller
             'password'       => ['required', Password::defaults()],
         ]);
 
-        $otp = rand(100000, 999999);
-
         $user = User::create([
             'name'           => $request->name,
             'despl_name'     => $request->name,
@@ -54,8 +53,6 @@ class RegisterController extends Controller
             'mobile'         => $request->mobile,
             'email'          => $request->email,
             'password'       => Hash::make($request->password),
-            'otp'            => $otp,
-            'otp_expires_at' => now()->addMinutes(15),
             'is_active'      => false,
             'profile_completed' => false,
         ]);
@@ -65,6 +62,8 @@ class RegisterController extends Controller
         } catch (\Exception $e) {
             // Suppress role error if role doesn't exist
         }
+
+        $otp = $otpService->issue($user);
 
         try {
             \Illuminate\Support\Facades\Mail::to($user->email)->send(new \App\Mail\RegistrationOtpMail($otp));

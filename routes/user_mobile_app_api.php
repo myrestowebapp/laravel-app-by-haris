@@ -1,6 +1,8 @@
 <?php
 
 use App\Models\User;
+use App\Services\Auth\LoginThrottle;
+use App\Services\Auth\OtpService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Route;
@@ -87,23 +89,32 @@ Route::get('/madhabs', function () {
 Route::post('/auth/login', function (Request $request) {
     $request->validate(['email' => 'required|email', 'password' => 'required']);
     $user = User::where('email', $request->email)->first();
+    $throttle = app(LoginThrottle::class);
+    if ($wait = $throttle->blockedFor($user, $request->email, $request->ip())) {
+        return response()->json(['status' => 'error', 'message' => LoginThrottle::message($wait)], 429);
+    }
     if (!$user || !Hash::check($request->password, $user->password)) {
+        $throttle->failed($user, $request->email, $request->ip());
         return response()->json(['status' => 'error', 'message' => 'Invalid credentials'], 401);
+    }
+    $throttle->succeeded($user, $request->email, $request->ip());
+    if ($user->isDeactivatedStaff()) {
+        return response()->json(['status' => 'error', 'message' => User::DEACTIVATED_MESSAGE], 403);
     }
     $token = $user->createToken('api-token')->plainTextToken;
     return response()->json(['status' => 'success', 'token' => $token, 'user' => $user]);
-});
+})->middleware('throttle:auth');
 
 // Send OTP for Login
 Route::post('/auth/otp/send', function (Request $request) {
     $request->validate(['email' => 'required|email|exists:users,email']);
     $user = User::where('email', $request->email)->first();
     
-    $otp = rand(100000, 999999);
-    $user->update([
-        'otp' => $otp,
-        'otp_expires_at' => now()->addMinutes(15),
-    ]);
+    $otpService = app(OtpService::class);
+    if ($wait = $otpService->secondsUntilResend($user)) {
+        return response()->json(['status' => 'error', 'message' => OtpService::waitMessage($wait)], 429);
+    }
+    $otp = $otpService->issue($user);
 
     try {
         Mail::to($user->email)->send(new RegistrationOtpMail($otp));
@@ -112,7 +123,7 @@ Route::post('/auth/otp/send', function (Request $request) {
     }
 
     return response()->json(['status' => 'success', 'message' => 'OTP sent successfully']);
-});
+})->middleware('throttle:auth');
 
 // Verify OTP Login
 Route::post('/auth/otp/login', function (Request $request) {
@@ -123,14 +134,16 @@ Route::post('/auth/otp/login', function (Request $request) {
 
     $user = User::where('email', $request->email)->first();
 
-    if ($user->otp == $request->otp && $user->otp_expires_at > now()) {
-        $user->update(['otp' => null, 'otp_expires_at' => null]);
+    if (app(OtpService::class)->verify($user, $request->otp)) {
+        if ($user->isDeactivatedStaff()) {
+            return response()->json(['status' => 'error', 'message' => User::DEACTIVATED_MESSAGE], 403);
+        }
         $token = $user->createToken('api-token')->plainTextToken;
         return response()->json(['status' => 'success', 'token' => $token, 'user' => $user]);
     }
 
     return response()->json(['status' => 'error', 'message' => 'Invalid or expired OTP'], 401);
-});
+})->middleware('throttle:auth');
 
 // 3-Step Registration
 Route::post('/auth/register', function (Request $request) {
@@ -154,7 +167,7 @@ Route::post('/auth/register', function (Request $request) {
     $user->assignRole('questioner');
     $token = $user->createToken('api-token')->plainTextToken;
     return response()->json(['status' => 'success', 'token' => $token, 'user' => $user], 201);
-});
+})->middleware('throttle:auth');
 
 
 // --- PROTECTED ROUTES ---

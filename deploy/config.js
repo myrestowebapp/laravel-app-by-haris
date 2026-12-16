@@ -86,6 +86,7 @@ export const deployRules = {
 
     // Root-level files allowed for deployment
     whitelistedRootFiles: [
+        '.htaccess',
         'artisan',
         'composer.json',
         'composer.lock',
@@ -109,11 +110,14 @@ export const deployRules = {
     blacklistedPatterns: [
         /^\.git/,
         /^node_modules/,
+        // Generated per machine: the local copy lists development packages the server does not have
+        /^bootstrap\/cache\/.*\.php$/,
         /^\.env/,
         /^storage/,
         /^deploy/,
         /^key/,
         /^public\/error_log\.txt$/,
+        /^public\/uploads\/audit/,
         /^scratch/,
         /^tests/,
         /\.idea/,

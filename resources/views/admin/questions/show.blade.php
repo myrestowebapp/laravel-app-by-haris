@@ -166,7 +166,7 @@
                         <i class="bi bi-card-text text-primary"></i> Full Question:
                     </div>
                     <div class="question-body-box {{ $langClass }}" style="font-size: 1.05rem; line-height: 1.9; color: #1e293b;">
-                        {!! $question->body !!}
+                        {!! $question->safe_body !!}
                     </div>
                 </div>
 
@@ -396,7 +396,7 @@
             <div class="detail-card-body">
                 @if($question->title)
                     <div class="text-muted small fw-semibold mb-1">Title:</div>
-                    <h6 class="fw-bold mb-3">{!! $question->title !!}</h6>
+                    <h6 class="fw-bold mb-3">{{ $question->title }}</h6>
                 @endif
                 <div class="question-body-box mufti-answer-body {{ $langClass }}" style="line-height: 1.85; color: #1e293b; font-size: 1rem;">
                     {!! $question->draft_answer ?? $question->answer !!}

@@ -1,12 +1,28 @@
+# The website is the public/ folder. Nothing else in this directory may be downloaded.
+Options -Indexes
+
 <IfModule mod_rewrite.c>
     RewriteEngine On
+
+    # SSL certificate renewal (cPanel AutoSSL) needs its files served from here
+    RewriteRule ^\.well-known/ - [L]
 
     # Redirect empty root requests to public/index.php
     RewriteRule ^$ public/index.php [L]
 
-    # Rewrite all other requests to the public folder if they don't exist in root
+    # Everything else goes to public/, even when a file of that name exists here:
+    # storage/logs, database, vendor, .env and composer files are never served.
     RewriteCond %{REQUEST_URI} !^/public/
-    RewriteCond %{REQUEST_FILENAME} !-f
-    RewriteCond %{REQUEST_FILENAME} !-d
     RewriteRule ^(.*)$ public/$1 [L]
 </IfModule>
+
+# Second lock, also for public/ and when mod_rewrite is off
+<FilesMatch "(^\.(env|git|ht)|\.(sql|sqlite|log|bak|old|zip|tar|gz|lock|sh)$|^(composer|package|package-lock)\.json$|^error_log)">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>

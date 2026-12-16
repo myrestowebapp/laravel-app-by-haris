@@ -24,12 +24,14 @@ class PortalVisitorLog extends Model
         // Log all visits, but skip geo-lookup for local/testing IPs
         $isLocal = in_array($ip, ['127.0.0.1', '::1']);
 
-        $geoData = $isLocal ? null : Cache::remember("ip_geo_{$ip}", 86400, function () use ($ip) {
+        $cached = $isLocal ? false : Cache::get("ip_geo_{$ip}");
+        if ($cached === null) {
+            $cached = false;
             try {
                 // Free API, rate limited but usually sufficient for general tracking
                 $response = Http::timeout(2)->get("http://ip-api.com/json/{$ip}");
                 if ($response->successful() && $response->json('status') === 'success') {
-                    return [
+                    $cached = [
                         'country' => $response->json('country'),
                         'country_code' => $response->json('countryCode'),
                         'region' => $response->json('regionName'),
@@ -39,8 +41,10 @@ class PortalVisitorLog extends Model
             } catch (\Exception $e) {
                 // Ignore timeout/connection errors
             }
-            return null;
-        });
+            // A failed lookup is remembered for a short time too, or every page view would wait for it again
+            Cache::put("ip_geo_{$ip}", $cached, $cached ? 86400 : 600);
+        }
+        $geoData = $cached ?: null;
 
         $userAgent = request()->userAgent();
         $deviceInfo = self::parseUserAgent($userAgent);

@@ -527,7 +527,7 @@
                         @endif
 
                         <div class="question-text-box {{ $langClass }}">
-                            {!! $q->formatted_body ?? $q->body !!}
+                            {!! $q->formatted_body !!}
                         </div>
                     </div>
 

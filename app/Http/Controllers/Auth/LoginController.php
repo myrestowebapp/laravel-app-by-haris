@@ -3,11 +3,17 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
+use App\Services\Auth\LoginThrottle;
+use App\Services\Auth\OtpService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
 class LoginController extends Controller
 {
+    public function __construct(private OtpService $otpService, private LoginThrottle $loginThrottle)
+    {
+    }
+
     public function showLoginForm()
     {
         return view('auth.login');
@@ -59,7 +65,29 @@ class LoginController extends Controller
 
         $login_type = filter_var($request->login_id, FILTER_VALIDATE_EMAIL) ? 'email' : 'mobile';
 
+        $account = \App\Models\User::where($login_type, $request->login_id)->first();
+
+        if ($wait = $this->loginThrottle->blockedFor($account, $request->login_id, $request->ip())) {
+            $message = LoginThrottle::message($wait);
+
+            if ($request->wantsJson() || $request->ajax()) {
+                return response()->json(['success' => false, 'message' => $message], 429);
+            }
+
+            return back()->withErrors(['login_id' => $message])->onlyInput('login_id');
+        }
+
+        // Checked after the password, so the message does not reveal an account's status to strangers
+        if ($account?->isDeactivatedStaff() && Auth::validate([$login_type => $request->login_id, 'password' => $request->password])) {
+            if ($request->wantsJson() || $request->ajax()) {
+                return response()->json(['success' => false, 'message' => \App\Models\User::DEACTIVATED_MESSAGE], 403);
+            }
+
+            return back()->withErrors(['login_id' => \App\Models\User::DEACTIVATED_MESSAGE])->onlyInput('login_id');
+        }
+
         if (Auth::attempt([$login_type => $request->login_id, 'password' => $request->password], $request->boolean('remember'))) {
+            $this->loginThrottle->succeeded($account, $request->login_id, $request->ip());
             $request->session()->regenerate();
 
             $user = Auth::user();
@@ -81,6 +109,8 @@ class LoginController extends Controller
 
             return redirect($intendedUrl);
         }
+
+        $this->loginThrottle->failed($account, $request->login_id, $request->ip());
 
         if ($request->wantsJson() || $request->ajax()) {
             return response()->json([
@@ -124,11 +154,17 @@ class LoginController extends Controller
             return back()->withErrors(['login_id' => 'The provided credentials do not match our records.'])->onlyInput('login_id');
         }
 
-        $otp = rand(100000, 999999);
-        $user->update([
-            'otp' => $otp,
-            'otp_expires_at' => now()->addMinutes(15),
-        ]);
+        if ($wait = $this->otpService->secondsUntilResend($user)) {
+            $message = OtpService::waitMessage($wait);
+
+            if ($request->wantsJson() || $request->ajax()) {
+                return response()->json(['success' => false, 'message' => $message], 429);
+            }
+
+            return back()->withErrors(['login_id' => $message])->onlyInput('login_id');
+        }
+
+        $otp = $this->otpService->issue($user);
 
         try {
             \Illuminate\Support\Facades\Mail::to($user->email)->send(new \App\Mail\RegistrationOtpMail($otp));
@@ -186,13 +222,16 @@ class LoginController extends Controller
         $user = \App\Models\User::where('email', $request->email)->first();
 
         // Check if OTP matches and is not expired
-        if ($user && (string)$user->otp === (string)$request->otp && $user->otp_expires_at > now()) {
-            // Clear OTP
-            $user->update([
-                'otp'            => null,
-                'otp_expires_at' => null,
-                'is_active'      => true,
-            ]);
+        if ($this->otpService->verify($user, $request->otp)) {
+            if ($user->isDeactivatedStaff()) {
+                if ($request->wantsJson() || $request->ajax()) {
+                    return response()->json(['success' => false, 'message' => \App\Models\User::DEACTIVATED_MESSAGE], 403);
+                }
+
+                return redirect()->route('login')->withErrors(['login_id' => \App\Models\User::DEACTIVATED_MESSAGE]);
+            }
+
+            $user->update(['is_active' => true]);
 
             Auth::login($user, $request->boolean('remember', true));
             $request->session()->regenerate();

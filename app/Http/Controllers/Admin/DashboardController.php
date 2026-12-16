@@ -264,7 +264,7 @@ class DashboardController extends Controller
         );
 
         $summary = $telemetry['summary'];
-        $initialGlobeData = json_encode($telemetry);
+        $initialGlobeData = json_encode($telemetry, JSON_HEX_TAG);
 
         return view('admin.analytics.visitors', compact('countries', 'regions', 'cities', 'summary', 'initialGlobeData', 'period'));
     }

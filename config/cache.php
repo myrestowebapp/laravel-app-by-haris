@@ -17,6 +17,10 @@ return [
 
     'default' => env('CACHE_STORE', 'database'),
 
+    // Rate-limit counters live in their own store. The default store is flushed whenever a
+    // question, user or category is saved, which would also reset every login and OTP limit.
+    'limiter' => 'limiter',
+
     /*
     |--------------------------------------------------------------------------
     | Cache Stores
@@ -51,6 +55,12 @@ return [
             'driver' => 'file',
             'path' => storage_path('framework/cache/data'),
             'lock_path' => storage_path('framework/cache/data'),
+        ],
+
+        'limiter' => [
+            'driver' => env('CACHE_LIMITER_DRIVER', 'file'),
+            'path' => storage_path('framework/cache/limiter'),
+            'lock_path' => storage_path('framework/cache/limiter'),
         ],
 
         'memcached' => [

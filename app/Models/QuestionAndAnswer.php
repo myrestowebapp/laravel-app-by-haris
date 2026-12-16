@@ -251,7 +251,13 @@ class QuestionAndAnswer extends Model
     /** Accessor for question body with @{Question-ID} tags parsed */
     public function getFormattedBodyAttribute(): string
     {
-        return self::parseFatwaReferences($this->body);
+        return self::parseFatwaReferences($this->safe_body);
+    }
+
+    /** Question body as HTML that is safe to print unescaped. Askers control the stored text. */
+    public function getSafeBodyAttribute(): string
+    {
+        return \App\Services\Mail\EmailContentSanitizer::sanitizeForWeb($this->body);
     }
 
     /** Accessor for question content / body backwards compatibility */

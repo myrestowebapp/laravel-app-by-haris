@@ -35,6 +35,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->alias([
             'profile.completed'  => \App\Http\Middleware\ProfileCompleted::class,
             'role'               => \App\Http\Middleware\RoleMiddleware::class,
+            'mufti.api'          => \App\Http\Middleware\EnsureMuftiApiAccess::class,
             'system_health.auth' => \App\Http\Middleware\EnsureDiagnosticAuthenticated::class,
         ]);
     })

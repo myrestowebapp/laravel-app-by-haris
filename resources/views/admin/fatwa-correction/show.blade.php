@@ -557,28 +557,32 @@ function performCandidateSearch() {
                 return;
             }
 
-            data.candidates.forEach(c => {
+            data.candidates.forEach(candidate => {
+                const c = escapeFields({ ...candidate, answer: (candidate.answer || '').replace(/<[^>]*>/g, '').substring(0, 80) });
                 const tr = document.createElement('tr');
                 tr.innerHTML = `
                     <td class="font-monospace fw-bold text-dark">${c.question_id || '—'}</td>
                     <td>
                         <div class="fw-semibold text-dark text-truncate" style="max-width: 320px;">${c.title || 'Untitled'}</div>
-                        <div class="text-muted small text-truncate" style="max-width: 320px; font-size: 0.76rem;">${c.answer ? c.answer.replace(/<[^>]*>/g, '').substring(0, 80) : ''}</div>
+                        <div class="text-muted small text-truncate" style="max-width: 320px; font-size: 0.76rem;">${c.answer}</div>
                     </td>
                     <td><span class="badge bg-light text-secondary border rounded-pill">${c.source}</span></td>
                     <td><span class="small text-muted">${c.madhab_name}</span></td>
                     <td class="text-end">
-                        <button type="button" class="btn btn-outline-primary btn-xs px-2.5 rounded-pill" onclick='selectCandidateAnswer(${JSON.stringify(c)})'>
+                        <button type="button" class="btn btn-outline-primary btn-xs px-2.5 rounded-pill">
                             Select Answer
                         </button>
                     </td>
                 `;
+                tr.querySelector('button').addEventListener('click', () => selectCandidateAnswer(candidate));
                 tbody.appendChild(tr);
             });
 
             container.style.display = 'block';
         });
 }
+
+@include('partials.js-escape-fields')
 
 function selectCandidateAnswer(c) {
     if (c.answer) {

@@ -52,7 +52,7 @@
     @stack('meta')
     @if(isset($globalJsonLd))
     <script type="application/ld+json">
-    {!! json_encode($globalJsonLd, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT) !!}
+    {!! json_encode($globalJsonLd, JSON_HEX_TAG | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT) !!}
     </script>
     @endif
     @stack('schema')

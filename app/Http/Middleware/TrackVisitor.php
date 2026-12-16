@@ -52,9 +52,14 @@ class TrackVisitor
                         $throttleKey = 'pv_log_' . md5($ip . '_' . $path);
                         if (!\Illuminate\Support\Facades\Cache::has($throttleKey)) {
                             \Illuminate\Support\Facades\Cache::put($throttleKey, true, now()->addMinutes(10));
-                            try {
-                                \App\Models\PortalVisitorLog::logVisit($ip, $request->fullUrl(), auth()->id());
-                            } catch (\Throwable $e) {}
+                            // The country lookup calls an outside service: do it after the page is sent
+                            $url = $request->fullUrl();
+                            $userId = auth()->id();
+                            defer(function () use ($ip, $url, $userId) {
+                                try {
+                                    \App\Models\PortalVisitorLog::logVisit($ip, $url, $userId);
+                                } catch (\Throwable $e) {}
+                            })->always();
                         }
                     }
                 }

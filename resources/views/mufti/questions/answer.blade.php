@@ -84,7 +84,7 @@
 
                 <div>
                     <label class="block font-label-md text-[11px] font-semibold text-on-surface-variant uppercase tracking-wider mb-1">Inquiry Body</label>
-                    <textarea name="question_body" id="summernote-question" class="w-full">{{ old('question_body', $question->body) }}</textarea>
+                    <textarea name="question_body" id="summernote-question" class="w-full">{{ old('question_body', $question->safe_body) }}</textarea>
                 </div>
             </div>
 

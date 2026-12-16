@@ -5,11 +5,55 @@ namespace App\Http\Controllers\Api\Mufti;
 use App\Http\Controllers\Controller;
 use App\Models\QuestionAndAnswer;
 use App\Models\FatwaActivityLog;
+use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
 class MuftiQuestionApiController extends Controller
 {
+    /**
+     * A scholar may read questions assigned to them and those they verified or published
+     * (the same set the question list shows). Admins may read all.
+     */
+    private function findReadable($id, User $user): QuestionAndAnswer
+    {
+        $question = QuestionAndAnswer::findOrFail($id);
+
+        $allowed = $user->hasRole('admin')
+            || in_array($user->id, [
+                (int) $question->assigned_mufti_id,
+                (int) $question->checked_approved_by,
+                (int) $question->published_by,
+            ], true)
+            || $question->statusHistory()->where('user_id', $user->id)->where('new_status', 'approved')->exists();
+
+        abort_unless($allowed, 403, 'This question is not assigned to you.');
+
+        return $question;
+    }
+
+    /**
+     * Only the assigned scholar (or an admin) may write, and never over a published or rejected
+     * question: the app's save would silently take a published fatwa offline.
+     */
+    private function findWritable($id, User $user): QuestionAndAnswer
+    {
+        $question = QuestionAndAnswer::findOrFail($id);
+
+        abort_unless(
+            (int) $question->assigned_mufti_id === (int) $user->id || $user->hasRole('admin'),
+            403,
+            'This question is not assigned to you.'
+        );
+        abort_if(
+            in_array($question->status, ['published', 'rejected'], true),
+            409,
+            'This question is already ' . $question->status . ' and cannot be changed from the app.'
+        );
+
+        return $question;
+    }
+
     /**
      * Check for live incoming assignments (for mobile app call alerts)
      */
@@ -21,8 +65,9 @@ class MuftiQuestionApiController extends Controller
         }
 
         $openedQuestionIds = FatwaActivityLog::where('user_id', $user->id)
-            ->where('action', 'mufti_opened')
-            ->pluck('question_and_answer_id')
+            ->where('event', 'mufti_opened')
+            ->whereNotNull('question_id')
+            ->pluck('question_id')
             ->toArray();
 
         $unopenedAssignedQuery = QuestionAndAnswer::with(['category', 'madhab', 'user'])
@@ -57,7 +102,7 @@ class MuftiQuestionApiController extends Controller
                     'id'             => $single->id,
                     'ticket_no'      => $single->question_id ?? ("#" . $single->id),
                     'title'          => $single->title ?: 'New Question for Ruling',
-                    'question'       => $single->body ?: 'Question assigned for scholarly review and fatwa.',
+                    'question'       => $single->safe_body ?: 'Question assigned for scholarly review and fatwa.',
                     'category'       => $single->category?->name ?? 'General Fiqh',
                     'madhab'         => $single->madhab?->name ?? 'Hanafi',
                     'asker_name'     => $single->user?->name ?? 'Darul Ifta Questioner',
@@ -100,7 +145,7 @@ class MuftiQuestionApiController extends Controller
     public function markOpened(Request $request, $id)
     {
         $user = Auth::user();
-        $question = QuestionAndAnswer::findOrFail($id);
+        $question = $this->findReadable($id, $user);
 
         if ($user) {
             FatwaActivityLog::log(
@@ -193,6 +238,8 @@ class MuftiQuestionApiController extends Controller
         }
 
         $questions = $query->latest('updated_at')->paginate(20);
+        // The app renders the body as HTML
+        $questions->getCollection()->each(fn ($q) => $q->setAttribute('body', $q->safe_body));
 
         return response()->json([
             'status' => 'success',
@@ -208,10 +255,10 @@ class MuftiQuestionApiController extends Controller
     public function show($id)
     {
         $user = Auth::user();
-        $question = QuestionAndAnswer::with(['user', 'category', 'madhab', 'references', 'draftReferences', 'statusHistory'])
-            ->findOrFail($id);
+        $question = $this->findReadable($id, $user);
+        $question->load(['user', 'category', 'madhab', 'references', 'draftReferences', 'statusHistory']);
 
-        if ($user && $question->assigned_mufti_id === $user->id) {
+        if ((int) $question->assigned_mufti_id === (int) $user->id) {
             FatwaActivityLog::log(
                 $question->id,
                 'mufti_opened',
@@ -222,6 +269,8 @@ class MuftiQuestionApiController extends Controller
                 $user->id
             );
         }
+
+        $question->setAttribute('body', $question->safe_body); // rendered as HTML by the app
 
         return response()->json([
             'status' => 'success',
@@ -235,7 +284,7 @@ class MuftiQuestionApiController extends Controller
     public function submitAnswer(Request $request, $id)
     {
         $user = Auth::user();
-        $question = QuestionAndAnswer::findOrFail($id);
+        $question = $this->findWritable($id, $user);
 
         $request->validate([
             'summary'     => 'required|string|min:5',
@@ -278,7 +327,7 @@ class MuftiQuestionApiController extends Controller
      */
     public function saveDraft(Request $request, $id)
     {
-        $question = QuestionAndAnswer::findOrFail($id);
+        $question = $this->findWritable($id, Auth::user());
 
         $question->update([
             'title'        => $request->input('summary', $question->title),

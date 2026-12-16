@@ -288,11 +288,13 @@ class MuftiController extends Controller
         // Notify admin
         $admin = User::whereHas('role', fn($q) => $q->where('name', 'admin'))->first();
         if ($admin) {
-            try {
-                Mail::to($admin->email)->send(new AnswerSubmittedMail($question));
-            } catch (\Exception $e) {
-                // Fail silently if mail server is not configured
-            }
+            defer(function () use ($admin, $question) {
+                try {
+                    Mail::to($admin->email)->send(new AnswerSubmittedMail($question));
+                } catch (\Exception $e) {
+                    // Fail silently if mail server is not configured
+                }
+            });
         }
 
         return redirect()->route('mufti.questions')->with('success', 'Answer submitted successfully.');

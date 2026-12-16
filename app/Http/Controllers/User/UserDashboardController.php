@@ -77,7 +77,8 @@ class UserDashboardController extends Controller
             }
 
             $file = $request->file('avatar_file');
-            $filename = time() . '_' . preg_replace('/[^a-zA-Z0-9._-]/', '', $file->getClientOriginalName());
+            // Public folder: never keep the client's extension (an "image" named x.html would run as a page)
+            $filename = time() . '_' . \Illuminate\Support\Str::random(16) . '.' . $file->extension();
             $targetDir = public_path('assets/img/avatars');
             
             if (!file_exists($targetDir)) {

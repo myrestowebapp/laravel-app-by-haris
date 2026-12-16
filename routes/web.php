@@ -78,6 +78,8 @@ Route::match(['get', 'post'], '/user-heartbeat', function (\Illuminate\Http\Requ
         $page = $referer ? (parse_url($referer, PHP_URL_PATH) ?: '/') : '/';
     }
 
+    $page = is_string($page) ? mb_substr($page, 0, 500) : '/';
+
     // 1. Maintain global IP pool
     try {
         $activeIps = \Illuminate\Support\Facades\Cache::get('live_visitors_pool', []);
@@ -210,10 +212,10 @@ Route::match(['get', 'post'], '/user-heartbeat', function (\Illuminate\Http\Requ
 */
 Route::middleware('guest')->group(function () {
     Route::get('/login', [LoginController::class, 'showLoginForm'])->name('login');
-    Route::post('/login', [LoginController::class, 'login']);
-    Route::post('/login/check-account', [LoginController::class, 'checkAccount'])->name('login.check');
+    Route::post('/login', [LoginController::class, 'login'])->middleware('throttle:auth');
+    Route::post('/login/check-account', [LoginController::class, 'checkAccount'])->middleware('throttle:auth')->name('login.check');
     Route::get('/register', [RegisterController::class, 'showRegistrationForm'])->name('register');
-    Route::post('/register', [RegisterController::class, 'register']);
+    Route::post('/register', [RegisterController::class, 'register'])->middleware('throttle:auth');
 });
 
 Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
@@ -223,21 +225,21 @@ Route::get('/logout', [LoginController::class, 'logout']);
 // Google OAuth Authentication
 Route::get('/auth/google', [GoogleController::class, 'redirect'])->name('auth.google');
 Route::get('/auth/google/callback', [GoogleController::class, 'callback'])->name('auth.google.callback');
-Route::post('/auth/google/token', [GoogleController::class, 'handleToken'])->name('auth.google.token');
+Route::post('/auth/google/token', [GoogleController::class, 'handleToken'])->middleware('throttle:auth')->name('auth.google.token');
 
 // OTP Verification
 Route::get('/verify-otp', [\App\Http\Controllers\Auth\OtpVerificationController::class, 'showVerifyForm'])->name('otp.verify.form');
-Route::post('/verify-otp', [\App\Http\Controllers\Auth\OtpVerificationController::class, 'verify'])->name('otp.verify.submit');
+Route::post('/verify-otp', [\App\Http\Controllers\Auth\OtpVerificationController::class, 'verify'])->middleware('throttle:auth')->name('otp.verify.submit');
 
 // OTP Login
-Route::post('/login/otp/send', [\App\Http\Controllers\Auth\LoginController::class, 'sendLoginOtp'])->name('login.otp.send');
-Route::post('/login/otp/verify', [\App\Http\Controllers\Auth\LoginController::class, 'verifyLoginOtp'])->name('login.otp.verify');
+Route::post('/login/otp/send', [\App\Http\Controllers\Auth\LoginController::class, 'sendLoginOtp'])->middleware('throttle:auth')->name('login.otp.send');
+Route::post('/login/otp/verify', [\App\Http\Controllers\Auth\LoginController::class, 'verifyLoginOtp'])->middleware('throttle:auth')->name('login.otp.verify');
 
 // Password Recovery (Forgot Password)
 Route::get('/forgot-password', [\App\Http\Controllers\Auth\ForgotPasswordController::class, 'showLinkRequestForm'])->name('password.request');
-Route::post('/forgot-password', [\App\Http\Controllers\Auth\ForgotPasswordController::class, 'sendResetOtp'])->name('password.email');
+Route::post('/forgot-password', [\App\Http\Controllers\Auth\ForgotPasswordController::class, 'sendResetOtp'])->middleware('throttle:auth')->name('password.email');
 Route::get('/reset-password/{email}', [\App\Http\Controllers\Auth\ForgotPasswordController::class, 'showResetForm'])->name('password.reset');
-Route::post('/reset-password', [\App\Http\Controllers\Auth\ForgotPasswordController::class, 'reset'])->name('password.update');
+Route::post('/reset-password', [\App\Http\Controllers\Auth\ForgotPasswordController::class, 'reset'])->middleware('throttle:auth')->name('password.update');
 
 /*
 |--------------------------------------------------------------------------
@@ -322,8 +324,8 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
     Route::post('/questions/{question}/reject', [QuestionAdminController::class, 'reject'])->name('questions.reject');
     Route::post('/questions/{question}/correction', [QuestionAdminController::class, 'requestCorrection'])->name('questions.correction');
     Route::get('/questions/{question}/history', [QuestionAdminController::class, 'history'])->name('questions.history');
-    Route::post('/questions/{question}/delete-otp/send', [QuestionAdminController::class, 'sendDeleteOtp'])->name('questions.delete.otp.send');
-    Route::post('/questions/{question}/delete-otp/verify', [QuestionAdminController::class, 'verifyDeleteOtp'])->name('questions.delete.otp.verify');
+    Route::post('/questions/{question}/delete-otp/send', [QuestionAdminController::class, 'sendDeleteOtp'])->middleware('throttle:10,1')->name('questions.delete.otp.send');
+    Route::post('/questions/{question}/delete-otp/verify', [QuestionAdminController::class, 'verifyDeleteOtp'])->middleware('throttle:10,1')->name('questions.delete.otp.verify');
     Route::delete('/questions/{question}', [QuestionAdminController::class, 'destroy'])->name('questions.destroy');
 
     Route::post('/questions/{question}/history/comment', [QuestionAdminController::class, 'addHistoryComment'])->name('history.comment');

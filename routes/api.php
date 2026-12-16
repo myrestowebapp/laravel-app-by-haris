@@ -5,6 +5,7 @@ use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\FatwaController;
 use App\Http\Controllers\QuestionController;
 use App\Models\User;
+use App\Services\Auth\LoginThrottle;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Route;
@@ -171,8 +172,17 @@ Route::get('/fatwas/{fatwaId}', function ($fatwaId) {
 Route::post('/auth/login', function (Request $request) {
     $request->validate(['email' => 'required|email', 'password' => 'required']);
     $user = User::where('email', $request->email)->first();
+    $throttle = app(LoginThrottle::class);
+    if ($wait = $throttle->blockedFor($user, $request->email, $request->ip())) {
+        return response()->json(['status' => 'error', 'message' => LoginThrottle::message($wait)], 429);
+    }
     if (!$user || !Hash::check($request->password, $user->password)) {
+        $throttle->failed($user, $request->email, $request->ip());
         return response()->json(['status' => 'error', 'message' => 'Invalid credentials'], 401);
+    }
+    $throttle->succeeded($user, $request->email, $request->ip());
+    if ($user->isDeactivatedStaff()) {
+        return response()->json(['status' => 'error', 'message' => User::DEACTIVATED_MESSAGE], 403);
     }
     $token = $user->createToken('api-token')->plainTextToken;
     return response()->json([
@@ -190,7 +200,7 @@ Route::post('/auth/login', function (Request $request) {
             'is_active'          => (bool)($user->is_active ?? true),
         ]
     ]);
-});
+})->middleware('throttle:auth');
 
 // Protected API routes
 Route::middleware('auth:sanctum')->group(function () {

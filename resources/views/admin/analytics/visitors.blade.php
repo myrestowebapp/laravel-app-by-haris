@@ -1390,11 +1390,13 @@
             });
     }
 
+    @include('partials.js-escape-fields')
+
     function updateCountriesTable(countries) {
         const tbody = document.getElementById("countriesTableBody");
         if (!tbody) return;
 
-        tbody.innerHTML = countries.slice(0, 10).map(c => `
+        tbody.innerHTML = countries.slice(0, 10).map(escapeFields).map(c => `
             <tr class="country-row" data-code="${c.country_code}" data-lng="${c.lng || 0}" data-lat="${c.lat || 0}" style="cursor: pointer;" title="Click to center 3D Earth globe on ${c.country}">
                 <td class="ps-4">
                     <div class="d-flex align-items-center gap-2">
@@ -1430,7 +1432,7 @@
         const tbody = document.getElementById("regionsTableBody");
         if (!tbody) return;
 
-        tbody.innerHTML = regions.slice(0, 10).map(r => `
+        tbody.innerHTML = regions.slice(0, 10).map(escapeFields).map(r => `
             <tr class="region-row" data-lng="${r.lng || 0}" data-lat="${r.lat || 0}" style="cursor: pointer;" title="Click to center 3D Earth globe on ${r.region}">
                 <td class="ps-4">
                     <div class="fw-bold text-dark region-name-link">${r.region}</div>
@@ -1468,7 +1470,7 @@
         const tbody = document.getElementById("citiesTableBody");
         if (!tbody) return;
 
-        tbody.innerHTML = cities.slice(0, 10).map(ct => `
+        tbody.innerHTML = cities.slice(0, 10).map(escapeFields).map(ct => `
             <tr class="city-row" data-lng="${ct.lng || 0}" data-lat="${ct.lat || 0}" style="cursor: pointer;" title="Click to center 3D Earth globe on ${ct.city}">
                 <td class="ps-4">
                     <div class="fw-bold text-dark city-name-link">${ct.city}</div>

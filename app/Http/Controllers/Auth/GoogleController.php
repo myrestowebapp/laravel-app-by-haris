@@ -8,10 +8,47 @@ use App\Models\Role;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Log;
 use Laravel\Socialite\Facades\Socialite;
 
 class GoogleController extends Controller
 {
+    /**
+     * Ask Google who a browser-supplied token belongs to. Returns null unless the token was
+     * issued for this site and the email address is verified: a token made for any other app
+     * must never sign anyone in here.
+     */
+    private function verifiedGoogleProfile(?string $accessToken, ?string $idToken): ?array
+    {
+        $clientId = (string) config('services.google.client_id');
+        if ($clientId === '') {
+            return null;
+        }
+
+        $tokenInfo = Http::timeout(10)->get(
+            'https://oauth2.googleapis.com/tokeninfo',
+            $accessToken ? ['access_token' => $accessToken] : ['id_token' => $idToken]
+        );
+        if (!$tokenInfo->successful() || !hash_equals($clientId, (string) $tokenInfo->json('aud'))) {
+            return null;
+        }
+
+        $profile = $tokenInfo->json();
+
+        if ($accessToken) {
+            $response = Http::timeout(10)->withToken($accessToken)
+                ->get('https://www.googleapis.com/oauth2/v3/userinfo');
+            if (!$response->successful()) {
+                return null;
+            }
+            $profile = $response->json();
+        } elseif (!in_array($profile['iss'] ?? '', ['accounts.google.com', 'https://accounts.google.com'], true)) {
+            return null;
+        }
+
+        return filter_var($profile['email_verified'] ?? false, FILTER_VALIDATE_BOOLEAN) ? $profile : null;
+    }
+
     /**
      * Handle Google Identity Services (GSI) / One-Tap & Popup Token.
      */
@@ -20,29 +57,17 @@ class GoogleController extends Controller
         $accessToken = $request->input('access_token');
         $idToken = $request->input('id_token') ?: $request->input('credential');
 
-        if (!$accessToken && !$idToken) {
+        if ((!$accessToken && !$idToken) || !is_string($accessToken ?: $idToken)) {
             return response()->json(['success' => false, 'message' => 'No credential received from Google.'], 400);
         }
 
         $googleUser = null;
 
         try {
-            if ($accessToken) {
-                $response = Http::timeout(10)->withToken($accessToken)
-                    ->get('https://www.googleapis.com/oauth2/v3/userinfo');
-                if ($response->successful()) {
-                    $googleUser = $response->json();
-                }
-            } elseif ($idToken) {
-                $response = Http::timeout(10)->get('https://oauth2.googleapis.com/tokeninfo', [
-                    'id_token' => $idToken,
-                ]);
-                if ($response->successful()) {
-                    $googleUser = $response->json();
-                }
-            }
+            $googleUser = $this->verifiedGoogleProfile($accessToken ?: null, $accessToken ? null : $idToken);
         } catch (\Exception $e) {
-            return response()->json(['success' => false, 'message' => 'Error connecting to Google: ' . $e->getMessage()], 500);
+            Log::warning('Google token check failed: ' . class_basename($e));
+            return response()->json(['success' => false, 'message' => 'Error connecting to Google. Please try again.'], 500);
         }
 
         if (!$googleUser || empty($googleUser['sub']) || empty($googleUser['email'])) {
@@ -118,6 +143,10 @@ class GoogleController extends Controller
             ]);
         }
 
+        if ($user->isDeactivatedStaff()) {
+            return response()->json(['success' => false, 'message' => User::DEACTIVATED_MESSAGE], 403);
+        }
+
         Auth::login($user, true);
 
         if ($user->hasRole('mufti') || $user->hasRole('admin')) {
@@ -184,6 +213,10 @@ class GoogleController extends Controller
             return redirect()->route('login')->withErrors(['email' => 'Google sign-in was cancelled or failed. Please try again.']);
         }
 
+        if (filter_var($googleUser->user['email_verified'] ?? true, FILTER_VALIDATE_BOOLEAN) === false) {
+            return redirect()->route('login')->withErrors(['email' => 'Please verify your Google email address before signing in.']);
+        }
+
         $googleId = $googleUser->getId();
         $googleEmail = $googleUser->getEmail();
         $googleAvatar = $googleUser->getAvatar();
@@ -246,6 +279,10 @@ class GoogleController extends Controller
                 'profile_completed' => false,
                 'is_active'         => true,
             ]);
+        }
+
+        if ($user->isDeactivatedStaff()) {
+            return redirect()->route('login')->withErrors(['email' => User::DEACTIVATED_MESSAGE]);
         }
 
         Auth::login($user, true);

@@ -118,7 +118,7 @@
                             Original Question Text
                         </div>
                         <div class="question-original-text-box bg-white {{ $langClass }}">
-                            {!! $question->body !!}
+                            {!! $question->safe_body !!}
                         </div>
                     </div>
                 </div>

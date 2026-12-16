@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
 use App\Models\User;
+use App\Services\Auth\OtpService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Mail;
@@ -11,6 +12,10 @@ use App\Mail\RegistrationOtpMail;
 
 class ForgotPasswordController extends Controller
 {
+    public function __construct(private OtpService $otpService)
+    {
+    }
+
     public function showLinkRequestForm()
     {
         return view('auth.forgot-password');
@@ -29,11 +34,11 @@ class ForgotPasswordController extends Controller
             return back()->withErrors(['login_id' => 'We could not find a user with that identifier.']);
         }
 
-        $otp = rand(100000, 999999);
-        $user->update([
-            'otp' => $otp,
-            'otp_expires_at' => now()->addMinutes(15),
-        ]);
+        if ($wait = $this->otpService->secondsUntilResend($user)) {
+            return back()->withErrors(['login_id' => OtpService::waitMessage($wait)])->withInput();
+        }
+
+        $otp = $this->otpService->issue($user);
 
         try {
             // Reusing the registration OTP mail for simplicity
@@ -61,14 +66,12 @@ class ForgotPasswordController extends Controller
 
         $user = User::where('email', $request->email)->first();
 
-        if (!$user || $user->otp != $request->otp || now()->isAfter($user->otp_expires_at)) {
+        if (!$this->otpService->verify($user, $request->otp)) {
             return back()->withErrors(['otp' => 'The OTP is invalid or has expired.']);
         }
 
         $user->update([
             'password' => Hash::make($request->password),
-            'otp' => null,
-            'otp_expires_at' => null,
         ]);
 
         $rolePrefix = ($user->hasRole('mufti') || $user->hasRole('admin')) ? 'Mufti ' . $user->name : ($user->name ?? 'User');

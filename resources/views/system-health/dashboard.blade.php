@@ -883,7 +883,7 @@ async function loadApiActivity(page = 1) {
             return;
         }
 
-        tbody.innerHTML = records.map(r => {
+        tbody.innerHTML = records.map(escapeFields).map(r => {
             const statusClass = r.status_code < 300 ? 'status-pill-2xx' : (r.status_code < 400 ? 'status-pill-3xx' : (r.status_code < 500 ? 'status-pill-4xx' : 'status-pill-5xx'));
             return `
                 <tr>
@@ -907,6 +907,8 @@ async function loadApiActivity(page = 1) {
     }
 }
 
+@include('partials.js-escape-fields')
+
 // Load Errors Tab
 async function loadErrors() {
     const tbody = document.getElementById('errorsTableBody');
@@ -924,7 +926,7 @@ async function loadErrors() {
             return;
         }
 
-        tbody.innerHTML = errors.map(err => `
+        tbody.innerHTML = errors.map(escapeFields).map(err => `
             <tr>
                 <td class="mono small text-light fw-medium">${err.timestamp}</td>
                 <td><span class="badge bg-danger mono fw-bold">${err.severity}</span></td>

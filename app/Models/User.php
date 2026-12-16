@@ -43,6 +43,8 @@ class User extends Authenticatable
     protected $hidden = [
         'password',
         'remember_token',
+        'otp',
+        'otp_expires_at',
     ];
 
     protected function casts(): array
@@ -59,6 +61,18 @@ class User extends Authenticatable
             'last_seen_at' => 'datetime',
         ];
     }
+
+    /**
+     * Staff accounts are switched off by an admin and only an admin may switch them on again.
+     * A questioner with is_active = false has simply not confirmed the email code yet.
+     */
+    public function isDeactivatedStaff(): bool
+    {
+        return $this->is_active === false
+            && ($this->hasRole(['mufti', 'admin']) || $this->can_check_approve);
+    }
+
+    public const DEACTIVATED_MESSAGE = 'Your account is currently deactivated. Please contact administration.';
 
     public function recordLogin(): void
     {

@@ -1093,6 +1093,8 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 });
 
+@include('partials.js-escape-fields')
+
 function renderFilteredLiveCards() {
     const container = document.getElementById('live-scholars-grid-container');
     if (!container) return;
@@ -1147,7 +1149,7 @@ function renderFilteredLiveCards() {
     }
     
     let html = '<div class="row g-3" id="live-scholars-grid">';
-    cards.forEach(item => {
+    cards.map(escapeFields).forEach(item => {
         if (item.itemType === 'mufti') {
             html += `
                 <div class="col-12 col-md-6 col-xl-4 live-user-card-col" data-role="mufti">

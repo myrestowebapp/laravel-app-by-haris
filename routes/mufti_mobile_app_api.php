@@ -16,14 +16,14 @@ use Illuminate\Support\Facades\Route;
 
 Route::prefix('mufti')->group(function () {
     // Single-Method OTP Authentication
-    Route::post('/send-otp', [MuftiAuthApiController::class, 'sendOtp']);
-    Route::post('/verify-otp', [MuftiAuthApiController::class, 'verifyOtp']);
+    Route::post('/send-otp', [MuftiAuthApiController::class, 'sendOtp'])->middleware('throttle:auth');
+    Route::post('/verify-otp', [MuftiAuthApiController::class, 'verifyOtp'])->middleware('throttle:auth');
 
     // Legacy Password Login
-    Route::post('/login', [MuftiAuthApiController::class, 'login']);
+    Route::post('/login', [MuftiAuthApiController::class, 'login'])->middleware('throttle:auth');
 
     // Protected Scholar Routes
-    Route::middleware('auth:sanctum')->group(function () {
+    Route::middleware(['auth:sanctum', 'mufti.api'])->group(function () {
         // Real-Time Incoming Assignment Call Check
         Route::get('/check-incoming-calls', [MuftiQuestionApiController::class, 'checkIncomingCalls']);
         Route::post('/questions/{id}/mark-opened', [MuftiQuestionApiController::class, 'markOpened']);

@@ -284,8 +284,6 @@
                 <div class="query-text-body {{ $langClass }}">
                     @if($question->formatted_body)
                         {!! $question->formatted_body !!}
-                    @elseif(str_contains($rawBody, '<p') || str_contains($rawBody, '<div') || str_contains($rawBody, '<br'))
-                        {!! $rawBody !!}
                     @else
                         {!! nl2br(e($rawBody)) !!}
                     @endif

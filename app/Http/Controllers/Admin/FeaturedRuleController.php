@@ -35,7 +35,7 @@ class FeaturedRuleController extends Controller
     {
         $categories = Category::whereNull('parent_id')->get();
         $madhabs    = Madhab::all();
-        $fatwas     = QuestionAndAnswer::where('status', 'published')->latest('published_at')->take(50)->get();
+        $fatwas     = QuestionAndAnswer::with(['madhab', 'category'])->where('status', 'published')->latest('published_at')->take(50)->get();
         return view('admin.featured-rules.create', compact('categories', 'madhabs', 'fatwas'));
     }
 
@@ -70,7 +70,7 @@ class FeaturedRuleController extends Controller
     {
         $categories = Category::whereNull('parent_id')->get();
         $madhabs    = Madhab::all();
-        $fatwas     = QuestionAndAnswer::where('status', 'published')->latest('published_at')->take(50)->get();
+        $fatwas     = QuestionAndAnswer::with(['madhab', 'category'])->where('status', 'published')->latest('published_at')->take(50)->get();
         return view('admin.featured-rules.edit', compact('featuredRule', 'categories', 'madhabs', 'fatwas'));
     }
 

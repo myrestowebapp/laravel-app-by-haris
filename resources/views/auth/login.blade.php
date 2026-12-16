@@ -840,6 +840,8 @@ document.addEventListener('DOMContentLoaded', function() {
             if (data.exists) {
                 currentUser = data;
                 showChooseMethodStep(data);
+            } else if (data.exists === undefined) {
+                showAlert('danger', data.message || 'Unable to check account. Please try again.');
             } else {
                 const param = loginId.includes('@') ? ('email=' + encodeURIComponent(loginId)) : ('mobile=' + encodeURIComponent(loginId));
                 window.location.href = '{{ route("register") }}?' + param + '&login_id=' + encodeURIComponent(loginId);
@@ -852,16 +854,19 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
 
+    @include('partials.js-escape-fields')
+
     function showChooseMethodStep(user) {
+        const safe = escapeFields(user);
         hideAlert();
         stepIdentify.classList.add('d-none');
         stepOtp.classList.add('d-none');
         stepChooseMethod.classList.remove('d-none');
 
         if (user.avatar) {
-            userAvatarContainer.innerHTML = `<img src="${user.avatar}" alt="${user.name}" class="user-avatar-preview">`;
+            userAvatarContainer.innerHTML = `<img src="${safe.avatar}" alt="${safe.name}" class="user-avatar-preview">`;
         } else {
-            userAvatarContainer.innerHTML = `<div class="user-avatar-initial">${user.initial || 'U'}</div>`;
+            userAvatarContainer.innerHTML = `<div class="user-avatar-initial">${safe.initial || 'U'}</div>`;
         }
 
         userDisplayName.textContent = user.name;

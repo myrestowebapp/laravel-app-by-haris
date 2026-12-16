@@ -335,7 +335,7 @@
                         <span>Full Question In Detail</span>
                         <span class="text-danger">*</span>
                     </label>
-                    <div id="editor-container">{!! old('body') !!}</div>
+                    <div id="editor-container">{!! \App\Services\Mail\EmailContentSanitizer::sanitizeForWeb(old('body')) !!}</div>
                     <input type="hidden" name="body" id="body-input" value="{{ old('body') }}">
                     <div class="form-text text-muted small mt-1">Provide necessary background context clearly. You may type in Malayalam, English, Arabic, or Urdu.</div>
                     @error('body')<div class="text-danger small mt-1 fw-bold">{{ $message }}</div>@enderror
@@ -445,6 +445,8 @@
         fileInput.value = '';
     });
 
+    @include('partials.js-escape-fields')
+
     function uploadFile(file) {
         activeUploads++;
         updateSubmitButton();
@@ -456,7 +458,7 @@
         item.innerHTML = `
             <div class="d-flex align-items-center gap-2 overflow-hidden pe-2">
                 <i class="bi bi-file-earmark-text-fill text-primary fs-5"></i>
-                <span class="text-truncate fw-semibold small text-dark">${file.name}</span>
+                <span class="text-truncate fw-semibold small text-dark">${escapeFields(file.name)}</span>
             </div>
             <span class="upload-status text-primary small d-flex align-items-center gap-1">
                 <span class="spinner-border spinner-border-sm"></span>

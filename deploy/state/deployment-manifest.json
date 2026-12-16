@@ -35,10 +35,10 @@
     "status": "DEPLOYED"
   },
   "app/Http/Controllers/Admin/DashboardController.php": {
-    "hash": "8992b15f5b3c585f7215d73184451ac6a35850fc60b05f4dc6904dc5acf7a183",
-    "size": 25157,
-    "deployment_id": "DEP-20261129-222038",
-    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "hash": "2804c60e5c6b7c32174b0690e4ce5dc3b752e170b9015341641c6d28701a373b",
+    "size": 25171,
+    "deployment_id": "DEP-20261216-080919",
+    "deployed_at": "2026-12-16T02:43:34.910Z",
     "status": "DEPLOYED"
   },
   "app/Http/Controllers/Admin/FatwaCorrectionController.php": {
@@ -49,10 +49,10 @@
     "status": "DEPLOYED"
   },
   "app/Http/Controllers/Admin/FeaturedRuleController.php": {
-    "hash": "fac1a00c2108dd3ed2d7f5f0dc26ce66e38970806e95f7a98e7d252edf8a7780",
-    "size": 4759,
-    "deployment_id": "DEP-20261129-222038",
-    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "hash": "a926646006f2acc69a6838681434ae3920a8cf390d705cbe1062b9e0f11fc129",
+    "size": 4819,
+    "deployment_id": "DEP-20261216-080919",
+    "deployed_at": "2026-12-16T02:43:34.910Z",
     "status": "DEPLOYED"
   },
   "app/Http/Controllers/Admin/ImportOldFatwaController.php": {
@@ -84,10 +84,10 @@
     "status": "DEPLOYED"
   },
   "app/Http/Controllers/Admin/QuestionAdminController.php": {
-    "hash": "0140c3f841538b652c2a1604c8f3ae371f02e19c42f7c1aa54c45e8034dd55c5",
-    "size": 44434,
-    "deployment_id": "DEP-20261202-150311",
-    "deployed_at": "2026-12-02T09:34:24.483Z",
+    "hash": "caa80aa6db351379a4a6734e5149b4d8ddc99c5960b611b02d1dfe0a7b2491ec",
+    "size": 44603,
+    "deployment_id": "DEP-20261216-080919",
+    "deployed_at": "2026-12-16T02:43:34.910Z",
     "status": "DEPLOYED"
   },
   "app/Http/Controllers/Admin/QuestionerController.php": {
@@ -126,10 +126,10 @@
     "status": "DEPLOYED"
   },
   "app/Http/Controllers/Api/Mufti/MuftiAuthApiController.php": {
-    "hash": "06d2dcf68ca3562e24a139865459e5412905704b6cc4170a16fe6ce662641891",
-    "size": 10398,
-    "deployment_id": "DEP-20261129-222038",
-    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "hash": "3db2611a719e82ed3b2ac046fc96417a182a5a06679613d04958d457301fa20f",
+    "size": 11101,
+    "deployment_id": "DEP-20261216-080919",
+    "deployed_at": "2026-12-16T02:43:34.910Z",
     "status": "DEPLOYED"
   },
   "app/Http/Controllers/Api/Mufti/MuftiDashboardApiController.php": {
@@ -147,10 +147,10 @@
     "status": "DEPLOYED"
   },
   "app/Http/Controllers/Api/Mufti/MuftiQuestionApiController.php": {
-    "hash": "3da3c5ed8e8bde52fa6c91b5761195fd6257862b10143e1668cac450c4a57342",
-    "size": 11854,
-    "deployment_id": "DEP-20261129-222038",
-    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "hash": "a72057dd62e8696a93fde65d1eb2a3d56843e53ad5aed20e308e56089546770f",
+    "size": 13714,
+    "deployment_id": "DEP-20261216-080919",
+    "deployed_at": "2026-12-16T02:43:34.910Z",
     "status": "DEPLOYED"
   },
   "app/Http/Controllers/Api/Mufti/MuftiReportApiController.php": {
@@ -175,31 +175,31 @@
     "status": "DEPLOYED"
   },
   "app/Http/Controllers/Auth/ForgotPasswordController.php": {
-    "hash": "8a2147bc6dd4f3911ae0894efda4ccf0779f66219aa503c0c257362e813e57aa",
-    "size": 2931,
-    "deployment_id": "DEP-20261129-222038",
-    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "hash": "5055bf7c69c1f03478f60a8997d481a87760a1a1f7946b583596038bfc9e5a58",
+    "size": 3022,
+    "deployment_id": "DEP-20261216-080919",
+    "deployed_at": "2026-12-16T02:43:34.910Z",
     "status": "DEPLOYED"
   },
   "app/Http/Controllers/Auth/GoogleController.php": {
-    "hash": "c0c7c5b2c2b569c668e25d9bd1b38a852c9d64a07efed9ab0e44a796651c0dda",
-    "size": 10832,
-    "deployment_id": "DEP-20261129-222038",
-    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "hash": "16947a0a5f2c177ae45525ba4bfaae7b914703da08372e5be3fcb56e09a8bfa3",
+    "size": 12446,
+    "deployment_id": "DEP-20261216-080919",
+    "deployed_at": "2026-12-16T02:43:34.910Z",
     "status": "DEPLOYED"
   },
   "app/Http/Controllers/Auth/LoginController.php": {
-    "hash": "4c62d1d4e71a3b9c9854ec596b0032e48056ea7f4953ebf189c7e380e823573c",
-    "size": 10821,
-    "deployment_id": "DEP-20261129-222038",
-    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "hash": "c33ce1871677b77004155e80b1008d3fd7c1baec1b14813899eeef3ded1de48a",
+    "size": 12782,
+    "deployment_id": "DEP-20261216-080919",
+    "deployed_at": "2026-12-16T02:43:34.910Z",
     "status": "DEPLOYED"
   },
   "app/Http/Controllers/Auth/OtpVerificationController.php": {
-    "hash": "2e3ec5df9386eb43b371d0a992a1af5854a0d8fb917b4b8b873b8c4006d0f8d8",
-    "size": 1803,
-    "deployment_id": "DEP-20261129-222038",
-    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "hash": "5db291b47269a475e90b460efdaf9a09af81aa163be380fd0b0c63bb8ad86a9d",
+    "size": 1878,
+    "deployment_id": "DEP-20261216-080919",
+    "deployed_at": "2026-12-16T02:43:34.910Z",
     "status": "DEPLOYED"
   },
   "app/Http/Controllers/Auth/ProfileController.php": {
@@ -210,10 +210,10 @@
     "status": "DEPLOYED"
   },
   "app/Http/Controllers/Auth/RegisterController.php": {
-    "hash": "fa4b34011f8a6460f3f19c49fe4925f078cfff4d47060cffddc1b5855d18f29b",
-    "size": 3232,
-    "deployment_id": "DEP-20261129-222038",
-    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "hash": "6926d52d7d1290fb6a82e7d05bac05b5be80ca44427d47898a36be483e1f32db",
+    "size": 3201,
+    "deployment_id": "DEP-20261216-080919",
+    "deployed_at": "2026-12-16T02:43:34.910Z",
     "status": "DEPLOYED"
   },
   "app/Http/Controllers/Controller.php": {
@@ -245,24 +245,24 @@
     "status": "DEPLOYED"
   },
   "app/Http/Controllers/Mufti/MuftiController.php": {
-    "hash": "c8ca9f433200f06f80df7910a42008bdd2bf8720bb9d9742e1c0a0253a3967f9",
-    "size": 32317,
-    "deployment_id": "DEP-20261129-222038",
-    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "hash": "323aedfd979a650c00d505aec918ea619c7e0fc8843231a07bcb93f1fbad8a39",
+    "size": 32411,
+    "deployment_id": "DEP-20261216-080919",
+    "deployed_at": "2026-12-16T02:43:34.910Z",
     "status": "DEPLOYED"
   },
   "app/Http/Controllers/QuestionController.php": {
-    "hash": "487cb8b4c1ec0f3214b06dab461d1f0072c00ec5aafdcb25df95057b1c583001",
-    "size": 7764,
-    "deployment_id": "DEP-20261129-222038",
-    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "hash": "8d0bdd71a298814577ba440fb088d4f8358a2effdf3d30bf406f9da8f9e77265",
+    "size": 7947,
+    "deployment_id": "DEP-20261216-080919",
+    "deployed_at": "2026-12-16T02:43:34.910Z",
     "status": "DEPLOYED"
   },
   "app/Http/Controllers/QuestionFileController.php": {
-    "hash": "38a6422b511dc80c4f70e488a16678355684aff8c0074fa639efa772bf3dd94a",
-    "size": 1754,
-    "deployment_id": "DEP-20261129-222038",
-    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "hash": "1abb767800d8d155226fdd160535b439aa1f7e6d6ce842a3d98be53a205a4dc1",
+    "size": 2391,
+    "deployment_id": "DEP-20261216-080919",
+    "deployed_at": "2026-12-16T02:43:34.910Z",
     "status": "DEPLOYED"
   },
   "app/Http/Controllers/SeoAndAiController.php": {
@@ -280,10 +280,10 @@
     "status": "DEPLOYED"
   },
   "app/Http/Controllers/User/UserDashboardController.php": {
-    "hash": "ef42427a677691c06009be7bf8a7a692ac3dca91bb02fdf9c49ab7fd6e1760fb",
-    "size": 6551,
-    "deployment_id": "DEP-20261129-222038",
-    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "hash": "5c4982f27a65f3b7779254cbe49e3d28057e131f554745dd0f31461c098ac664",
+    "size": 6654,
+    "deployment_id": "DEP-20261216-080919",
+    "deployed_at": "2026-12-16T02:43:34.910Z",
     "status": "DEPLOYED"
   },
   "app/Http/Middleware/EnsureDiagnosticAuthenticated.php": {
@@ -308,24 +308,24 @@
     "status": "DEPLOYED"
   },
   "app/Http/Middleware/RecordApiTelemetry.php": {
-    "hash": "bb029f0563f93e8f1f855ff08f61f6a714839e1b0e2b9f20a8f7f24843e18bd1",
-    "size": 4599,
-    "deployment_id": "DEP-20261129-222038",
-    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "hash": "cf1d41387ecab36517a426ed9a0de3bfc9ba2bd0a8343bf17e865974cf024017",
+    "size": 4625,
+    "deployment_id": "DEP-20261216-080919",
+    "deployed_at": "2026-12-16T02:43:34.910Z",
     "status": "DEPLOYED"
   },
   "app/Http/Middleware/RoleMiddleware.php": {
-    "hash": "10bf75d2cf8dcfaae5af223395f99276c9defb88f4eb20291f276987c2909f41",
-    "size": 1941,
-    "deployment_id": "DEP-20261129-222038",
-    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "hash": "7e0cd41a947036f882ab2755b16c9a7791b551b95e8a9687940364ee4cc0f046",
+    "size": 2533,
+    "deployment_id": "DEP-20261216-080919",
+    "deployed_at": "2026-12-16T02:43:34.910Z",
     "status": "DEPLOYED"
   },
   "app/Http/Middleware/TrackVisitor.php": {
-    "hash": "244c10d74f9022b7afff9d570d599f48caf7d28e54fa46d350281514b1117811",
-    "size": 2532,
-    "deployment_id": "DEP-20261129-222038",
-    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "hash": "e68933078fdb5102f4f08d4660ab223f122494911e32310433c4251a27679673",
+    "size": 2852,
+    "deployment_id": "DEP-20261216-080919",
+    "deployed_at": "2026-12-16T02:43:34.910Z",
     "status": "DEPLOYED"
   },
   "app/Mail/AnswerSubmittedMail.php": {
@@ -469,17 +469,17 @@
     "status": "DEPLOYED"
   },
   "app/Models/PortalVisitorLog.php": {
-    "hash": "d0bfe2a53dc0d70b50c0ec5830be43d7a2087d8a4f2a163e970fe17df6652122",
-    "size": 5520,
-    "deployment_id": "DEP-20261129-222038",
-    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "hash": "bf0ffd275ab5fce2c4d71bcc774ec1af564d913988e104de282c22578d531827",
+    "size": 5744,
+    "deployment_id": "DEP-20261216-080919",
+    "deployed_at": "2026-12-16T02:43:34.910Z",
     "status": "DEPLOYED"
   },
   "app/Models/QuestionAndAnswer.php": {
-    "hash": "d7ca210d8bf482e074c0dd5591340938ce7a4600b9a9440ca56e3119f59c7019",
-    "size": 13223,
-    "deployment_id": "DEP-20261130-071654",
-    "deployed_at": "2026-11-30T01:47:33.558Z",
+    "hash": "3366779cbcc2a94439cd957010ce609663656245d68441da627b365e25241bc0",
+    "size": 13476,
+    "deployment_id": "DEP-20261216-080919",
+    "deployed_at": "2026-12-16T02:43:34.910Z",
     "status": "DEPLOYED"
   },
   "app/Models/QuestionFile.php": {
@@ -539,10 +539,10 @@
     "status": "DEPLOYED"
   },
   "app/Models/User.php": {
-    "hash": "6465bcbcb98ea37ca27d003704612762ac84277b16bf3a8c97cdd0804df55efd",
-    "size": 3653,
-    "deployment_id": "DEP-20261129-222038",
-    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "hash": "e9047207e19fee522b06ba761962d47864bf726305e4d25057174bc943b16de8",
+    "size": 4203,
+    "deployment_id": "DEP-20261216-080919",
+    "deployed_at": "2026-12-16T02:43:34.910Z",
     "status": "DEPLOYED"
   },
   "app/Models/UserActivityLog.php": {
@@ -560,10 +560,10 @@
     "status": "DEPLOYED"
   },
   "app/Providers/AppServiceProvider.php": {
-    "hash": "92264a1748254a7b52bb1c865a27ced05af216bb6100a20dd40c185bf1ce6e5a",
-    "size": 13929,
-    "deployment_id": "DEP-20261129-222038",
-    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "hash": "c168d5f5b733e68b13add6a4c73aac38cc20329b86de99ea961b3955b071c5a0",
+    "size": 15160,
+    "deployment_id": "DEP-20261216-080919",
+    "deployed_at": "2026-12-16T02:43:34.910Z",
     "status": "DEPLOYED"
   },
   "app/Services/FatwaAnswerSheetService.php": {
@@ -602,10 +602,10 @@
     "status": "DEPLOYED"
   },
   "app/Services/Mail/EmailContentSanitizer.php": {
-    "hash": "903567e02dbf87bd43b1db25476f8ece94e65e518ae6285e870b2ea8317bd1c8",
-    "size": 10977,
-    "deployment_id": "DEP-20261129-222038",
-    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "hash": "bae22f23081123c9ee8baed9613f7aaa3c6245154808998861ec9a46dcead21f",
+    "size": 12467,
+    "deployment_id": "DEP-20261216-080919",
+    "deployed_at": "2026-12-16T02:43:34.910Z",
     "status": "DEPLOYED"
   },
   "app/Services/QrCodeService.php": {
@@ -644,10 +644,10 @@
     "status": "DEPLOYED"
   },
   "bootstrap/app.php": {
-    "hash": "9ec99da350d24ace2c1b06bea16d73bc931e68c669cfb052ccba988a3658db5a",
-    "size": 1977,
-    "deployment_id": "DEP-20261129-222038",
-    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "hash": "c8a9ecbea62fc1d30b8cc9e4dc28105e9891437ec5fa625bd3550d7701cbc003",
+    "size": 2063,
+    "deployment_id": "DEP-20261216-080919",
+    "deployed_at": "2026-12-16T02:43:34.910Z",
     "status": "DEPLOYED"
   },
   "bootstrap/cache/.gitignore": {
@@ -693,10 +693,10 @@
     "status": "DEPLOYED"
   },
   "config/cache.php": {
-    "hash": "a2958cfdbba0f66bd84b71834c214a208ee852554a4c48c9a2b1c859239faf85",
-    "size": 3800,
-    "deployment_id": "DEP-20261129-222038",
-    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "hash": "8e89b04d72e632a6f0e0e4d0a07863ea8c05e6dc99ab85ce64838ad3563698d5",
+    "size": 4252,
+    "deployment_id": "DEP-20261216-080919",
+    "deployed_at": "2026-12-16T02:43:34.910Z",
     "status": "DEPLOYED"
   },
   "config/database.php": {
@@ -945,10 +945,10 @@
     "status": "DEPLOYED"
   },
   "public/.htaccess": {
-    "hash": "8e40a6564d92c561015972c63f7571b1d911c5dfa6de04048ad8c12e4b5d9727",
-    "size": 2460,
-    "deployment_id": "DEP-20261129-222038",
-    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "hash": "73397d29cd885ce9f179eee58f9eeb2fa47167223459a7ec97d413c8bab590db",
+    "size": 2852,
+    "deployment_id": "DEP-20261216-081627",
+    "deployed_at": "2026-12-16T02:46:34.913Z",
     "status": "DEPLOYED"
   },
   "public/app-logo.png": {
@@ -2030,10 +2030,10 @@
     "status": "DEPLOYED"
   },
   "resources/views/admin/analytics/visitors.blade.php": {
-    "hash": "6ad6c4fe73fdab455c29aa9ab7f891d0901742ebf04c06147697bbfe768d13f1",
-    "size": 67280,
-    "deployment_id": "DEP-20261129-222038",
-    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "hash": "09aaf4eb8cbcfa8bdb3e9f61e386a959202a922c9517170f3b196d5925ca74d9",
+    "size": 67377,
+    "deployment_id": "DEP-20261216-080919",
+    "deployed_at": "2026-12-16T02:43:34.910Z",
     "status": "DEPLOYED"
   },
   "resources/views/admin/categories/index.blade.php": {
@@ -2051,10 +2051,10 @@
     "status": "DEPLOYED"
   },
   "resources/views/admin/dashboard.blade.php": {
-    "hash": "c0e24db49e9ca563da8516bb9b48afbdd8598dbf548d86aea398b0d900023f2c",
-    "size": 85339,
-    "deployment_id": "DEP-20261129-222038",
-    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "hash": "2db8e63272af09c33b35cd3500fa578ba47c9fb3c49968d857fda52fd83a4969",
+    "size": 85396,
+    "deployment_id": "DEP-20261216-080919",
+    "deployed_at": "2026-12-16T02:43:34.910Z",
     "status": "DEPLOYED"
   },
   "resources/views/admin/fatwa-correction/index.blade.php": {
@@ -2065,17 +2065,17 @@
     "status": "DEPLOYED"
   },
   "resources/views/admin/fatwa-correction/show.blade.php": {
-    "hash": "b11e8fb050d25a25d247b776632641adff0d880a56f3de7700c5c0a872d73fd9",
-    "size": 36284,
-    "deployment_id": "DEP-20261129-222038",
-    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "hash": "cacd45ca39c58031ae504540f6bbff1c2a9c056d7a0439828ea0421533f14452",
+    "size": 36463,
+    "deployment_id": "DEP-20261216-080919",
+    "deployed_at": "2026-12-16T02:43:34.910Z",
     "status": "DEPLOYED"
   },
   "resources/views/admin/fatwas/export-pdf.blade.php": {
-    "hash": "cf1fdd92c89e9a3c83ffe2d9459a96e8cb656ddb49ff0a52a10b6a9a18dea459",
-    "size": 25225,
-    "deployment_id": "DEP-20261129-222038",
-    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "hash": "6160c7f5799c7db6cc74b73c58017a172f23d925e6c2d62e8a3807dbf3c74576",
+    "size": 25213,
+    "deployment_id": "DEP-20261216-080919",
+    "deployed_at": "2026-12-16T02:43:34.910Z",
     "status": "DEPLOYED"
   },
   "resources/views/admin/fatwas/import-old.blade.php": {
@@ -2086,10 +2086,10 @@
     "status": "DEPLOYED"
   },
   "resources/views/admin/fatwas/verify.blade.php": {
-    "hash": "f7dcb543d84ea6572dad92bf2d3059cd4c1c8023f45c559011a709e5eb1c3ad0",
-    "size": 16901,
-    "deployment_id": "DEP-20261129-222038",
-    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "hash": "5ddfa58e4c86ee50e49ee6560cfbbcdcccb7646b5501bd101c8e945f939bdde8",
+    "size": 16906,
+    "deployment_id": "DEP-20261216-080919",
+    "deployed_at": "2026-12-16T02:43:34.910Z",
     "status": "DEPLOYED"
   },
   "resources/views/admin/featured-rules/create.blade.php": {
@@ -2184,24 +2184,24 @@
     "status": "DEPLOYED"
   },
   "resources/views/admin/questions/accept.blade.php": {
-    "hash": "12d8799df367e8043b842ab5c83a73212c42c6eafd2f60ce869d72272fbf2a0b",
-    "size": 23835,
-    "deployment_id": "DEP-20261202-150311",
-    "deployed_at": "2026-12-02T09:34:24.483Z",
+    "hash": "a2505aa88b59bcf22d4d2eec1bdd44a118f7499224610908ca9dc062f8531081",
+    "size": 23840,
+    "deployment_id": "DEP-20261216-080919",
+    "deployed_at": "2026-12-16T02:43:34.910Z",
     "status": "DEPLOYED"
   },
   "resources/views/admin/questions/answer-sheet-pdf.blade.php": {
-    "hash": "b468cd7eff3ef8cdeef70349f36141f6cb65ee6a1f760bacb53c2b77d6a0429e",
-    "size": 17254,
-    "deployment_id": "DEP-20261202-150311",
-    "deployed_at": "2026-12-02T09:34:24.483Z",
+    "hash": "027c2b3ce7643641e9c53ddc36984a3a9d8f65443bcf3ab93f1d3be855e42373",
+    "size": 17312,
+    "deployment_id": "DEP-20261216-080919",
+    "deployed_at": "2026-12-16T02:43:34.910Z",
     "status": "DEPLOYED"
   },
   "resources/views/admin/questions/answer.blade.php": {
-    "hash": "33820db9cb0fc64d9e72977d3e15c9ea5d5950cd2dbaf95752ef13eeb576042e",
-    "size": 57768,
-    "deployment_id": "DEP-20261129-222038",
-    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "hash": "3db8f3bb039b645b9e13d8a6099d8648531275e02b1600137e46311498f2b502",
+    "size": 57773,
+    "deployment_id": "DEP-20261216-080919",
+    "deployed_at": "2026-12-16T02:43:34.910Z",
     "status": "DEPLOYED"
   },
   "resources/views/admin/questions/history.blade.php": {
@@ -2219,10 +2219,10 @@
     "status": "DEPLOYED"
   },
   "resources/views/admin/questions/show.blade.php": {
-    "hash": "dfd95cb3e6c6ad54ddd27752f7d74f0a9c1434da6e1d860e3ab4ad7e1d5c0e55",
-    "size": 64278,
-    "deployment_id": "DEP-20261202-150311",
-    "deployed_at": "2026-12-02T09:34:24.483Z",
+    "hash": "05060a1a3c647b3135431040272db7825309f5b3f9b5584d39929b5d040ddd1e",
+    "size": 64281,
+    "deployment_id": "DEP-20261216-080919",
+    "deployed_at": "2026-12-16T02:43:34.910Z",
     "status": "DEPLOYED"
   },
   "resources/views/admin/reports/index.blade.php": {
@@ -2254,10 +2254,10 @@
     "status": "DEPLOYED"
   },
   "resources/views/admin/user-logs/index.blade.php": {
-    "hash": "ec5d11fdb6133a5b02d3a8f685f65450c00fe76065f07c0ec5823c75ffd022b3",
-    "size": 45852,
-    "deployment_id": "DEP-20261130-081821",
-    "deployed_at": "2026-11-30T02:48:30.500Z",
+    "hash": "f34c3cb6988644ba0939dca5e482751f27c89c37820bdd3dcf99091612f2a0b3",
+    "size": 45985,
+    "deployment_id": "DEP-20261216-080919",
+    "deployed_at": "2026-12-16T02:43:34.910Z",
     "status": "DEPLOYED"
   },
   "resources/views/admin/user-logs/partials/table-unified.blade.php": {
@@ -2275,10 +2275,10 @@
     "status": "DEPLOYED"
   },
   "resources/views/ask-question.blade.php": {
-    "hash": "ccf6e1e971e1bfd598cd58ed7bd617bd9738c68e7b8f1a98bf82d7f6b15db20a",
-    "size": 22014,
-    "deployment_id": "DEP-20261129-222038",
-    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "hash": "c598eb8979c266229b6fb9c11fcf79198ba966a0777c1de140b5524b27e970c1",
+    "size": 22129,
+    "deployment_id": "DEP-20261216-080919",
+    "deployed_at": "2026-12-16T02:43:34.910Z",
     "status": "DEPLOYED"
   },
   "resources/views/auth/forgot-password.blade.php": {
@@ -2289,10 +2289,10 @@
     "status": "DEPLOYED"
   },
   "resources/views/auth/login.blade.php": {
-    "hash": "ff56e0af241f58596ac65ad66f1eb9c6f89d67a1a057a6183552c0332fb722da",
-    "size": 49202,
-    "deployment_id": "DEP-20261129-222038",
-    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "hash": "3c4a9b37dcb96a951d500d679e3f0f6aa310396b830754077c435e4af2146efb",
+    "size": 49437,
+    "deployment_id": "DEP-20261216-080919",
+    "deployed_at": "2026-12-16T02:43:34.910Z",
     "status": "DEPLOYED"
   },
   "resources/views/auth/profile-complete.blade.php": {
@@ -2499,10 +2499,10 @@
     "status": "DEPLOYED"
   },
   "resources/views/fatwa-show.blade.php": {
-    "hash": "ddb860e1f890b42eb1f24472a8e2421c2f449dfc5ce4da1f2a318d5e291032a7",
-    "size": 63191,
-    "deployment_id": "DEP-20261129-222038",
-    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "hash": "fcdd68d40b73deb3735f749225d344c6fafb8ced73b499c9ee250b2853f1850b",
+    "size": 63251,
+    "deployment_id": "DEP-20261216-080919",
+    "deployed_at": "2026-12-16T02:43:34.910Z",
     "status": "DEPLOYED"
   },
   "resources/views/home.blade.php": {
@@ -2534,10 +2534,10 @@
     "status": "DEPLOYED"
   },
   "resources/views/layouts/public.blade.php": {
-    "hash": "d1405ab5c05674f6e56707346e94455103a44b1eab3d398e276e5d6b5991ece1",
-    "size": 44703,
-    "deployment_id": "DEP-20261202-154605",
-    "deployed_at": "2026-12-02T10:16:44.599Z",
+    "hash": "a735a632caaac8c5d799a63913e82e11b19f6f83c00b4d02f80647ce50a89ac0",
+    "size": 44718,
+    "deployment_id": "DEP-20261216-080919",
+    "deployed_at": "2026-12-16T02:43:34.910Z",
     "status": "DEPLOYED"
   },
   "resources/views/mufti/dashboard.blade.php": {
@@ -2555,10 +2555,10 @@
     "status": "DEPLOYED"
   },
   "resources/views/mufti/questions/answer.blade.php": {
-    "hash": "8d029cb5d08aa5874e115877e0557a981a557fb56122b45b9500c70727e18ea7",
-    "size": 22338,
-    "deployment_id": "DEP-20261202-150311",
-    "deployed_at": "2026-12-02T09:34:24.483Z",
+    "hash": "fc0402254beb1b3622f1544189e19ec01e3e8eccbbb6b0ac478467f551a75196",
+    "size": 22343,
+    "deployment_id": "DEP-20261216-080919",
+    "deployed_at": "2026-12-16T02:43:34.910Z",
     "status": "DEPLOYED"
   },
   "resources/views/mufti/questions/index.blade.php": {
@@ -2639,10 +2639,10 @@
     "status": "DEPLOYED"
   },
   "resources/views/system-health/dashboard.blade.php": {
-    "hash": "1b1de3154ff0d4dc70dddee716daac7de765b4896fcc72f2acf4c4fbacbe1435",
-    "size": 61897,
-    "deployment_id": "DEP-20261129-222038",
-    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "hash": "577f4b90b9bed289c517f1d54a2842af7cd18a4cfee6bad3ad3dd3d2fb8a91f2",
+    "size": 61972,
+    "deployment_id": "DEP-20261216-080919",
+    "deployed_at": "2026-12-16T02:43:34.910Z",
     "status": "DEPLOYED"
   },
   "resources/views/system-health/layout.blade.php": {
@@ -2674,10 +2674,10 @@
     "status": "DEPLOYED"
   },
   "resources/views/user/question.blade.php": {
-    "hash": "c4e6d138159a14a59bf2c1eba5cf3055bb5a697a803535cd89ed892d944d1fb0",
-    "size": 23830,
-    "deployment_id": "DEP-20261129-222038",
-    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "hash": "9a9f0422ec26be02bf53b8437d110d6324e670a6593adfac8edb13bd8d438b04",
+    "size": 23664,
+    "deployment_id": "DEP-20261216-080919",
+    "deployed_at": "2026-12-16T02:43:34.910Z",
     "status": "DEPLOYED"
   },
   "resources/views/user/settings.blade.php": {
@@ -2695,10 +2695,10 @@
     "status": "DEPLOYED"
   },
   "routes/api.php": {
-    "hash": "5d3561faf08dce2a94c0ec4b662a2e7be028248cf4bb28a3c76fe9106049e77a",
-    "size": 10582,
-    "deployment_id": "DEP-20261129-222038",
-    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "hash": "49322953c84c4f8c683a67517c6b6c1f55c40ebb895715a8e4228ccb5771f162",
+    "size": 11162,
+    "deployment_id": "DEP-20261216-080919",
+    "deployed_at": "2026-12-16T02:43:34.910Z",
     "status": "DEPLOYED"
   },
   "routes/console.php": {
@@ -2709,24 +2709,24 @@
     "status": "DEPLOYED"
   },
   "routes/mufti_mobile_app_api.php": {
-    "hash": "1fc1cb8fab6d9571080f8a3727082ab335dd125edc4ca654b6fd952743d5f988",
-    "size": 2280,
-    "deployment_id": "DEP-20261129-222038",
-    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "hash": "1fb1bc4d7f685789f17ea96af1ff11c90c3a305dfc072344315d440ccdd1913a",
+    "size": 2382,
+    "deployment_id": "DEP-20261216-080919",
+    "deployed_at": "2026-12-16T02:43:34.910Z",
     "status": "DEPLOYED"
   },
   "routes/user_mobile_app_api.php": {
-    "hash": "47f38571fb1abd80d44cb01531d120959411eca941225fd198192ca9d76dee48",
-    "size": 9404,
-    "deployment_id": "DEP-20261129-222038",
-    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "hash": "6cb20a9f64548356805fee359e51fb04d8d22bcbb0f02732413e16415e0b3d70",
+    "size": 10304,
+    "deployment_id": "DEP-20261216-080919",
+    "deployed_at": "2026-12-16T02:43:34.910Z",
     "status": "DEPLOYED"
   },
   "routes/web.php": {
-    "hash": "4b7b3e184d822a65dac83b844fa30be62bdf9ed96790bbe6db5b4c0f7a2a1176",
-    "size": 33462,
-    "deployment_id": "DEP-20261202-193615",
-    "deployed_at": "2026-12-02T14:07:31.751Z",
+    "hash": "089d9b8f746d205b6508f07d5a26877f73c7db35375a9c20f4f936d2d4d2ecd4",
+    "size": 33847,
+    "deployment_id": "DEP-20261216-080919",
+    "deployed_at": "2026-12-16T02:43:34.910Z",
     "status": "DEPLOYED"
   },
   "artisan": {
@@ -2744,10 +2744,10 @@
     "status": "DEPLOYED"
   },
   "composer.lock": {
-    "hash": "68daac5067569ba2cd8633ce394514bf9d1af5fde4d8549ed9d61559edaf4fe9",
-    "size": 346109,
-    "deployment_id": "DEP-20261202-150311",
-    "deployed_at": "2026-12-02T09:34:24.483Z",
+    "hash": "c511acb8bfb22f3a2ba3d07b6243b3d4f035c8d26bdc6765bd7dd363a28b2ffc",
+    "size": 354544,
+    "deployment_id": "DEP-20261216-080919",
+    "deployed_at": "2026-12-16T02:43:34.910Z",
     "status": "DEPLOYED"
   },
   "app/Http/Controllers/PortalChatController.php": {
@@ -6430,6 +6430,55 @@
     "size": 1131668,
     "deployment_id": "DEP-20261202-202816",
     "deployed_at": "2026-12-02T14:59:06.174Z",
+    "status": "DEPLOYED"
+  },
+  "app/Http/Middleware/EnsureMuftiApiAccess.php": {
+    "hash": "9cd39e1197c2c193f152d03e589460dc22a483c3d1269b2b6c0903f7c04d7b30",
+    "size": 1006,
+    "deployment_id": "DEP-20261216-080919",
+    "deployed_at": "2026-12-16T02:43:34.910Z",
+    "status": "DEPLOYED"
+  },
+  "app/Services/Auth/LoginThrottle.php": {
+    "hash": "5a296751ff90c6580ad19d95978c87781d7a2049d1cb22a13437109821127109",
+    "size": 2059,
+    "deployment_id": "DEP-20261216-080919",
+    "deployed_at": "2026-12-16T02:43:34.910Z",
+    "status": "DEPLOYED"
+  },
+  "app/Services/Auth/OtpService.php": {
+    "hash": "551902df9e0c75151b90f8b1e734018bc464be7ffb66e2847531456348edf2fe",
+    "size": 3255,
+    "deployment_id": "DEP-20261216-080919",
+    "deployed_at": "2026-12-16T02:43:34.910Z",
+    "status": "DEPLOYED"
+  },
+  "config/security.php": {
+    "hash": "bfaf40a43e8761f1fbc819f5947557d008496d3e5539ef0740ae364c126f467d",
+    "size": 952,
+    "deployment_id": "DEP-20261216-080919",
+    "deployed_at": "2026-12-16T02:43:34.910Z",
+    "status": "DEPLOYED"
+  },
+  "database/migrations/2026_12_16_000000_add_speed_indexes.php": {
+    "hash": "f23deabd6aeb003067c1a964a43f2c682cc58a1506953a6ff2512f6fe330fd56",
+    "size": 1435,
+    "deployment_id": "DEP-20261216-080919",
+    "deployed_at": "2026-12-16T02:43:34.910Z",
+    "status": "DEPLOYED"
+  },
+  "resources/views/partials/js-escape-fields.blade.php": {
+    "hash": "388d26c31fa8ef0d82af0832b32782537c053b0d38bf7d4788ede066dfec6343",
+    "size": 603,
+    "deployment_id": "DEP-20261216-080919",
+    "deployed_at": "2026-12-16T02:43:34.910Z",
+    "status": "DEPLOYED"
+  },
+  ".htaccess": {
+    "hash": "a477c953c28ddce794e2ccc3e71870db54b1080905cb94743a82bf402d57476f",
+    "size": 1024,
+    "deployment_id": "DEP-20261216-081627",
+    "deployed_at": "2026-12-16T02:46:34.913Z",
     "status": "DEPLOYED"
   }
 }

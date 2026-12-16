@@ -36,6 +36,17 @@ class EmailContentSanitizer
     ];
 
     /**
+     * Sanitize user-submitted HTML for display on web pages and in the mobile apps.
+     *
+     * Same allow-list as the emails, but the author's formatting is left as it is: no email
+     * typography is added and blank paragraphs are kept.
+     */
+    public static function sanitizeForWeb(?string $content): string
+    {
+        return self::clean($content, true);
+    }
+
+    /**
      * Sanitize user-submitted HTML for safe, beautifully formatted email rendering.
      *
      * Handles:
@@ -52,6 +63,11 @@ class EmailContentSanitizer
      */
     public static function sanitize(?string $content): string
     {
+        return self::clean($content, false);
+    }
+
+    protected static function clean(?string $content, bool $forWeb): string
+    {
         if ($content === null || trim($content) === '') {
             return '';
         }
@@ -65,6 +81,10 @@ class EmailContentSanitizer
 
         // Case B: If no known HTML tags exist, safely escape and convert newlines to paragraphs
         if (!preg_match('/<\/?(p|div|br|span|strong|b|em|i|u|s|strike|ul|ol|li|blockquote|h[1-6]|table|tbody|thead|tr|td|th|a|hr)\b/i', $raw)) {
+            if ($forWeb) {
+                return nl2br(htmlspecialchars($raw, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8', false));
+            }
+
             $lines = preg_split('/\r\n|\r|\n/', $raw);
             $paragraphs = [];
             foreach ($lines as $line) {
@@ -93,12 +113,16 @@ class EmailContentSanitizer
         }
 
         // Recursively clean DOM elements
-        self::cleanNode($body, $doc);
+        self::cleanNode($body, $doc, $forWeb);
 
         // Render cleaned children
         $cleanedHtml = '';
         foreach ($body->childNodes as $child) {
             $cleanedHtml .= $doc->saveHTML($child);
+        }
+
+        if ($forWeb) {
+            return trim($cleanedHtml);
         }
 
         // Case D: Compress multiple consecutive empty paragraphs (<p><br></p>) into a single spacer
@@ -114,7 +138,7 @@ class EmailContentSanitizer
     /**
      * Recursively clean a DOMNode, stripping unsafe tags and attributes.
      */
-    protected static function cleanNode(DOMNode $node, DOMDocument $doc): void
+    protected static function cleanNode(DOMNode $node, DOMDocument $doc, bool $forWeb = false): void
     {
         $children = [];
         foreach ($node->childNodes as $child) {
@@ -122,6 +146,12 @@ class EmailContentSanitizer
         }
 
         foreach ($children as $child) {
+            // Comments and processing instructions can hide markup that browsers parse differently
+            if (!in_array($child->nodeType, [XML_ELEMENT_NODE, XML_TEXT_NODE, XML_ENTITY_REF_NODE], true)) {
+                $node->removeChild($child);
+                continue;
+            }
+
             if ($child->nodeType === XML_ELEMENT_NODE) {
                 $tagName = strtolower($child->nodeName);
 
@@ -131,8 +161,9 @@ class EmailContentSanitizer
                     continue;
                 }
 
-                // If element is not in allowed tags, unwrap it (keep its child nodes)
+                // If element is not in allowed tags, unwrap it (keep its child nodes, cleaned first)
                 if (!in_array($tagName, self::$allowedTags, true)) {
+                    self::cleanNode($child, $doc, $forWeb);
                     while ($child->firstChild) {
                         $node->insertBefore($child->firstChild, $child);
                     }
@@ -175,6 +206,11 @@ class EmailContentSanitizer
                             }
                         }
 
+                        // Alignment and direction classes of the question editor
+                        if ($forWeb && $attrName === 'class' && preg_match('/^(ql-[a-z0-9-]+\s*)+$/i', $attrVal)) {
+                            continue;
+                        }
+
                         // Safe inline styles
                         if ($attrName === 'style') {
                             $safeStyle = self::cleanStyle($attrVal);
@@ -196,11 +232,13 @@ class EmailContentSanitizer
                 if ($tagName === 'a') {
                     $child->setAttribute('target', '_blank');
                     $child->setAttribute('rel', 'noopener noreferrer');
-                    $child->setAttribute('style', 'color: #1a7a4a; text-decoration: underline;');
+                    if (!$forWeb) {
+                        $child->setAttribute('style', 'color: #1a7a4a; text-decoration: underline;');
+                    }
                 }
 
                 // Ensure <p> has email-safe typography and automatic directionality
-                if ($tagName === 'p') {
+                if (!$forWeb && $tagName === 'p') {
                     $currStyle = $child->getAttribute('style');
                     $marginStyle = 'margin: 0 0 12px 0; line-height: 1.7;';
                     $child->setAttribute('style', $currStyle ? rtrim($currStyle, '; ') . '; ' . $marginStyle : $marginStyle);
@@ -209,11 +247,11 @@ class EmailContentSanitizer
                     }
                 }
 
-                if ($tagName === 'div' && !$child->hasAttribute('dir')) {
+                if (!$forWeb && $tagName === 'div' && !$child->hasAttribute('dir')) {
                     $child->setAttribute('dir', 'auto');
                 }
 
-                self::cleanNode($child, $doc);
+                self::cleanNode($child, $doc, $forWeb);
             }
         }
     }

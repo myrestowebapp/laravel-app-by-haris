@@ -383,7 +383,7 @@
                         <textarea name="question_body" 
                                   id="summernote-question" 
                                   class="form-control" 
-                                  placeholder="Original question text...">{{ old('question_body', $question->body) }}</textarea>
+                                  placeholder="Original question text...">{{ old('question_body', $question->safe_body) }}</textarea>
                     </div>
                 </div>
 

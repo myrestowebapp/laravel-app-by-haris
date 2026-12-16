@@ -25,6 +25,20 @@ class RoleMiddleware
         }
 
         $user = auth()->user();
+
+        // Also ends sessions that were open when an admin switched the account off
+        if ($user->isDeactivatedStaff()) {
+            if ($request->expectsJson() || $request->is('api/*')) {
+                return response()->json(['status' => 'error', 'message' => \App\Models\User::DEACTIVATED_MESSAGE], 403);
+            }
+
+            auth('web')->logout();
+            $request->session()->invalidate();
+            $request->session()->regenerateToken();
+
+            return redirect()->route('login')->withErrors(['login_id' => \App\Models\User::DEACTIVATED_MESSAGE]);
+        }
+
         $allowedRoles = explode('|', $role);
         $userRole = $user->role ? strtolower($user->role->name) : 'questioner';
 

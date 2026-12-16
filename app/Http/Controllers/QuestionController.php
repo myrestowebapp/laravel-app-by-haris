@@ -167,20 +167,24 @@ class QuestionController extends Controller
         // Email admin
         $admin = User::whereHas('role', fn($q) => $q->where('name', 'admin'))->first();
         if ($admin) {
-            try {
-                Mail::to($admin->email)->send(new \App\Mail\NewQuestionMail($question));
-            } catch (\Exception $e) {
-                \Log::error("Failed to send NewQuestionMail to admin: " . $e->getMessage());
-            }
+            defer(function () use ($admin, $question) {
+                try {
+                    Mail::to($admin->email)->send(new \App\Mail\NewQuestionMail($question));
+                } catch (\Exception $e) {
+                    \Log::error("Failed to send NewQuestionMail to admin: " . $e->getMessage());
+                }
+            });
         }
 
         // Email the user
         if ($user) {
-            try {
-                Mail::to($user->email)->send(new \App\Mail\UserQuestionSubmittedMail($question));
-            } catch (\Exception $e) {
-                \Log::error("Failed to send UserQuestionSubmittedMail to user: " . $e->getMessage());
-            }
+            defer(function () use ($user, $question) {
+                try {
+                    Mail::to($user->email)->send(new \App\Mail\UserQuestionSubmittedMail($question));
+                } catch (\Exception $e) {
+                    \Log::error("Failed to send UserQuestionSubmittedMail to user: " . $e->getMessage());
+                }
+            });
         }
 
         return $question;

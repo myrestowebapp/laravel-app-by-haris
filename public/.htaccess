@@ -5,6 +5,13 @@
 
     RewriteEngine On
 
+    # index.php is the only script that may run; old setup scripts and upload folders are closed
+    RewriteRule ^(database|seeders)(/|$) - [F,L]
+    # Administrators' identity photos (new ones are kept in storage/app/private)
+    RewriteRule ^uploads/audit(/|$) - [F,NC,L]
+    RewriteCond %{REQUEST_URI} !^(/public)?/index\.php [NC]
+    RewriteRule \.(php\d?|phtml|phar)$ - [F,NC,L]
+
     # Handle Authorization Header
     RewriteCond %{HTTP:Authorization} .
     RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]

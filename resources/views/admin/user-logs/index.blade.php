@@ -670,6 +670,8 @@ async function fetchLogsAjax(callback) {
     }
 }
 
+@include('partials.js-escape-fields')
+
 // Open Diagnostic Modal
 async function openLogInspectModal(logId, source = 'activity') {
     const modalEl = document.getElementById('logInspectModal');
@@ -688,7 +690,8 @@ async function openLogInspectModal(logId, source = 'activity') {
 
     try {
         const response = await fetch(`/admin/user-logs/${logId}?source=${encodeURIComponent(source)}`);
-        const log = await response.json();
+        const rawLog = await response.json();
+        const log = escapeFields(rawLog);
 
         const isFailed = log.status === 'failed';
         const statusBadge = isFailed
@@ -697,7 +700,7 @@ async function openLogInspectModal(logId, source = 'activity') {
 
         let contextHtml = '—';
         if (log.context_data && Object.keys(log.context_data).length > 0) {
-            contextHtml = `<pre class="bg-light p-3 rounded-3 text-2xs mb-0 font-monospace border" style="max-height: 180px; overflow-y: auto;">${JSON.stringify(log.context_data, null, 2)}</pre>`;
+            contextHtml = `<pre class="bg-light p-3 rounded-3 text-2xs mb-0 font-monospace border" style="max-height: 180px; overflow-y: auto;">${escapeFields(JSON.stringify(rawLog.context_data, null, 2))}</pre>`;
         }
 
         modalBody.innerHTML = `
@@ -761,7 +764,7 @@ async function openLogInspectModal(logId, source = 'activity') {
                 `;
             } else {
                 modalFooterExtra.innerHTML = `
-                    <button type="button" class="btn btn-sm btn-light border rounded-pill px-3 text-xs" onclick="quickFilterSearch('${log.user_email || log.ip_address}'); bootstrap.Modal.getInstance(document.getElementById('logInspectModal')).hide();">
+                    <button type="button" class="btn btn-sm btn-light border rounded-pill px-3 text-xs" data-search="${log.user_email || log.ip_address}" onclick="quickFilterSearch(this.dataset.search); bootstrap.Modal.getInstance(document.getElementById('logInspectModal')).hide();">
                         <i class="bi bi-search me-1"></i> Search Related Logs
                     </button>
                 `;

@@ -7,6 +7,9 @@ use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Schema;
+use Illuminate\Support\Facades\RateLimiter;
+use Illuminate\Cache\RateLimiting\Limit;
+use Illuminate\Http\Request;
 use App\Models\QuestionAndAnswer;
 use App\Models\Category;
 use App\Models\Madhab;
@@ -29,20 +32,41 @@ class AppServiceProvider extends ServiceProvider
     {
         Paginator::useBootstrapFive();
 
+        // One shared budget per IP address for every sign-in and OTP endpoint
+        RateLimiter::for('auth', fn (Request $request) => Limit::perMinute(
+            config('security.auth_requests_per_minute', 30)
+        )->by('auth|' . $request->ip()));
+
         // Centralized Cache Invalidation closure
         $clearCache = function () {
             Cache::flush();
         };
 
+        // A flush makes the next visitors wait while every list and total is calculated again, so it
+        // runs only when something shown from the cache changed: not for drafts, logins or OTP requests.
+        $clearCacheForQuestion = function (QuestionAndAnswer $question) {
+            if ($question->status === 'published' || $question->isDirty('status')) {
+                Cache::flush();
+            }
+        };
+        $clearCacheForUser = function (User $user) {
+            if ($user->hasRole('mufti') && $user->isDirty(['name', 'despl_name', 'avatar', 'is_active', 'role_id', 'madhab_id'])
+                || $user->isDirty('role_id') && $user->getOriginal('role_id')) {
+                Cache::flush();
+            }
+        };
+
         // Attach listeners to relevant models
-        QuestionAndAnswer::saved($clearCache);
+        QuestionAndAnswer::saved($clearCacheForQuestion);
         QuestionAndAnswer::deleted($clearCache);
         Category::saved($clearCache);
         Category::deleted($clearCache);
         Madhab::saved($clearCache);
         Madhab::deleted($clearCache);
-        User::saved($clearCache);
+        User::saved($clearCacheForUser);
         User::deleted($clearCache);
+        FatwaFeaturedRule::saved($clearCache);
+        FatwaFeaturedRule::deleted($clearCache);
 
         // Global View Composer for Admin Layout (Sidebar Telemetry Numbers)
         View::composer('layouts.admin', function ($view) {

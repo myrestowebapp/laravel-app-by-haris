@@ -5,8 +5,9 @@ namespace App\Http\Controllers\Api\Mufti;
 use App\Http\Controllers\Controller;
 use App\Models\User;
 use App\Mail\RegistrationOtpMail;
+use App\Services\Auth\LoginThrottle;
+use App\Services\Auth\OtpService;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Validator;
@@ -14,6 +15,15 @@ use Illuminate\Support\Facades\Log;
 
 class MuftiAuthApiController extends Controller
 {
+    public function __construct(private OtpService $otpService, private LoginThrottle $loginThrottle)
+    {
+    }
+
+    private function isMufti(User $user): bool
+    {
+        return $user->hasRole('mufti') || $user->can_check_approve == 1;
+    }
+
     /**
      * STEP 1: Send OTP to Mufti Email
      */
@@ -45,11 +55,7 @@ class MuftiAuthApiController extends Controller
         }
 
         // 2. Strict Role Enforcement: Only Mufti Role
-        $isMufti = $user->hasRole('mufti')
-            || ($user->role?->name && strtolower($user->role->name) === 'mufti')
-            || ($user->can_check_approve == 1);
-
-        if (!$isMufti) {
+        if (!$this->isMufti($user)) {
             return response()->json([
                 'status'  => 'error',
                 'success' => false,
@@ -67,14 +73,15 @@ class MuftiAuthApiController extends Controller
         }
 
         // 4. Generate 6-Digit Secure Numeric OTP
-        $otp = (string)rand(100000, 999999);
+        if ($wait = $this->otpService->secondsUntilResend($user)) {
+            return response()->json([
+                'status'  => 'error',
+                'success' => false,
+                'message' => OtpService::waitMessage($wait)
+            ], 429);
+        }
 
-        // Store OTP in database columns and cache for 15 minutes
-        $user->update([
-            'otp'            => $otp,
-            'otp_expires_at' => now()->addMinutes(15),
-        ]);
-        Cache::put('mufti_otp_' . $email, $otp, now()->addMinutes(15));
+        $otp = $this->otpService->issue($user);
 
         // 5. Send OTP via Email
         try {
@@ -147,25 +154,22 @@ class MuftiAuthApiController extends Controller
             ], 404);
         }
 
-        // Check OTP validity against DB and Cache
-        $cachedOtp = Cache::get('mufti_otp_' . $email);
-        $dbOtpMatch = ($user->otp == $submittedOtp && $user->otp_expires_at && $user->otp_expires_at > now());
-        $cacheOtpMatch = ($cachedOtp && (string)$cachedOtp === (string)$submittedOtp);
+        // A code requested on the website must not open the Scholar Portal for other roles
+        if (!$this->isMufti($user) || $user->is_active === false) {
+            return response()->json([
+                'status'  => 'error',
+                'success' => false,
+                'message' => 'Access restricted: Only active, verified Muftis can log in to the Scholar Portal.'
+            ], 403);
+        }
 
-        if (!$dbOtpMatch && !$cacheOtpMatch) {
+        if (!$this->otpService->verify($user, $submittedOtp)) {
             return response()->json([
                 'status'  => 'error',
                 'success' => false,
                 'message' => 'Invalid or expired verification code. Please check and try again.'
             ], 401);
         }
-
-        // Clear used OTP
-        $user->update([
-            'otp'            => null,
-            'otp_expires_at' => null,
-        ]);
-        Cache::forget('mufti_otp_' . $email);
 
         if (method_exists($user, 'recordLogin')) {
             $user->recordLogin();
@@ -205,7 +209,13 @@ class MuftiAuthApiController extends Controller
 
         $user = User::where('email', $request->email)->first();
 
+        if ($wait = $this->loginThrottle->blockedFor($user, $request->email, $request->ip())) {
+            return response()->json(['status' => 'error', 'message' => LoginThrottle::message($wait)], 429);
+        }
+
         if (!$user || !Hash::check($request->password, $user->password)) {
+            $this->loginThrottle->failed($user, $request->email, $request->ip());
+
             return response()->json([
                 'status'  => 'error',
                 'message' => 'Invalid official scholar credentials provided.'
@@ -218,6 +228,15 @@ class MuftiAuthApiController extends Controller
                 'message' => 'Your scholar account is currently deactivated. Please contact administration.'
             ], 403);
         }
+
+        if (!$this->isMufti($user)) {
+            return response()->json([
+                'status'  => 'error',
+                'message' => 'Access restricted: Only verified Muftis can log in to the Scholar Portal.'
+            ], 403);
+        }
+
+        $this->loginThrottle->succeeded($user, $request->email, $request->ip());
 
         $token = $user->createToken('mufti-mobile-token')->plainTextToken;
 

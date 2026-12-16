@@ -278,11 +278,13 @@ class QuestionAdminController extends Controller
             ]);
         }
 
-        try {
-            Mail::to($mufti->email)->send(new QuestionAssignedMail($question));
-        } catch (\Exception $e) {
-            // Fail silently if mail server is not configured
-        }
+        defer(function () use ($mufti, $question) {
+            try {
+                Mail::to($mufti->email)->send(new QuestionAssignedMail($question));
+            } catch (\Exception $e) {
+                // Fail silently if mail server is not configured
+            }
+        });
 
         return redirect()->route('admin.questions.show', $question)->with('success', 'Question assigned to ' . $mufti->name);
     }
@@ -526,11 +528,15 @@ class QuestionAdminController extends Controller
         ]);
 
         // Notify questioner
-        try {
-            Mail::to($question->user->email)->send(new FatwaPublishedMail($question));
-        } catch (\Exception $e) {
-            // Fail silently if mail server is not configured
-        }
+        defer(function () use ($question) {
+            try {
+                if ($question->user?->email) {
+                    Mail::to($question->user->email)->send(new FatwaPublishedMail($question));
+                }
+            } catch (\Exception $e) {
+                // Fail silently if mail server is not configured
+            }
+        });
 
         return redirect()->route('admin.questions.index')->with('success', $isPublic ? 'Fatwa published publicly to archive successfully!' : 'Fatwa published privately for questioner & shared-link recipients!');
     }
@@ -917,10 +923,7 @@ class QuestionAdminController extends Controller
         if ($request->filled('selfie_image')) {
             $selfiePath = $this->saveSelfieAuditImage($request->selfie_image, $qid, $user->id);
         } elseif ($request->hasFile('selfie_file')) {
-            $file = $request->file('selfie_file');
-            $filename = 'selfie_' . $qid . '_' . time() . '.' . $file->getClientOriginalExtension();
-            $file->move(public_path('uploads/audit/selfies'), $filename);
-            $selfiePath = 'uploads/audit/selfies/' . $filename;
+            $selfiePath = $this->storeSelfie($request->file('selfie_file')->get(), $qid, $user->id);
         }
 
         // Clean up references & drafts
@@ -983,21 +986,9 @@ class QuestionAdminController extends Controller
     {
         try {
             if (preg_match('/^data:image\/(\w+);base64,/', $base64Data, $type)) {
-                $data = substr($base64Data, strpos($base64Data, ',') + 1);
-                $type = strtolower($type[1]);
-                $data = base64_decode($data);
+                $data = base64_decode(substr($base64Data, strpos($base64Data, ',') + 1));
 
-                if ($data === false) return null;
-
-                $filename = 'selfie_q' . preg_replace('/[^A-Za-z0-9]/', '', $questionId) . '_u' . $userId . '_' . time() . '.' . $type;
-                $directory = public_path('uploads/audit/selfies');
-
-                if (!file_exists($directory)) {
-                    mkdir($directory, 0755, true);
-                }
-
-                file_put_contents($directory . '/' . $filename, $data);
-                return 'uploads/audit/selfies/' . $filename;
+                return $data === false ? null : $this->storeSelfie($data, $questionId, $userId);
             }
         } catch (\Exception $e) {
             \Log::error("Selfie save error: " . $e->getMessage());
@@ -1005,6 +996,19 @@ class QuestionAdminController extends Controller
         return null;
     }
 
+
+    /** Faces of administrators: kept in private storage, never in the public web folder */
+    private function storeSelfie(string $image, $questionId, $userId): ?string
+    {
+        $extension = ['image/jpeg' => 'jpg', 'image/png' => 'png', 'image/webp' => 'webp'][(new \finfo(FILEINFO_MIME_TYPE))->buffer($image)] ?? null;
+        if (!$extension) {
+            return null;
+        }
+
+        $path = 'audit/selfies/selfie_q' . preg_replace('/[^A-Za-z0-9]/', '', $questionId) . '_u' . $userId . '_' . time() . '.' . $extension;
+
+        return Storage::disk('local')->put($path, $image) ? $path : null;
+    }
 
     /** Helper to decode base64 cropped image and save to disk */
     private function saveCroppedImage($base64Data)
