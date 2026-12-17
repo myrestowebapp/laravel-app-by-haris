@@ -1306,5 +1306,24 @@
       "resources/views/layouts/public.blade.php"
     ],
     "failed_files": []
+  },
+  {
+    "deployment_id": "DEP-20261217-084416",
+    "timestamp": "2026-12-17 03:14:16",
+    "completed_at": "2026-12-17 03:14:30",
+    "duration_seconds": 14,
+    "type": "INCREMENTAL",
+    "status": "SUCCESS",
+    "server": "darulifta-live@2026",
+    "files_scanned": 920,
+    "files_changed": 2,
+    "files_uploaded": 2,
+    "files_failed": 0,
+    "backup": "E:\\code-from-haris\\darulifta-kauzariyya-NEW-2026\\laravel-app-by-haris\\deploy\\backups\\deployment-backup-2026-12-17-084420.zip",
+    "uploaded_files": [
+      "resources/views/auth/login.blade.php",
+      "resources/views/layouts/auth.blade.php"
+    ],
+    "failed_files": []
   }
 ]

@@ -1,5 +1,7 @@
 @extends('layouts.auth')
 @section('title', 'Join')
+@section('theme_color', '#F8F4F2')
+@section('status_bar_style', 'default')
 
 @php
     $portalStats = \App\Http\Controllers\Api\PublicStatsController::getStatsData();
@@ -9,13 +11,13 @@
 @push('styles')
 <style>
     :root {
-        --auth-bg: #080c14;
-        --auth-primary: #2563eb;
-        --auth-primary-hover: #1d4ed8;
-        --auth-gold: #f59e0b;
-        --auth-text-main: #f8fafc;
-        --auth-text-muted: #94a3b8;
-        --auth-border: rgba(255, 255, 255, 0.1);
+        --auth-bg: #F8F4F2;
+        --auth-primary: #295A75;
+        --auth-primary-hover: #1D4054;
+        --auth-gold: #856819;
+        --auth-text-main: #1a1a1a;
+        --auth-text-muted: #56646e;
+        --auth-border: #cdd8de;
     }
 
     html, body {
@@ -50,8 +52,8 @@
         background-size: cover;
         background-position: center;
         background-repeat: no-repeat;
-        opacity: 0.12;
-        filter: grayscale(35%) contrast(115%);
+        opacity: 0.06;
+        filter: grayscale(20%);
         pointer-events: none;
         z-index: 1;
     }
@@ -61,9 +63,9 @@
         position: absolute;
         inset: 0;
         background: 
-            radial-gradient(circle at 50% 12%, rgba(37, 99, 235, 0.22) 0%, transparent 55%),
-            radial-gradient(circle at 50% 88%, rgba(201, 168, 76, 0.1) 0%, transparent 45%),
-            radial-gradient(circle at 50% 50%, rgba(8, 12, 20, 0.72) 0%, #080c14 100%);
+            radial-gradient(circle at 50% 12%, rgba(41, 90, 117, 0.05) 0%, transparent 55%),
+            radial-gradient(circle at 50% 88%, rgba(201, 168, 76, 0.14) 0%, transparent 45%),
+            radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.94) 0%, rgba(248, 244, 242, 0.72) 100%);
         pointer-events: none;
         z-index: 1;
     }
@@ -102,7 +104,6 @@
         max-width: 280px;
         object-fit: contain;
         display: block;
-        filter: brightness(0) invert(1) drop-shadow(0 4px 18px rgba(0, 0, 0, 0.6));
     }
 
     /* ── Borderless Clean Form Container ── */
@@ -123,7 +124,7 @@
         font-size: 1.85rem;
         font-weight: 700;
         letter-spacing: -0.03em;
-        color: #ffffff;
+        color: var(--auth-primary-hover);
         margin-bottom: 0.4rem;
     }
 
@@ -137,8 +138,8 @@
 
     .glass-form-label {
         font-size: 0.82rem;
-        font-weight: 500;
-        color: #cbd5e1;
+        font-weight: 600;
+        color: #1D4054;
         margin-bottom: 0.45rem;
         display: block;
         letter-spacing: 0.01em;
@@ -146,26 +147,26 @@
 
     .glass-form-control {
         width: 100%;
-        background: rgba(255, 255, 255, 0.05) !important;
+        background: #ffffff !important;
         border: 1px solid var(--auth-border) !important;
         border-radius: 12px !important;
         padding: 0.85rem 1.15rem;
         font-size: 0.92rem;
         font-family: 'Inter', sans-serif;
         font-weight: 400;
-        color: #ffffff !important;
+        color: var(--auth-text-main) !important;
         transition: all 0.2s ease;
     }
 
     .glass-form-control:focus {
         outline: none !important;
-        background: rgba(255, 255, 255, 0.08) !important;
-        border-color: #3b82f6 !important;
-        box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.25) !important;
+        background: #ffffff !important;
+        border-color: var(--auth-primary) !important;
+        box-shadow: 0 0 0 3px rgba(41, 90, 117, 0.18) !important;
     }
 
     .glass-form-control::placeholder {
-        color: #64748b;
+        color: #6b7a84;
         font-size: 0.88rem;
     }
 
@@ -181,21 +182,21 @@
         border-radius: 12px;
         width: 100%;
         transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-        box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
+        box-shadow: 0 4px 14px rgba(41, 90, 117, 0.25);
     }
 
     .btn-auth-solid:hover, .btn-auth-solid:focus {
         background: var(--auth-primary-hover);
         color: #ffffff;
         transform: translateY(-1px);
-        box-shadow: 0 6px 20px rgba(37, 99, 235, 0.5);
+        box-shadow: 0 6px 20px rgba(41, 90, 117, 0.32);
     }
 
     .btn-auth-outline {
-        background: rgba(255, 255, 255, 0.04);
-        color: #e2e8f0;
+        background: #ffffff;
+        color: #1D4054;
         border: 1px solid var(--auth-border);
-        font-weight: 500;
+        font-weight: 600;
         font-size: 0.88rem;
         padding: 0.82rem 1.25rem;
         border-radius: 12px;
@@ -204,9 +205,9 @@
     }
 
     .btn-auth-outline:hover {
-        background: rgba(255, 255, 255, 0.08);
-        color: #ffffff;
-        border-color: rgba(255, 255, 255, 0.25);
+        background: #f1f6f8;
+        color: #1D4054;
+        border-color: #9fb6c2;
     }
 
     .divider-simbile {
@@ -220,24 +221,24 @@
     .divider-simbile::after {
         content: '';
         flex: 1;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        border-bottom: 1px solid #d5dee3;
     }
 
     .divider-simbile span {
         padding: 0 14px;
         font-size: 0.76rem;
         font-weight: 500;
-        color: #64748b;
+        color: #5f6e78;
         text-transform: uppercase;
         letter-spacing: 0.08em;
     }
 
     .btn-google-glass {
         width: 100%;
-        background: rgba(255, 255, 255, 0.04);
+        background: #ffffff;
         border: 1px solid var(--auth-border);
-        color: #f1f5f9;
-        font-weight: 500;
+        color: #1D4054;
+        font-weight: 600;
         font-size: 0.9rem;
         padding: 0.82rem 1.25rem;
         border-radius: 12px;
@@ -250,34 +251,34 @@
     }
 
     .btn-google-glass:hover {
-        background: rgba(255, 255, 255, 0.08);
-        border-color: rgba(255, 255, 255, 0.25);
-        color: #ffffff;
+        background: #f1f6f8;
+        border-color: #9fb6c2;
+        color: #1D4054;
         transform: translateY(-1px);
     }
 
     .glass-footer-text {
         font-size: 0.86rem;
-        color: #64748b;
+        color: #56646e;
         text-align: center;
         margin-top: 1.6rem;
         margin-bottom: 0;
     }
 
     .glass-footer-text a {
-        color: #93c5fd;
+        color: #295A75;
         font-weight: 500;
         text-decoration: none;
         transition: color 0.2s ease;
     }
 
     .glass-footer-text a:hover {
-        color: #bfdbfe;
+        color: #1D4054;
         text-decoration: underline;
     }
 
     .back-home-link {
-        color: #64748b;
+        color: #56646e;
         text-decoration: none;
         font-size: 0.85rem;
         font-weight: 500;
@@ -288,14 +289,14 @@
     }
 
     .back-home-link:hover {
-        color: #94a3b8;
+        color: #295A75;
         transform: translateX(-3px);
     }
 
     .pwa-install-btn {
-        background: rgba(255, 255, 255, 0.05);
-        border: 1px solid rgba(255, 255, 255, 0.12);
-        color: #94a3b8;
+        background: #ffffff;
+        border: 1px solid #cdd8de;
+        color: #1D4054;
         font-size: 0.8rem;
         font-weight: 500;
         padding: 0.32rem 0.75rem;
@@ -310,15 +311,15 @@
     }
 
     .pwa-install-btn:hover {
-        background: rgba(37, 99, 235, 0.15);
-        border-color: rgba(37, 99, 235, 0.35);
-        color: #93c5fd;
+        background: #f1f6f8;
+        border-color: #9fb6c2;
+        color: #1D4054;
         transform: translateY(-1px);
     }
 
     .pwa-install-btn i {
         font-size: 0.85rem;
-        color: #f59e0b;
+        color: #a8883a;
     }
 
     /* ── Step 2 User Greeting & Profile (Borderless & Minimal) ── */
@@ -336,17 +337,16 @@
         font-family: 'Amiri', 'Scheherazade New', 'Noto Naskh Arabic', serif;
         font-size: 1.65rem;
         font-weight: 700;
-        color: #f59e0b;
+        color: var(--auth-gold);
         letter-spacing: 0.02em;
         margin-bottom: 0.2rem;
-        text-shadow: 0 2px 12px rgba(245, 158, 11, 0.28);
     }
 
     .user-greeting-name {
         font-family: 'Plus Jakarta Sans', sans-serif;
         font-size: 1.45rem;
         font-weight: 700;
-        color: #ffffff;
+        color: var(--auth-primary-hover);
         letter-spacing: -0.025em;
         margin-bottom: 0.35rem;
         line-height: 1.3;
@@ -363,29 +363,25 @@
         padding: 0.28rem 0.85rem;
         border-radius: 9999px;
         margin-bottom: 0.65rem;
-        backdrop-filter: blur(8px);
         transition: all 0.2s ease;
     }
 
     .user-role-pill.role-admin {
-        background: rgba(220, 38, 38, 0.18);
-        color: #fca5a5;
-        border: 1px solid rgba(239, 68, 68, 0.45);
-        box-shadow: 0 2px 10px rgba(220, 38, 38, 0.2);
+        background: #fdecea;
+        color: #9b1c1c;
+        border: 1px solid #f3bdb8;
     }
 
     .user-role-pill.role-mufti {
-        background: rgba(16, 185, 129, 0.18);
-        color: #6ee7b7;
-        border: 1px solid rgba(16, 185, 129, 0.45);
-        box-shadow: 0 2px 10px rgba(16, 185, 129, 0.2);
+        background: #e6f7f0;
+        color: #14613b;
+        border: 1px solid #a9dcc4;
     }
 
     .user-role-pill.role-questioner {
-        background: rgba(59, 130, 246, 0.18);
-        color: #93c5fd;
-        border: 1px solid rgba(59, 130, 246, 0.45);
-        box-shadow: 0 2px 10px rgba(59, 130, 246, 0.2);
+        background: #e8f1f5;
+        color: #295A75;
+        border: 1px solid #b5ccd8;
     }
 
     .user-avatar-preview {
@@ -393,23 +389,23 @@
         height: 92px;
         border-radius: 50%;
         object-fit: cover;
-        border: 3px solid #3b82f6;
-        box-shadow: 0 8px 24px rgba(37, 99, 235, 0.4);
+        border: 3px solid #295A75;
+        box-shadow: 0 8px 24px rgba(41, 90, 117, 0.25);
     }
 
     .user-avatar-initial {
         width: 92px;
         height: 92px;
         border-radius: 50%;
-        background: linear-gradient(135deg, #2563eb, #3b82f6);
+        background: linear-gradient(135deg, #1D4054, #295A75);
         color: #ffffff;
         display: inline-flex;
         align-items: center;
         justify-content: center;
         font-size: 2.2rem;
         font-weight: 700;
-        border: 3px solid rgba(255, 255, 255, 0.25);
-        box-shadow: 0 8px 24px rgba(37, 99, 235, 0.4);
+        border: 3px solid #ffffff;
+        box-shadow: 0 8px 24px rgba(41, 90, 117, 0.25);
     }
 
     .user-step2-instruction {
@@ -439,23 +435,23 @@
         font-weight: 700;
         border: 1px solid var(--auth-border);
         border-radius: 10px;
-        background: rgba(255, 255, 255, 0.06);
-        color: #ffffff;
-        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+        background: #ffffff;
+        color: var(--auth-text-main);
+        box-shadow: 0 2px 6px rgba(29, 64, 84, 0.08);
         transition: all 0.2s ease;
     }
 
     .otp-digit:focus {
         outline: none;
-        background: rgba(255, 255, 255, 0.1);
-        border-color: #3b82f6;
-        box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.25);
+        background: #ffffff;
+        border-color: var(--auth-primary);
+        box-shadow: 0 0 0 3px rgba(41, 90, 117, 0.18);
     }
 
     .otp-digit.filled {
-        background: rgba(34, 197, 94, 0.1);
-        border-color: rgba(34, 197, 94, 0.4);
-        color: #86efac;
+        background: #e6f7f0;
+        border-color: #7cc7a3;
+        color: #14613b;
     }
 
     .password-toggle-btn {
@@ -465,7 +461,7 @@
         transform: translateY(-50%);
         border: none;
         background: transparent;
-        color: #64748b;
+        color: #56646e;
         cursor: pointer;
         padding: 4px;
         z-index: 10;
@@ -474,7 +470,26 @@
     }
 
     .password-toggle-btn:hover {
-        color: #ffffff;
+        color: #1D4054;
+    }
+
+    .auth-text-soft,
+    .auth-text-soft:hover {
+        color: var(--auth-text-muted);
+    }
+
+    .auth-text-strong,
+    .auth-text-strong:hover {
+        color: var(--auth-primary-hover);
+    }
+
+    .auth-badge {
+        background: var(--auth-primary);
+    }
+
+    .form-check-input:checked {
+        background-color: var(--auth-primary);
+        border-color: var(--auth-primary);
     }
 
     .fade-step {
@@ -579,7 +594,7 @@
                         <label class="glass-form-label">Email or Mobile Number</label>
                         <input type="text" id="inputLoginId" class="glass-form-control"
                                placeholder="Enter your email or mobile" value="{{ old('login_id') }}" required autofocus autocomplete="username">
-                        <div class="invalid-feedback d-block mt-1 small text-warning d-none" id="loginIdFeedback">Please enter your email or mobile number.</div>
+                        <div class="invalid-feedback d-block mt-1 small text-danger d-none" id="loginIdFeedback">Please enter your email or mobile number.</div>
                     </div>
 
                     <button type="submit" id="btnContinue" class="btn-auth-solid d-flex align-items-center justify-content-center gap-2">
@@ -610,7 +625,7 @@
                 {{-- User Profile Header (Borderless Clean) --}}
                 <div class="user-pill-glass">
                     <div class="d-flex align-items-center justify-content-start mb-1">
-                        <button type="button" id="btnSwitchAccount" class="btn btn-sm btn-link text-white-50 text-decoration-none p-0 d-inline-flex align-items-center gap-1" title="Use another account">
+                        <button type="button" id="btnSwitchAccount" class="btn btn-sm btn-link auth-text-soft text-decoration-none p-0 d-inline-flex align-items-center gap-1" title="Use another account">
                             <i class="bi bi-arrow-left"></i><span class="small">Change</span>
                         </button>
                     </div>
@@ -649,7 +664,7 @@
                     <div class="mb-3">
                         <div class="d-flex justify-content-between align-items-center mb-1">
                             <label class="glass-form-label mb-0">Password</label>
-                            <a href="{{ route('password.request') }}" class="small text-white-50 text-decoration-none">Forgot password?</a>
+                            <a href="{{ route('password.request') }}" class="small auth-text-soft text-decoration-none">Forgot password?</a>
                         </div>
                         <div class="position-relative">
                             <input type="password" name="password" id="inputPassword" class="glass-form-control pe-5"
@@ -662,7 +677,7 @@
 
                     <div class="form-check mb-3">
                         <input class="form-check-input" type="checkbox" name="remember" id="rememberMeCheckbox" checked>
-                        <label class="form-check-label small text-white-50" for="rememberMeCheckbox">
+                        <label class="form-check-label small auth-text-soft" for="rememberMeCheckbox">
                             Keep me signed in
                         </label>
                     </div>
@@ -688,12 +703,12 @@
              ========================================================================= --}}
             <div id="stepOtp" class="fade-step d-none">
                 <div class="text-center mb-3">
-                    <span class="badge bg-primary px-3 py-1.5 rounded-pill mb-2">
+                    <span class="badge auth-badge px-3 py-1.5 rounded-pill mb-2">
                         <i class="bi bi-envelope-check-fill me-1"></i> Code Sent
                     </span>
-                    <p class="small text-white-50 mb-0">
+                    <p class="small auth-text-soft mb-0">
                         We sent a 6-digit code to<br>
-                        <strong class="text-white" id="otpTargetEmail">your email</strong>
+                        <strong class="auth-text-strong" id="otpTargetEmail">your email</strong>
                     </p>
                 </div>
 
@@ -715,16 +730,16 @@
 
                 {{-- Timer & Resend --}}
                 <div class="text-center mt-3">
-                    <div id="otpTimerWrapper" class="small text-white-50">
-                        Resend code in <strong class="text-white" id="otpCountdown">45</strong>s
+                    <div id="otpTimerWrapper" class="small auth-text-soft">
+                        Resend code in <strong class="auth-text-strong" id="otpCountdown">45</strong>s
                     </div>
-                    <button type="button" id="btnResendOtp" class="btn btn-link text-white fw-bold small p-0 text-decoration-none d-none">
+                    <button type="button" id="btnResendOtp" class="btn btn-link auth-text-strong fw-bold small p-0 text-decoration-none d-none">
                         <i class="bi bi-arrow-repeat me-1"></i> Resend OTP Code
                     </button>
                 </div>
 
-                <div class="text-center mt-4 pt-2 border-top border-white-50">
-                    <button type="button" id="btnBackToPassword" class="btn btn-link text-white-50 small text-decoration-none p-0">
+                <div class="text-center mt-4 pt-2 border-top">
+                    <button type="button" id="btnBackToPassword" class="btn btn-link auth-text-soft small text-decoration-none p-0">
                         <i class="bi bi-arrow-left me-1"></i> Back to Password Sign In
                     </button>
                 </div>

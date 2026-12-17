@@ -2289,10 +2289,10 @@
     "status": "DEPLOYED"
   },
   "resources/views/auth/login.blade.php": {
-    "hash": "3c4a9b37dcb96a951d500d679e3f0f6aa310396b830754077c435e4af2146efb",
-    "size": 49437,
-    "deployment_id": "DEP-20261216-080919",
-    "deployed_at": "2026-12-16T02:43:34.910Z",
+    "hash": "4a9c00662af0539ffc982bbc9d13221148a0d28c5b4b02c6665005aeef93e8ee",
+    "size": 49246,
+    "deployment_id": "DEP-20261217-084416",
+    "deployed_at": "2026-12-17T03:14:30.474Z",
     "status": "DEPLOYED"
   },
   "resources/views/auth/profile-complete.blade.php": {
@@ -2520,10 +2520,10 @@
     "status": "DEPLOYED"
   },
   "resources/views/layouts/auth.blade.php": {
-    "hash": "732603b5f541b63380898ae06b58d3b540f3d111361f012863836f61d6286875",
-    "size": 2225,
-    "deployment_id": "DEP-20261129-222038",
-    "deployed_at": "2026-11-29T17:44:46.528Z",
+    "hash": "8e1f64c58374a6deca8b96d6e94e27f5367f5f29d2f347125a3cb67dd6a910b3",
+    "size": 2280,
+    "deployment_id": "DEP-20261217-084416",
+    "deployed_at": "2026-12-17T03:14:30.474Z",
     "status": "DEPLOYED"
   },
   "resources/views/layouts/mufti.blade.php": {
