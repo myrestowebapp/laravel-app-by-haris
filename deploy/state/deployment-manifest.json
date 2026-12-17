@@ -2534,10 +2534,10 @@
     "status": "DEPLOYED"
   },
   "resources/views/layouts/public.blade.php": {
-    "hash": "a735a632caaac8c5d799a63913e82e11b19f6f83c00b4d02f80647ce50a89ac0",
-    "size": 44718,
-    "deployment_id": "DEP-20261216-080919",
-    "deployed_at": "2026-12-16T02:43:34.910Z",
+    "hash": "00b9aa8e83e069406371bd509cad294cd0b7436284ffdaae5cc9c253dd7eac51",
+    "size": 46062,
+    "deployment_id": "DEP-20261217-074525",
+    "deployed_at": "2026-12-17T02:15:32.681Z",
     "status": "DEPLOYED"
   },
   "resources/views/mufti/dashboard.blade.php": {

@@ -199,6 +199,25 @@
             }
         }
 
+        /* 68% is too narrow for the header on small laptops and half-size windows */
+        @media (min-width: 992px) and (max-width: 1199.98px) {
+            .container,
+            .container-lg,
+            .container-xl,
+            .container-xxl {
+                width: 95% !important;
+            }
+        }
+
+        @media (min-width: 1200px) and (max-width: 1439.98px) {
+            .container,
+            .container-lg,
+            .container-xl,
+            .container-xxl {
+                width: 82% !important;
+            }
+        }
+
         @media (min-width: 1600px) {
             .container,
             .container-lg,
@@ -248,6 +267,37 @@
             max-height: 65px;
             width: auto;
             transition: var(--transition-base);
+        }
+
+        /* One line each: the header has a fixed height */
+        .navbar .nav-link,
+        .navbar .btn {
+            white-space: nowrap;
+        }
+
+        .navbar .user-menu-name {
+            display: inline-block;
+            max-width: 130px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        @media (min-width: 992px) and (max-width: 1599.98px) {
+            .navbar .user-menu-name {
+                max-width: 95px;
+            }
+
+            .navbar .navbar-brand {
+                margin-right: 0.5rem;
+            }
+
+            .navbar .navbar-nav {
+                gap: 0.15rem !important;
+            }
+
+            .navbar .nav-link {
+                padding: 0.5rem 0.7rem !important;
+            }
         }
 
         .navbar-brand:hover img {
@@ -818,7 +868,7 @@
                                 @else
                                     <i class="bi bi-person-circle me-1 text-brand"></i>
                                 @endif
-                                <span>{{ Auth::user()->name }}</span>
+                                <span class="user-menu-name">{{ Auth::user()->name }}</span>
                             </button>
                             <ul class="dropdown-menu dropdown-menu-end shadow-lg border-0 py-2" style="min-width: 230px; border-radius: 12px;">
                                 <li class="px-3 py-2 bg-light border-bottom mb-1">
